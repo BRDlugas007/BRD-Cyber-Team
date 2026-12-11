@@ -53,10 +53,3 @@ Lihat `DECISIONS.md`. Jangan mengubah keputusan tanpa persetujuan dan catatan ba
 
 ## Catatan
 A1–A6 berarti struktur UI sudah diimplementasikan, bukan bahwa website sudah dipublikasikan atau lolos uji lintas perangkat. Jangan menyebut Fase A sepenuhnya selesai sebelum A7 lolos.
-
-
-## Identitas visual BRD
-- Tiga aset logo terpisah tersedia di `assets/img/brd-primary.svg`, `assets/img/brd-emblem.svg`, dan `assets/img/brd-wordmark.svg`.
-- Diterapkan pada identitas sidebar/header, hero, halaman Tentang, dan footer.
-- Nama publik tetap BRD Cyber Team; tulisan Beurit Bodas tidak digunakan pada identitas publik.
-- Motto: STAY ALERT. STAY GHOSTED. Author: `lugaz_cyber_brd007`.
