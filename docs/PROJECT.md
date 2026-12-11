@@ -2,7 +2,7 @@
 
 **Versi kerja:** 1.1  
 **Tanggal dokumen sumber:** 11 Desember 2026  
-**Status:** Perencanaan (belum ada kode)  
+**Status:** Implementasi awal Fase A tersedia di repo; pengujian perangkat dan deployment belum dilakukan  
 **Nama:** BRD Cyber Team (BRD = Beurit Bodas)  
 **Maskot:** Bodas, hantu putih yang baik hati dengan desain orisinal.
 
