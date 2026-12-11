@@ -12,6 +12,10 @@
       const value = dictionary[node.dataset.i18n];
       if (typeof value === "string") node.textContent = value;
     });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((node) => {
+      const value = dictionary[node.dataset.i18nPlaceholder];
+      if (typeof value === "string") node.setAttribute("placeholder", value);
+    });
     document.querySelectorAll("[data-i18n-html]").forEach((node) => {
       const value = dictionary[node.dataset.i18nHtml];
       if (typeof value === "string") node.innerHTML = value;
@@ -97,10 +101,12 @@
       }
       encoderOutput.value = result;
       const dictionary = currentDictionary();
+      encoderStatus.dataset.i18n = "encoderSuccess";
       encoderStatus.textContent = dictionary ? dictionary.encoderSuccess : "Selesai.";
     } catch (error) {
       encoderOutput.value = "";
       const dictionary = currentDictionary();
+      encoderStatus.dataset.i18n = "encoderInvalid";
       encoderStatus.textContent = dictionary ? dictionary.encoderInvalid : "Input tidak valid.";
     }
   }
@@ -121,6 +127,7 @@
   if (encoderClear) encoderClear.addEventListener("click", () => {
     encoderInput.value = "";
     encoderOutput.value = "";
+    encoderStatus.dataset.i18n = "encoderIdle";
     encoderStatus.textContent = currentDictionary().encoderIdle;
     encoderInput.focus();
   });
