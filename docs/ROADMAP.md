@@ -24,7 +24,7 @@ Roadmap mengikuti Dokumen Induk v1.1. Jangan memulai fase berikutnya sebelum ger
 
 ## Fase B — Tools dasar
 Urutan disepakati: selesaikan implementasi B1–B4 terlebih dahulu, lalu lakukan QA manual satu per satu mulai B1 hingga B4. Semua tool sudah tersedia di branch `cloudflare-preview` dan deployment preview terbaru sukses; seluruhnya masih berstatus uji coba sampai QA manual selesai.
-- [ ] B1 Encoder/Decoder — implementasi tersedia; menunggu QA manual.
+- [ ] B1 Encoder/Decoder — implementasi tersedia; enam tes fungsi manual pada perangkat pengguna lolos (Base64 encode/decode, URL encode/decode, Base64 invalid, dan pergantian ID/EN); QA desktop masih belum dilakukan.
 - [ ] B2 JWT Decoder — implementasi tersedia; menunggu QA manual.
 - [ ] B3 Password Generator — implementasi tersedia; menunggu QA manual.
 - [ ] B4 Hash Generator — implementasi tersedia; menunggu QA manual.
