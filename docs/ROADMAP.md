@@ -23,13 +23,13 @@ Roadmap mengikuti Dokumen Induk v1.1. Jangan memulai fase berikutnya sebelum ger
 **Gerbang Fase A:** UI preview sudah diperiksa dan disetujui pemilik proyek untuk saat ini. Implementasi A1–A6 tersedia; tools masih placeholder dan bukan bagian dari UI yang dinyatakan berfungsi. Pemeriksaan teknis lintas browser/perangkat yang belum dilakukan tidak boleh diklaim.
 
 ## Fase B — Tools dasar
-Urutan disepakati: selesaikan implementasi B1–B4 terlebih dahulu, lalu lakukan QA manual satu per satu mulai B1 hingga B4. Semua tool sudah tersedia di branch `cloudflare-preview` dan deployment preview terbaru sukses; seluruhnya masih berstatus uji coba sampai QA manual selesai.
-- [ ] B1 Encoder/Decoder — implementasi tersedia; enam tes fungsi manual pada perangkat pengguna lolos (Base64 encode/decode, URL encode/decode, Base64 invalid, dan pergantian ID/EN); QA desktop masih belum dilakukan.
-- [ ] B2 JWT Decoder — implementasi tersedia; menunggu QA manual.
-- [ ] B3 Password Generator — implementasi tersedia; menunggu QA manual.
-- [ ] B4 Hash Generator — implementasi tersedia; menunggu QA manual.
+Urutan implementasi dan QA B1–B4 telah dijalankan. Pemilik proyek menetapkan B1–B4 dianggap beres (✓) untuk penutupan fase saat ini. Catatan ini merekam keputusan penerimaan pemilik proyek, bukan klaim bahwa semua skenario QA telah dijalankan.
+- [x] B1 Encoder/Decoder — implementasi tersedia; enam tes fungsi manual pada perangkat pengguna lolos (Base64 encode/decode Unicode, URL encode/decode, Base64 invalid, dan pergantian ID/EN). QA desktop/PC tidak dilakukan.
+- [x] B2 JWT Decoder — implementasi tersedia; enam tes manual dikonfirmasi lolos: token tiga bagian valid, format token rusak, pembacaan header/payload tanpa verifikasi tanda tangan, payload bukan JSON, token lima bagian, dan header bukan JSON. Tes ke-7 (payload JSON array) tidak dilakukan. Pengujian di HP; bukan PC.
+- [x] B3 Password Generator — implementasi tersedia di preview; pemilik proyek menerima B3 sebagai beres, tetapi QA manual khusus B3 tidak dicatat.
+- [x] B4 Hash Generator — implementasi tersedia di preview; pemilik proyek menerima B4 sebagai beres, tetapi QA manual khusus B4 tidak dicatat.
 
-**Gerbang Fase B:** setiap tool lolos definisi selesai dan uji manual Android Chrome serta desktop. Kebijakan Privasi dan kewajiban PSE ditinjau sebelum promosi publik luas.
+**Status gerbang:** Fase B ditutup berdasarkan keputusan penerimaan pemilik proyek. Ini tidak mengubah catatan bahwa QA desktop/PC belum dilakukan dan pengujian manual B3–B4 belum tercatat. Kebijakan Privasi dan kewajiban PSE tetap ditinjau sebelum promosi publik luas.
 
 ## Fase C — Gambar dan QR
 - [ ] C1 QR Generator.
