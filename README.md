@@ -1,30 +1,37 @@
 # BRD Cyber Team
 
 **BRD = Beurit Bodas**  
-Portal keamanan digital yang direncanakan untuk menggabungkan tools, edukasi, analisis indikasi ancaman, komunitas, dan layanan bantuan digital.
+Portal keamanan digital yang dikembangkan bertahap: tools, edukasi, dan analisis indikasi ancaman dengan prinsip privasi dan kejujuran hasil.
 
-> **Status: Perencanaan — belum ada implementasi yang dinyatakan selesai atau teruji.**
+> **Status:** Fondasi antarmuka Fase A sudah ditambahkan ke repository. Belum dipublikasikan atau diuji langsung di perangkat pengguna.
 
-## Arah proyek
+## Fondasi website saat ini
 
-BRD dibangun bertahap. Versi awal berfokus pada website sederhana yang nyaman digunakan dari HP dan desktop, dengan sejumlah kecil tools yang benar-benar berfungsi dan diuji.
+- Home, katalog Tools, Belajar, Analisis, dan Tentang BRD.
+- Navigasi sidebar desktop dan tab bar bawah untuk layar ponsel.
+- Bahasa Indonesia dan Inggris.
+- Identitas visual Bodas berupa aset SVG lokal.
+- Tampilan responsif, fokus keyboard, target sentuh, dan dukungan reduced motion.
+- Tidak ada framework, build step, npm, backend, database, login, cookie, analytics, font/CDN, gambar eksternal, atau API.
+- Header keamanan dasar disediakan melalui `_headers` untuk Cloudflare Pages.
 
-### Prinsip utama
+## Prinsip utama
+
 - Target biaya awal: **Rp0**. Tidak ada VPS, domain berbayar, API berbayar, langganan, kartu pembayaran, atau upgrade otomatis.
-- Tools dan konten publik dapat digunakan tanpa login.
+- Tools dan konten publik direncanakan tanpa login.
 - Utamakan pemrosesan langsung di perangkat pengguna; jangan mengirim input tool lokal ke pihak lain.
 - Hasil analisis adalah **indikasi, bukan kepastian**.
 - Sedikit fitur yang selesai dan teruji lebih penting daripada banyak fitur pajangan.
 - Semua penggunaan tools keamanan harus sah dan berizin.
 
-## Rencana teknologi awal
-HTML, CSS, dan JavaScript biasa. Tanpa framework, build step, npm, TypeScript, backend, database, login, cookie, analytics, skrip iklan, API berbayar, CDN font/ikon, atau gambar eksternal pada versi awal.
+## Teknologi
 
-Rencana hosting: GitHub repository dan Cloudflare Pages dengan subdomain bawaan, setelah alur dari HP, ketentuan layanan, kuota, dan biaya diverifikasi. Target Rp0 bukan jaminan layanan gratis akan selalu tersedia.
+HTML, CSS, dan JavaScript biasa. Tidak ada framework atau proses build. Hosting yang direncanakan adalah Cloudflare Pages dengan subdomain bawaan, tetapi integrasi dan publikasi menunggu keputusan visibilitas repository serta persetujuan pemilik. Repository saat ini tetap **private**.
 
-## Prioritas awal
-1. Fase 0: validasi alur kerja dari HP, akun, hosting, biaya, dan ketentuan.
-2. Fase A: kerangka UI responsif, Home, katalog, halaman informasi, ID/EN.
+## Tahapan
+
+1. Fase 0: validasi alur kerja HP, akun, hosting, biaya, dan ketentuan.
+2. Fase A: fondasi UI responsif — implementasi awal sudah masuk repo; pengujian perangkat dan preview hosting masih tertunda.
 3. Fase B: Encoder/Decoder, JWT Decoder, Password Generator, Hash.
 4. Fase C: QR dan tools gambar/metadata.
 5. Fase D: tools analisis indikasi ancaman.
@@ -32,6 +39,7 @@ Rencana hosting: GitHub repository dan Cloudflare Pages dengan subdomain bawaan,
 7. Community, Services, Members, akun, admin, pembayaran, dan premium ditunda.
 
 ## Dokumentasi
+
 - [Dokumen proyek](docs/PROJECT.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Aturan pengerjaan](docs/RULES.md)
@@ -39,6 +47,3 @@ Rencana hosting: GitHub repository dan Cloudflare Pages dengan subdomain bawaan,
 - [Log keputusan](docs/DECISIONS.md)
 
 Dokumen induk kerja saat ini: **v1.1 — 11 Desember 2026**. Versi 1.0 tetap menjadi arsip dan tidak boleh ditimpa.
-
-## Status
-Belum ada kode aplikasi. Jangan menganggap fitur, hosting, atau pengujian sudah aktif sebelum benar-benar dilakukan dan dicatat.
