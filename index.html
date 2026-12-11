@@ -82,12 +82,12 @@
 
         <section class="page-view" data-page="tools">
           <div class="page-intro"><div class="eyebrow"><span class="eyebrow-line"></span><span>BRD / TOOLKIT</span></div><h1 data-i18n="toolsHeading">Tools <em>digital.</em></h1><p data-i18n="toolsIntro">Utilitas yang dirancang untuk membantu pekerjaan digital. Katalog ini menampilkan rencana fitur secara transparan.</p></div>
-          <div class="filter-row"><span class="filter-label" data-i18n="catalog">KATALOG</span><span class="filter-pill active" data-i18n="all">Semua</span><span class="filter-pill">ENCODE</span><span class="filter-pill">ANALYZE</span><span class="catalog-count">01 <span data-i18n="planned">DIRANCANG</span></span></div>
+          <div class="filter-row"><span class="filter-label" data-i18n="catalog">KATALOG</span><span class="filter-pill active" data-i18n="all">Semua</span><span class="filter-pill">ENCODE</span><span class="filter-pill">ANALYZE</span><span class="catalog-count">00 <span data-i18n="planned">DIRANCANG</span></span></div>
           <div class="tool-grid">
             <article class="tool-card"><div class="tool-top"><span class="tool-symbol mint">↔</span><span class="tool-id">BRD-001</span></div><span class="tool-category">ENCODE / DECODE</span><h3>Base64 & URL Encoder</h3><p data-i18n="base64Desc">Encode dan decode teks, termasuk karakter Unicode.</p><span class="tool-status"><i></i><span data-i18n="testing">Uji coba</span></span><button class="button button-primary" type="button" id="open-encoder-tool" aria-controls="encoder-tool" data-i18n="openTool">Buka tool</button></article>
             <article class="tool-card"><div class="tool-top"><span class="tool-symbol purple">{ }</span><span class="tool-id">BRD-002</span></div><span class="tool-category">TOKEN INSPECTOR</span><h3>JWT Decoder</h3><p data-i18n="jwtDesc">Baca header dan payload JWT tanpa memverifikasi tanda tangan.</p><span class="tool-status"><i></i><span data-i18n="testing">Uji coba</span></span><button class="button button-primary" type="button" id="open-jwt-tool" aria-controls="jwt-tool" data-i18n="openTool">Buka tool</button></article>
             <article class="tool-card"><div class="tool-top"><span class="tool-symbol amber">⌑</span><span class="tool-id">BRD-003</span></div><span class="tool-category">PASSWORD</span><h3>Password Generator</h3><p data-i18n="passwordDesc">Buat password acak menggunakan Web Crypto di browser.</p><span class="tool-status"><i></i><span data-i18n="testing">Uji coba</span></span><button class="button button-primary" type="button" id="open-password-tool" aria-controls="password-tool" data-i18n="openTool">Buka tool</button></article>
-            <article class="tool-card"><div class="tool-top"><span class="tool-symbol blue">#</span><span class="tool-id">BRD-004</span></div><span class="tool-category">CRYPTOGRAPHY</span><h3>Hash Generator</h3><p data-i18n="hashDesc">Hitung hash SHA-1, SHA-256, SHA-384, dan SHA-512.</p><span class="tool-status"><i></i><span data-i18n="comingSoon">Segera hadir</span></span></article>
+            <article class="tool-card"><div class="tool-top"><span class="tool-symbol blue">#</span><span class="tool-id">BRD-004</span></div><span class="tool-category">CRYPTOGRAPHY</span><h3>Hash Generator</h3><p data-i18n="hashDesc">Hitung hash SHA-1, SHA-256, SHA-384, dan SHA-512.</p><span class="tool-status"><i></i><span data-i18n="testing">Uji coba</span></span><button class="button button-primary" type="button" id="open-hash-tool" aria-controls="hash-tool" data-i18n="openTool">Buka tool</button></article>
           </div>
                     <section class="empty-panel" id="encoder-tool" aria-labelledby="encoder-title" style="margin-top:16px;align-items:stretch;gap:12px">
             <div>
@@ -154,6 +154,41 @@
             <textarea id="password-output" rows="3" readonly spellcheck="false" autocomplete="off" data-i18n-placeholder="passwordOutputPlaceholder" placeholder="Password akan muncul di sini..." style="display:block;width:100%;max-width:100%;min-height:76px;padding:12px;border:1px solid #34414b;border-radius:8px;background:#0d131a;color:#3ddc97;font:14px/1.6 ui-monospace,monospace;resize:vertical"></textarea>
             <p id="password-status" role="status" aria-live="polite" data-i18n="passwordIdle">Pilih opsi lalu buat password.</p>
             <p data-i18n="passwordWarning">Password dibuat di browser dan tidak disimpan atau dikirim. Salin dan simpan di pengelola password tepercaya. Jika sumber acak kriptografis tidak tersedia, tool tidak akan memakai pengganti yang lebih lemah.</p>
+          </section>
+          <section class="empty-panel" id="hash-tool" aria-labelledby="hash-title" style="margin-top:16px;align-items:stretch;gap:12px">
+            <div>
+              <span class="quick-meta">BRD-004 / HASH GENERATOR</span>
+              <h2 id="hash-title" data-i18n="hashTitle">Hash Generator</h2>
+              <p data-i18n="hashIntro">Hitung digest SHA untuk teks atau file langsung di browser.</p>
+            </div>
+            <label for="hash-algorithm" data-i18n="hashAlgorithmLabel">Algoritma hash</label>
+            <select id="hash-algorithm" style="display:block;width:100%;max-width:240px;padding:12px;border:1px solid #34414b;border-radius:8px;background:#0d131a;color:#e6edf3;font:14px ui-monospace,monospace">
+              <option value="SHA-256" selected>SHA-256</option>
+              <option value="SHA-384">SHA-384</option>
+              <option value="SHA-512">SHA-512</option>
+              <option value="SHA-1">SHA-1</option>
+            </select>
+            <label for="hash-source" data-i18n="hashSourceLabel">Jenis masukan</label>
+            <select id="hash-source" style="display:block;width:100%;max-width:240px;padding:12px;border:1px solid #34414b;border-radius:8px;background:#0d131a;color:#e6edf3;font:14px ui-monospace,monospace">
+              <option value="text" data-i18n="hashTextOption">Teks</option>
+              <option value="file" data-i18n="hashFileOption">File</option>
+            </select>
+            <div id="hash-text-wrap">
+              <label for="hash-text" data-i18n="hashTextLabel">Teks masukan</label>
+              <textarea id="hash-text" rows="5" spellcheck="false" data-i18n-placeholder="hashTextPlaceholder" placeholder="Masukkan teks..." style="display:block;width:100%;max-width:100%;min-height:110px;padding:12px;border:1px solid #34414b;border-radius:8px;background:#0d131a;color:#e6edf3;font:12px/1.6 ui-monospace,monospace;resize:vertical"></textarea>
+            </div>
+            <div id="hash-file-wrap" hidden>
+              <label for="hash-file" data-i18n="hashFileLabel">Pilih file</label>
+              <input id="hash-file" type="file" style="display:block;width:100%;padding:10px;border:1px solid #34414b;border-radius:8px;background:#0d131a;color:#e6edf3">
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <button class="button button-primary" type="button" id="hash-run" data-i18n="calculateHash">Hitung hash</button>
+              <button class="lang-toggle" type="button" id="hash-clear" data-i18n="clearTool">Bersihkan</button>
+            </div>
+            <label for="hash-output" data-i18n="hashOutputLabel">Hasil hash (hex)</label>
+            <textarea id="hash-output" rows="4" readonly spellcheck="false" data-i18n-placeholder="hashOutputPlaceholder" placeholder="Hasil hash akan muncul di sini..." style="display:block;width:100%;max-width:100%;min-height:88px;padding:12px;border:1px solid #34414b;border-radius:8px;background:#0d131a;color:#3ddc97;font:12px/1.6 ui-monospace,monospace;resize:vertical"></textarea>
+            <p id="hash-status" role="status" aria-live="polite" data-i18n="hashIdle">Pilih algoritma dan masukan, lalu hitung hash.</p>
+            <p data-i18n="hashWarning">Pemrosesan lokal di browser. SHA-1 sudah lemah dan tidak disarankan untuk keamanan modern. Hash file memuat seluruh file ke memori; file besar dapat membebani perangkat. Hash bukan enkripsi dan tidak membuktikan file aman.</p>
           </section>
           <div class="notice-strip"><span class="notice-icon">i</span><p data-i18n="toolDisclaimer">Katalog ini adalah daftar rencana, bukan fitur aktif. Jangan masukkan token, password, atau data rahasia ke tool yang belum tersedia.</p></div>
         </section>
