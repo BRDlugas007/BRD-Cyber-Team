@@ -9,7 +9,7 @@ Portal keamanan digital dan bantuan yang dikembangkan bertahap: tools, edukasi, 
 - Home, katalog Tools dengan filter kategori aktif, Belajar, Analisis, Tentang BRD, Kebijakan Privasi, Kontak, dan Dukung BRD.
 - Navigasi sidebar desktop dan tab bar bawah untuk layar ponsel.
 - Bahasa Indonesia dan Inggris.
-- Identitas visual Bodas berupa aset SVG lokal.
+- Identitas visual maskot hantu BRD menggunakan aset SVG lokal.
 - Tampilan responsif, fokus keyboard, target sentuh, dan dukungan reduced motion.
 - Tidak ada framework, build step, npm, backend, database, login, cookie, analytics, font/CDN, gambar eksternal, atau API.
 - Halaman 404 statis dan header keamanan dasar disediakan melalui `404.html` dan `_headers` untuk Cloudflare Pages.
