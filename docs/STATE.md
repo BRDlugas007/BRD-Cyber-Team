@@ -1,7 +1,7 @@
 # BRD Cyber Team — STATE
 
 **Versi dokumen acuan:** 1.1  
-**Status proyek:** UI Fase A (A1–A7) tersedia di branch `cloudflare-preview`, sudah di-deploy ke Cloudflare Pages preview, diperiksa oleh pemilik proyek, dan disetujui untuk saat ini. Tahap UI awal selesai; pengembangan berikutnya dimulai dari Fase B.
+**Status proyek:** UI Fase A (A1–A7) selesai dan disetujui pemilik proyek. Implementasi B1 Encoder/Decoder tersedia di preview branch; deployment terbaru sukses. QA manual Android Chrome dan desktop untuk B1 masih menunggu verifikasi.
 
 ## Identitas publik terbaru
 - Nama: BRD Cyber Team.
@@ -25,13 +25,13 @@ Fase B — implementasi tools dasar. Tugas pertama: B1 Encoder/Decoder.
 - [x] Pemeriksaan statis: seluruh 98 atribut terjemahan pada HTML memiliki key ID/EN; sembilan halaman memiliki route; aset lokal ditemukan; tidak ada skrip/CSS eksternal atau inline script.
 - [x] Sintaks JavaScript aplikasi diperiksa dengan `node --check`.
 - [x] A7 — pemilik proyek telah memeriksa UI preview terakhir dan menyatakan hasilnya oke untuk saat ini. Persetujuan ini menutup review UI awal; jangan mengubah desain lagi kecuali ada permintaan atau kebutuhan teknis nyata.
-- [x] Preview Cloudflare Pages berhasil di-deploy pada branch `cloudflare-preview`; URL preview terakhir: https://9b060c8d.brd-cyber-team.pages.dev. Keberhasilan deployment tercatat, tetapi bukan bukti seluruh tools sudah berfungsi.
+- [x] Preview Cloudflare Pages berhasil di-deploy pada branch `cloudflare-preview`; URL preview terakhir: https://cloudflare-preview.brd-cyber-team.pages.dev. Keberhasilan deployment tercatat, tetapi bukan bukti seluruh tools sudah berfungsi.
 
 ## Tugas aktif
-B1 — implementasi Encoder/Decoder (Base64 dan URL encode/decode, termasuk dukungan Unicode) sesuai spesifikasi PROJECT.md dan RULES.md.
+B1 — QA manual Encoder/Decoder di preview pada Android Chrome dan desktop. Implementasi Base64 UTF-8 dan URL component encode/decode sudah tersedia. Pengujian logika otomatis di Node lulus untuk ASCII, Unicode, input kosong, input panjang (200.000 karakter), Base64 tanpa padding, Base64 rusak, UTF-8 rusak, URL Unicode, dan percent-encoding rusak. Pemeriksaan statis terjemahan ID/EN, output read-only, dan tidak adanya request jaringan pada implementasi tool juga lulus. Belum ada klaim QA browser/perangkat sampai pemeriksaan manual dilakukan.
 
 ## Tugas berikutnya
-1. Selesaikan B1 Encoder/Decoder sebagai satu modul; jangan mengerjakan B2 sebelum B1 lolos checklist.
+1. Selesaikan QA manual B1 Encoder/Decoder pada Android Chrome dan desktop; jangan mengerjakan B2 sebelum B1 lolos checklist.
 2. Setelah B1, lanjut B2 JWT Decoder, B3 Password Generator, lalu B4 Hash secara berurutan.
 3. Untuk setiap tool, perbarui katalog dan STATE; uji input normal, kosong, panjang, Unicode, batas kemampuan, dan privasi.
 4. Pertahankan repo private, branch `cloudflare-preview`, dan target biaya Rp0. Jangan ubah `main` atau pengaturan layanan tanpa persetujuan.
@@ -41,7 +41,7 @@ Lihat `DECISIONS.md`. Jangan mengubah keputusan tanpa persetujuan dan catatan ba
 
 ## Masalah terbuka
 - Review UI oleh pemilik proyek sudah disetujui untuk saat ini; cakupan uji formal lintas browser/perangkat tidak dicatat secara terpisah.
-- Deployment preview tersedia. Jangan mengubah visibilitas repo atau branch produksi.
+- Deployment preview tersedia di https://cloudflare-preview.brd-cyber-team.pages.dev. Jangan mengubah visibilitas repo atau branch produksi.
 - Ketentuan, kuota, dan penggunaan komersial Cloudflare Pages tetap perlu diverifikasi sebelum peluncuran/penggunaan yang lebih luas.
 - Isu hukum, privasi, lisensi library, dukungan browser, dan detail desain tercatat di `PROJECT.md`.
 
