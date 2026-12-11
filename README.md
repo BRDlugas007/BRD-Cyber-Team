@@ -49,3 +49,10 @@ HTML, CSS, dan JavaScript biasa. Tidak ada framework atau proses build. Hosting 
 - [Log keputusan](docs/DECISIONS.md)
 
 Dokumen induk kerja saat ini: **v1.1 — 11 Desember 2026**. Versi 1.0 tetap menjadi arsip dan tidak boleh ditimpa.
+
+
+## Identitas visual BRD
+- Tiga aset logo terpisah tersedia di `assets/img/brd-primary.svg`, `assets/img/brd-emblem.svg`, dan `assets/img/brd-wordmark.svg`.
+- Diterapkan pada identitas sidebar/header, hero, halaman Tentang, dan footer.
+- Nama publik tetap BRD Cyber Team; tulisan Beurit Bodas tidak digunakan pada identitas publik.
+- Motto: STAY ALERT. STAY GHOSTED. Author: `lugaz_cyber_brd007`.
