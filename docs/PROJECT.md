@@ -55,7 +55,7 @@ Tools dan konten publik tanpa login. Akun, keanggotaan, dan premium ditunda samp
 Hasil analisis adalah indikasi, bukan kepastian. Setiap tool menjelaskan fungsi, batas kemampuan, dan peringatan. Jangan menyebut file, pesan, atau tautan “aman” berdasarkan pemeriksaan terbatas.
 
 ### Fokus
-Selesaikan satu modul dan checklist pengujiannya sebelum berpindah ke modul berikutnya.
+Untuk Fase B, implementasikan seluruh B1–B4 terlebih dahulu, lalu lakukan QA manual satu per satu mulai B1 sampai B4. Untuk fase berikutnya, selesaikan modul dan checklist sesuai gerbang roadmap sebelum melanjutkan.
 
 ## 4. Struktur situs yang direncanakan
 
