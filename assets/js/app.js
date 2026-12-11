@@ -211,6 +211,65 @@
     jwtInput.focus();
   });
 
+  const passwordLength = document.getElementById("password-length");
+  const passwordOutput = document.getElementById("password-output");
+  const passwordStatus = document.getElementById("password-status");
+  const openPasswordTool = document.getElementById("open-password-tool");
+  if (openPasswordTool) openPasswordTool.addEventListener("click", () => {
+    const panel = document.getElementById("password-tool");
+    if (panel) panel.scrollIntoView({behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
+    if (passwordLength) passwordLength.focus({preventScroll:true});
+  });
+
+  function secureRandomIndex(max) {
+    const limit = Math.floor(256 / max) * max;
+    const sample = new Uint8Array(1);
+    while (true) {
+      window.crypto.getRandomValues(sample);
+      if (sample[0] < limit) return sample[0] % max;
+    }
+  }
+
+  function generatePassword() {
+    if (!passwordLength || !passwordOutput || !passwordStatus) return;
+    passwordOutput.value = "";
+    const dictionary = currentDictionary();
+    try {
+      const length = Number(passwordLength.value);
+      if (!Number.isInteger(length) || length < 8 || length > 128) throw new Error("invalid-length");
+      if (!window.crypto || typeof window.crypto.getRandomValues !== "function") throw new Error("crypto-unavailable");
+      const groups = [];
+      if (document.getElementById("password-uppercase").checked) groups.push("ABCDEFGHIJKLMNOPQRSTUVWXYZ");
+      if (document.getElementById("password-lowercase").checked) groups.push("abcdefghijklmnopqrstuvwxyz");
+      if (document.getElementById("password-digits").checked) groups.push("0123456789");
+      if (document.getElementById("password-symbols").checked) groups.push("!@#$%^&*()-_=+[]{}:,.?");
+      if (groups.length === 0) throw new Error("no-character-set");
+      const pool = groups.join("");
+      const characters = groups.map((group) => group[secureRandomIndex(group.length)]);
+      while (characters.length < length) characters.push(pool[secureRandomIndex(pool.length)]);
+      for (let i = characters.length - 1; i > 0; i--) {
+        const j = secureRandomIndex(i + 1);
+        [characters[i], characters[j]] = [characters[j], characters[i]];
+      }
+      passwordOutput.value = characters.join("");
+      passwordStatus.dataset.i18n = "passwordSuccess";
+      passwordStatus.textContent = dictionary ? dictionary.passwordSuccess : "Password generated.";
+    } catch (error) {
+      passwordStatus.dataset.i18n = "passwordInvalid";
+      passwordStatus.textContent = dictionary ? dictionary.passwordInvalid : "Check length and character options.";
+    }
+  }
+
+  const passwordGenerate = document.getElementById("password-generate");
+  if (passwordGenerate) passwordGenerate.addEventListener("click", generatePassword);
+  const passwordClear = document.getElementById("password-clear");
+  if (passwordClear) passwordClear.addEventListener("click", () => {
+    passwordOutput.value = "";
+    passwordStatus.dataset.i18n = "passwordIdle";
+    passwordStatus.textContent = currentDictionary().passwordIdle;
+    passwordLength.focus();
+  });
+
   document.getElementById("language-toggle").addEventListener("click", () => {
     language = language === "id" ? "en" : "id";
     translate();
