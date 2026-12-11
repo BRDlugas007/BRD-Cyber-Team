@@ -48,6 +48,12 @@
   const encoderInput = document.getElementById("encoder-input");
   const encoderOutput = document.getElementById("encoder-output");
   const encoderStatus = document.getElementById("encoder-status");
+  const openEncoderTool = document.getElementById("open-encoder-tool");
+  if (openEncoderTool) openEncoderTool.addEventListener("click", () => {
+    const panel = document.getElementById("encoder-tool");
+    if (panel) panel.scrollIntoView({behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
+    if (encoderInput) encoderInput.focus({preventScroll:true});
+  });
   let encoderMode = "base64-encode";
 
   function currentDictionary() {
