@@ -46,7 +46,7 @@ Lihat `DECISIONS.md`. Jangan mengubah keputusan tanpa persetujuan dan catatan ba
 
 ## Masalah terbuka
 - Review UI oleh pemilik proyek sudah disetujui untuk saat ini; cakupan uji formal lintas browser/perangkat tidak dicatat secara terpisah.
-- Deployment preview tersedia di https://cloudflare-preview.brd-cyber-team.pages.dev. Deployment terbaru: `a8cb152f-4897-4208-8ebf-ffa7e01909d4` (commit `b95ffbfb7af3389682bf9b8c57cae75f289a9c75`, status sukses). Jangan mengubah visibilitas repo atau branch produksi.
+- Preview Cloudflare Pages tersedia di https://cloudflare-preview.brd-cyber-team.pages.dev; proyek terhubung ke GitHub dan membuat deployment preview otomatis dari push branch `cloudflare-preview`. Jangan mengubah visibilitas repo atau branch produksi.
 - Ketentuan, kuota, dan penggunaan komersial Cloudflare Pages tetap perlu diverifikasi sebelum peluncuran/penggunaan yang lebih luas.
 - Isu hukum, privasi, lisensi library, dukungan browser, dan detail desain tercatat di `PROJECT.md`.
 
