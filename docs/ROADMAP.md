@@ -23,7 +23,7 @@ Roadmap mengikuti Dokumen Induk v1.1. Jangan memulai fase berikutnya sebelum ger
 **Gerbang Fase A:** UI preview sudah diperiksa dan disetujui pemilik proyek untuk saat ini. Implementasi A1–A6 tersedia; tools masih placeholder dan bukan bagian dari UI yang dinyatakan berfungsi. Pemeriksaan teknis lintas browser/perangkat yang belum dilakukan tidak boleh diklaim.
 
 ## Fase B — Tools dasar
-- [ ] B1 Encoder/Decoder.
+- [ ] B1 Encoder/Decoder — implementasi tersedia di preview; menunggu QA manual Android Chrome dan desktop sebelum dinyatakan selesai.
 - [ ] B2 JWT Decoder.
 - [ ] B3 Password Generator.
 - [ ] B4 Hash.
