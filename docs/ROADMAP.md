@@ -1,0 +1,66 @@
+# BRD Cyber Team — Roadmap
+
+Roadmap mengikuti Dokumen Induk v1.1. Jangan memulai fase berikutnya sebelum gerbang fase sebelumnya terpenuhi. Semua tahap tunduk pada target biaya Rp0 dan persetujuan pemilik proyek untuk tindakan eksternal.
+
+## Fase 0 — Persiapan dan pembuktian alur HP
+- [ ] 0.1 Pastikan akun GitHub dan Cloudflare tersedia; jangan tautkan kartu.
+- [ ] 0.2 Siapkan repo dan dokumentasi setelah persetujuan pemilik proyek. (Repo sudah dibuat; dokumentasi awal sedang ditempatkan.)
+- [ ] 0.3 Hubungkan Cloudflare Pages setelah persetujuan; pastikan tidak ada langkah upgrade/biaya.
+- [ ] 0.4 Terbitkan halaman Hello sederhana dan cek di HP serta desktop.
+- [ ] 0.5 Uji alur edit dari HP sampai perubahan tayang; catat hambatan.
+
+**Gerbang Fase 0:** halaman Hello tampil di HP dan desktop; alur edit/deploy dari HP terbukti; biaya tetap Rp0; ketentuan layanan relevan diperiksa. Jika tidak lolos, berhenti dan evaluasi alternatif gratis.
+
+## Fase A — Kerangka UI
+- [ ] A1 Buat `base.css` dan `index.html` dasar.
+- [ ] A2 Navigasi responsif dan sistem terjemahan ID/EN.
+- [ ] A3 Home dengan hero Bodas dan tools unggulan.
+- [ ] A4 Katalog tools dengan kategori dan placeholder “Segera hadir”.
+- [ ] A5 Halaman Tentang, Privasi, Kontak, Dukung/Donasi; Community/Services/Members tetap terkunci.
+- [ ] A6 Halaman 404 dan kondisi kosong.
+- [ ] A7 Uji Android dan desktop; perbaiki dan perbarui STATE.
+
+**Gerbang Fase A:** halaman rencana terbuka dan responsif; tidak ada elemen yang berpura-pura berfungsi; biaya dan request jaringan sesuai kebijakan.
+
+## Fase B — Tools dasar
+- [ ] B1 Encoder/Decoder.
+- [ ] B2 JWT Decoder.
+- [ ] B3 Password Generator.
+- [ ] B4 Hash.
+
+**Gerbang Fase B:** setiap tool lolos definisi selesai dan uji manual Android Chrome serta desktop. Kebijakan Privasi dan kewajiban PSE ditinjau sebelum promosi publik luas.
+
+## Fase C — Gambar dan QR
+- [ ] C1 QR Generator.
+- [ ] C2 EXIF Analyzer.
+- [ ] C3 Pembersih metadata foto.
+- [ ] C4 QR Reader dengan decoder cadangan yang disetujui.
+
+## Fase D — Analisis
+- [ ] D1 Anatomi URL dan Ghost-meter.
+- [ ] D2 Scam Text Analyzer.
+- [ ] D3 Email Header Analyzer.
+- [ ] D4 Ekstraktor IOC dan defang.
+- [ ] D5 Integrasi QR Reader ke Anatomi URL.
+
+## Fase E — Edukasi
+- [ ] E1 Kerangka halaman Belajar.
+- [ ] E2 Tutorial per tool dalam dua bahasa.
+- [ ] E3 Panduan keamanan dasar.
+
+## Fase F — Penyempurnaan dan kajian
+- [ ] F1 Pencarian cepat Ctrl+K jika sederhana.
+- [ ] F2 PWA/offline hanya jika terbukti sederhana dan tidak menambah risiko/biaya.
+- [ ] F3 DNS Lookup setelah kuota, CORS, privasi, dan ketentuan penyedia diverifikasi.
+- [ ] F4 Pilih platform donasi setelah biaya/ketentuan diperiksa.
+
+## Fase G — Ditunda
+Login, komunitas, layanan, panel admin, pembayaran, dan fitur premium. Syarat mulai: kebutuhan nyata, validasi biaya/hukum/privasi, pemeriksaan hosting komersial, dan persetujuan tertulis pemilik proyek.
+
+## Definisi selesai
+- Tool berjalan untuk input normal, kosong, sangat panjang, dan Unicode sesuai karakteristiknya.
+- Lolos checklist khusus Android Chrome dan desktop; browser lain dinyatakan belum diuji bila belum diuji.
+- Tidak ada request jaringan yang tidak disetujui.
+- Fungsi, batas, dan peringatan tersedia dalam dua bahasa.
+- Katalog dan STATE diperbarui.
+- Halaman benar di HP/desktop, akses keyboard memadai, dan tidak merusak halaman lain.
