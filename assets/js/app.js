@@ -340,6 +340,199 @@
     hashAlgorithm.focus();
   });
 
+
+  const qrGenInput = document.getElementById("qr-generator-input");
+  const qrGenPreview = document.getElementById("qr-generator-preview");
+  const qrGenDownload = document.getElementById("qr-generator-download");
+  const qrGenStatus = document.getElementById("qr-generator-status");
+  const qrGenRun = document.getElementById("qr-generator-run");
+  if (document.getElementById("open-qr-generator-tool")) document.getElementById("open-qr-generator-tool").addEventListener("click", () => {
+    document.getElementById("qr-generator-tool").scrollIntoView({behavior:"smooth",block:"start"});
+    qrGenInput.focus({preventScroll:true});
+  });
+  if (qrGenRun) qrGenRun.addEventListener("click", () => {
+    qrGenPreview.hidden = true; qrGenDownload.hidden = true;
+    try {
+      const value = qrGenInput.value.trim();
+      if (!value || value.length > 1500 || typeof window.qrcode !== "function") throw new Error("invalid");
+      const qr = window.qrcode(0, "M");
+      qr.addData(value, "Byte"); qr.make();
+      const dataUrl = qr.createDataURL(5, 20);
+      qrGenPreview.src = dataUrl; qrGenPreview.alt = "Generated QR Code";
+      qrGenPreview.hidden = false; qrGenDownload.href = dataUrl; qrGenDownload.hidden = false;
+      qrGenStatus.dataset.i18n = "qrGenSuccess"; qrGenStatus.textContent = currentDictionary().qrGenSuccess;
+    } catch (error) {
+      qrGenStatus.dataset.i18n = "qrGenInvalid"; qrGenStatus.textContent = currentDictionary().qrGenInvalid;
+    }
+  });
+  document.getElementById("qr-generator-clear").addEventListener("click", () => {
+    qrGenInput.value = ""; qrGenPreview.removeAttribute("src"); qrGenPreview.hidden = true; qrGenDownload.removeAttribute("href"); qrGenDownload.hidden = true;
+    qrGenStatus.dataset.i18n = "qrGenIdle"; qrGenStatus.textContent = currentDictionary().qrGenIdle;
+  });
+
+  const exifFile = document.getElementById("exif-file");
+  const exifOutput = document.getElementById("exif-output");
+  const exifStatus = document.getElementById("exif-status");
+  if (document.getElementById("open-exif-tool")) document.getElementById("open-exif-tool").addEventListener("click", () => {
+    document.getElementById("exif-tool").scrollIntoView({behavior:"smooth",block:"start"}); exifFile.focus({preventScroll:true});
+  });
+  function readExif(arrayBuffer) {
+    const view = new DataView(arrayBuffer);
+    const length = view.byteLength;
+    if (length < 4 || view.getUint16(0, false) !== 0xFFD8) throw new Error("not-jpeg");
+    let tiff = -1;
+    for (let offset = 2; offset + 4 <= length;) {
+      if (view.getUint8(offset) !== 0xFF) throw new Error("bad-jpeg");
+      while (offset < length && view.getUint8(offset) === 0xFF) offset++;
+      const marker = view.getUint8(offset++);
+      if (marker === 0xD9 || marker === 0xDA) break;
+      if (marker === 0x01 || (marker >= 0xD0 && marker <= 0xD7)) continue;
+      if (offset + 2 > length) throw new Error("bad-jpeg");
+      const segmentLength = view.getUint16(offset, false);
+      if (segmentLength < 2 || offset + segmentLength > length) throw new Error("bad-jpeg");
+      const dataStart = offset + 2;
+      if (marker === 0xE1 && segmentLength >= 8 &&
+          view.getUint8(dataStart) === 0x45 && view.getUint8(dataStart+1) === 0x78 &&
+          view.getUint8(dataStart+2) === 0x69 && view.getUint8(dataStart+3) === 0x66 &&
+          view.getUint8(dataStart+4) === 0 && view.getUint8(dataStart+5) === 0) { tiff = dataStart + 6; break; }
+      offset += segmentLength;
+    }
+    if (tiff < 0 || tiff + 8 > length) return null;
+    const order = view.getUint16(tiff, false);
+    const little = order === 0x4949;
+    if (!little && order !== 0x4D4D) throw new Error("bad-tiff");
+    const u16 = (p) => { if (p < tiff || p+2 > length) throw new Error("bad-tiff"); return view.getUint16(p,little); };
+    const u32 = (p) => { if (p < tiff || p+4 > length) throw new Error("bad-tiff"); return view.getUint32(p,little); };
+    if (u16(tiff+2) !== 42) throw new Error("bad-tiff");
+    const types = {1:1,2:1,3:2,4:4,5:8,7:1,9:4,10:8};
+    function ifd(rel) {
+      const start = tiff + rel;
+      const count = u16(start);
+      if (count > 4096 || start + 2 + count*12 + 4 > length) throw new Error("bad-ifd");
+      const entries = new Map();
+      for (let i=0;i<count;i++) {
+        const p=start+2+i*12, tag=u16(p), type=u16(p+2), n=u32(p+4), unit=types[type];
+        if (!unit || n > 1000000) continue;
+        const bytes=n*unit, data=bytes<=4 ? p+8 : tiff+u32(p+8);
+        if (data < tiff || data+bytes > length) continue;
+        entries.set(tag,{type,count:n,data});
+      }
+      return entries;
+    }
+    function ascii(e) {
+      if (!e || e.type!==2) return "";
+      let out="";
+      for(let i=0;i<Math.min(e.count,256);i++){const ch=view.getUint8(e.data+i);if(ch===0)break;out+=String.fromCharCode(ch);}
+      return out.trim();
+    }
+    function nums(e) {
+      if(!e || e.type!==5) return [];
+      const out=[];
+      for(let i=0;i<Math.min(e.count,3);i++){const n=u32(e.data+i*8),d=u32(e.data+i*8+4);out.push(d?n/d:null);}
+      return out;
+    }
+    const root=ifd(u32(tiff+4));
+    const exifPtr=root.get(0x8769),gpsPtr=root.get(0x8825);
+    const exif=exifPtr ? ifd(u32(exifPtr.data)) : new Map();
+    const gps=gpsPtr ? ifd(u32(gpsPtr.data)) : new Map();
+    const rows=[];
+    const add=(label,value)=>{if(value!=="" && value!==null && value!==undefined) rows.push(label+": "+value);};
+    add("Make",ascii(root.get(0x010F))); add("Model",ascii(root.get(0x0110)));
+    add("DateTime",ascii(root.get(0x0132))); add("DateTimeOriginal",ascii(exif.get(0x9003)));
+    add("DateTimeDigitized",ascii(exif.get(0x9004))); add("Software",ascii(root.get(0x0131)));
+    const orient=root.get(0x0112); if(orient && orient.type===3) add("Orientation",u16(orient.data));
+    const lat=nums(gps.get(2)),lon=nums(gps.get(4));
+    if(lat.length===3 && lon.length===3 && lat.every(Number.isFinite) && lon.every(Number.isFinite)) {
+      let latDec=lat[0]+lat[1]/60+lat[2]/3600,lonDec=lon[0]+lon[1]/60+lon[2]/3600;
+      if(ascii(gps.get(1)).toUpperCase()==="S") latDec=-latDec;
+      if(ascii(gps.get(3)).toUpperCase()==="W") lonDec=-lonDec;
+      add("GPS latitude",latDec.toFixed(6)); add("GPS longitude",lonDec.toFixed(6));
+    }
+    return rows;
+  }
+  document.getElementById("exif-run").addEventListener("click", async () => {
+    exifOutput.value="";
+    const file=exifFile.files && exifFile.files[0];
+    if(!file){exifStatus.dataset.i18n="exifInvalid";exifStatus.textContent=currentDictionary().exifInvalid;return;}
+    try {
+      const rows=readExif(await file.arrayBuffer());
+      if(rows===null){exifStatus.dataset.i18n="exifNoData";exifStatus.textContent=currentDictionary().exifNoData;return;}
+      exifOutput.value=rows.length ? rows.join("\n") : currentDictionary().exifNoData;
+      exifStatus.dataset.i18n="exifSuccess";exifStatus.textContent=currentDictionary().exifSuccess;
+    } catch(error) { exifOutput.value="";exifStatus.dataset.i18n="exifInvalid";exifStatus.textContent=currentDictionary().exifInvalid; }
+  });
+  document.getElementById("exif-clear").addEventListener("click",()=>{
+    exifFile.value="";exifOutput.value="";exifStatus.dataset.i18n="exifIdle";exifStatus.textContent=currentDictionary().exifIdle;
+  });
+
+  const cleanerFile=document.getElementById("cleaner-file"),cleanerPreview=document.getElementById("cleaner-preview");
+  const cleanerDownload=document.getElementById("cleaner-download"),cleanerStatus=document.getElementById("cleaner-status");
+  let cleanerObjectUrl="";
+  if(document.getElementById("open-metadata-cleaner-tool")) document.getElementById("open-metadata-cleaner-tool").addEventListener("click",()=>{
+    document.getElementById("metadata-cleaner-tool").scrollIntoView({behavior:"smooth",block:"start"});cleanerFile.focus({preventScroll:true});
+  });
+  document.getElementById("cleaner-run").addEventListener("click",async()=>{
+    cleanerPreview.hidden=true;cleanerDownload.hidden=true;
+    const file=cleanerFile.files&&cleanerFile.files[0];
+    if(!file||!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>15*1024*1024){cleanerStatus.dataset.i18n="cleanerInvalid";cleanerStatus.textContent=currentDictionary().cleanerInvalid;return;}
+    let sourceUrl="";
+    try {
+      sourceUrl=URL.createObjectURL(file);
+      const img=new Image();
+      await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=sourceUrl;});
+      const width=img.naturalWidth,height=img.naturalHeight;
+      if(!width||!height||width>10000||height>10000||width*height>40000000) throw new Error("image-too-large");
+      const canvas=document.createElement("canvas");canvas.width=width;canvas.height=height;
+      const ctx=canvas.getContext("2d");if(!ctx) throw new Error("canvas-unavailable");
+      ctx.drawImage(img,0,0);
+      const mime=file.type==="image/png"?"image/png":file.type==="image/webp"?"image/webp":"image/jpeg";
+      const blob=await new Promise(resolve=>canvas.toBlob(resolve,mime,mime==="image/jpeg"?0.92:undefined));
+      if(!blob) throw new Error("encode-failed");
+      if(cleanerObjectUrl) URL.revokeObjectURL(cleanerObjectUrl);
+      cleanerObjectUrl=URL.createObjectURL(blob);
+      cleanerPreview.src=cleanerObjectUrl;cleanerPreview.hidden=false;
+      const ext=mime==="image/png"?"png":mime==="image/webp"?"webp":"jpg";
+      cleanerDownload.href=cleanerObjectUrl;cleanerDownload.download=(file.name.replace(/\.[^.]+$/,"")||"image")+"-cleaned."+ext;cleanerDownload.hidden=false;
+      cleanerStatus.dataset.i18n="cleanerSuccess";cleanerStatus.textContent=currentDictionary().cleanerSuccess;
+    } catch(error) {cleanerStatus.dataset.i18n="cleanerInvalid";cleanerStatus.textContent=currentDictionary().cleanerInvalid;}
+    finally {if(sourceUrl)URL.revokeObjectURL(sourceUrl);}
+  });
+  document.getElementById("cleaner-clear").addEventListener("click",()=>{
+    cleanerFile.value="";cleanerPreview.removeAttribute("src");cleanerPreview.hidden=true;cleanerDownload.removeAttribute("href");cleanerDownload.hidden=true;
+    if(cleanerObjectUrl){URL.revokeObjectURL(cleanerObjectUrl);cleanerObjectUrl="";}
+    cleanerStatus.dataset.i18n="cleanerIdle";cleanerStatus.textContent=currentDictionary().cleanerIdle;
+  });
+
+  const qrReaderFile=document.getElementById("qr-reader-file"),qrReaderOutput=document.getElementById("qr-reader-output"),qrReaderStatus=document.getElementById("qr-reader-status");
+  if(document.getElementById("open-qr-reader-tool")) document.getElementById("open-qr-reader-tool").addEventListener("click",()=>{
+    document.getElementById("qr-reader-tool").scrollIntoView({behavior:"smooth",block:"start"});qrReaderFile.focus({preventScroll:true});
+  });
+  document.getElementById("qr-reader-run").addEventListener("click",async()=>{
+    qrReaderOutput.value="";
+    const file=qrReaderFile.files&&qrReaderFile.files[0];
+    if(!file||!["image/jpeg","image/png","image/webp"].includes(file.type)){qrReaderStatus.dataset.i18n="qrReaderInvalid";qrReaderStatus.textContent=currentDictionary().qrReaderInvalid;return;}
+    let sourceUrl="";
+    try {
+      if(typeof window.jsQR!=="function") throw new Error("decoder-unavailable");
+      sourceUrl=URL.createObjectURL(file);
+      const img=new Image();
+      await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=sourceUrl;});
+      const scale=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));
+      const width=Math.max(1,Math.round(img.naturalWidth*scale)),height=Math.max(1,Math.round(img.naturalHeight*scale));
+      const canvas=document.createElement("canvas");canvas.width=width;canvas.height=height;
+      const ctx=canvas.getContext("2d",{willReadFrequently:true});if(!ctx)throw new Error("canvas-unavailable");
+      ctx.drawImage(img,0,0,width,height);
+      const imageData=ctx.getImageData(0,0,width,height);
+      const result=window.jsQR(imageData.data,width,height,{inversionAttempts:"attemptBoth"});
+      if(!result){qrReaderStatus.dataset.i18n="qrReaderNotFound";qrReaderStatus.textContent=currentDictionary().qrReaderNotFound;}
+      else {qrReaderOutput.value=result.data;qrReaderStatus.dataset.i18n="qrReaderSuccess";qrReaderStatus.textContent=currentDictionary().qrReaderSuccess;}
+    } catch(error) {qrReaderOutput.value="";qrReaderStatus.dataset.i18n="qrReaderInvalid";qrReaderStatus.textContent=currentDictionary().qrReaderInvalid;}
+    finally {if(sourceUrl)URL.revokeObjectURL(sourceUrl);}
+  });
+  document.getElementById("qr-reader-clear").addEventListener("click",()=>{
+    qrReaderFile.value="";qrReaderOutput.value="";qrReaderStatus.dataset.i18n="qrReaderIdle";qrReaderStatus.textContent=currentDictionary().qrReaderIdle;
+  });
+
   document.getElementById("language-toggle").addEventListener("click", () => {
     language = language === "id" ? "en" : "id";
     translate();
