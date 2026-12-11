@@ -270,6 +270,76 @@
     passwordLength.focus();
   });
 
+  const hashAlgorithm = document.getElementById("hash-algorithm");
+  const hashSource = document.getElementById("hash-source");
+  const hashTextWrap = document.getElementById("hash-text-wrap");
+  const hashFileWrap = document.getElementById("hash-file-wrap");
+  const hashText = document.getElementById("hash-text");
+  const hashFile = document.getElementById("hash-file");
+  const hashOutput = document.getElementById("hash-output");
+  const hashStatus = document.getElementById("hash-status");
+  const hashRun = document.getElementById("hash-run");
+  const openHashTool = document.getElementById("open-hash-tool");
+  if (openHashTool) openHashTool.addEventListener("click", () => {
+    const panel = document.getElementById("hash-tool");
+    if (panel) panel.scrollIntoView({behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
+    if (hashAlgorithm) hashAlgorithm.focus({preventScroll:true});
+  });
+
+  if (hashSource) hashSource.addEventListener("change", () => {
+    const useFile = hashSource.value === "file";
+    hashTextWrap.hidden = useFile;
+    hashFileWrap.hidden = !useFile;
+  });
+
+  async function processHash() {
+    if (!hashAlgorithm || !hashSource || !hashOutput || !hashStatus || !hashRun) return;
+    hashOutput.value = "";
+    const dictionary = currentDictionary();
+    hashRun.disabled = true;
+    hashStatus.dataset.i18n = "hashWorking";
+    hashStatus.textContent = dictionary ? dictionary.hashWorking : "Calculating...";
+    try {
+      if (!window.crypto || !window.crypto.subtle || typeof window.crypto.subtle.digest !== "function") {
+        throw new Error("crypto-unavailable");
+      }
+      const algorithm = hashAlgorithm.value;
+      if (!["SHA-1", "SHA-256", "SHA-384", "SHA-512"].includes(algorithm)) throw new Error("invalid-algorithm");
+      let data;
+      if (hashSource.value === "file") {
+        const file = hashFile.files && hashFile.files[0];
+        if (!file) throw new Error("missing-file");
+        data = await file.arrayBuffer();
+      } else {
+        data = new TextEncoder().encode(hashText.value);
+      }
+      const digest = await window.crypto.subtle.digest(algorithm, data);
+      hashOutput.value = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+      hashStatus.dataset.i18n = "hashSuccess";
+      hashStatus.textContent = dictionary ? dictionary.hashSuccess : "Hash complete.";
+    } catch (error) {
+      hashOutput.value = "";
+      hashStatus.dataset.i18n = "hashInvalid";
+      hashStatus.textContent = dictionary ? dictionary.hashInvalid : "Could not calculate hash. Check the input and browser support.";
+    } finally {
+      hashRun.disabled = false;
+    }
+  }
+
+  const hashClear = document.getElementById("hash-clear");
+  if (hashRun) hashRun.addEventListener("click", processHash);
+  if (hashClear) hashClear.addEventListener("click", () => {
+    hashText.value = "";
+    hashFile.value = "";
+    hashOutput.value = "";
+    hashSource.value = "text";
+    hashTextWrap.hidden = false;
+    hashFileWrap.hidden = true;
+    hashStatus.dataset.i18n = "hashIdle";
+    hashStatus.textContent = currentDictionary().hashIdle;
+    hashAlgorithm.focus();
+  });
+
   document.getElementById("language-toggle").addEventListener("click", () => {
     language = language === "id" ? "en" : "id";
     translate();
