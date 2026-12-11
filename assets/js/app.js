@@ -1,7 +1,7 @@
 (() => {
   "use strict";
-  const pages = ["home", "tools", "learn", "analysis", "about"];
-  const labels = {id:{home:"Beranda",tools:"Tools",learn:"Belajar",analysis:"Analisis",about:"Tentang BRD"},en:{home:"Home",tools:"Tools",learn:"Learn",analysis:"Analysis",about:"About BRD"}};
+  const pages = ["home", "tools", "learn", "analysis", "about", "privacy", "contact", "support", "notfound"];
+  const labels = {id:{home:"Beranda",tools:"Tools",learn:"Belajar",analysis:"Analisis",about:"Tentang BRD",privacy:"Kebijakan Privasi",contact:"Kontak",support:"Dukung BRD",notfound:"Tidak ditemukan"},en:{home:"Home",tools:"Tools",learn:"Learn",analysis:"Analysis",about:"About BRD",privacy:"Privacy Policy",contact:"Contact",support:"Support BRD",notfound:"Not found"}};
   let language = "id";
 
   function translate() {
@@ -22,7 +22,7 @@
 
   function updateRoute() {
     const requested = location.hash.replace(/^#/, "").toLowerCase();
-    const page = pages.includes(requested) ? requested : "home";
+    const page = requested === "" ? "home" : (pages.includes(requested) ? requested : "notfound");
     document.querySelectorAll("[data-page]").forEach((section) => {
       const active = section.dataset.page === page;
       section.classList.toggle("active", active);
