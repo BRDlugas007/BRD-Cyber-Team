@@ -1,7 +1,7 @@
 # BRD Cyber Team — STATE
 
 **Versi dokumen acuan:** 1.1  
-**Status proyek:** UI Fase A (A1–A6) tersedia di branch `cloudflare-preview`, sudah di-deploy ke Cloudflare Pages preview, diperiksa oleh pemilik proyek, dan disetujui untuk saat ini. Tahap UI awal selesai; pengembangan berikutnya dimulai dari Fase B.
+**Status proyek:** UI Fase A (A1–A7) tersedia di branch `cloudflare-preview`, sudah di-deploy ke Cloudflare Pages preview, diperiksa oleh pemilik proyek, dan disetujui untuk saat ini. Tahap UI awal selesai; pengembangan berikutnya dimulai dari Fase B.
 
 ## Identitas publik terbaru
 - Nama: BRD Cyber Team.
@@ -17,7 +17,7 @@ Fase B — implementasi tools dasar. Tugas pertama: B1 Encoder/Decoder.
 - [x] Arsip sumber v1.0 dicatat di `docs/archive/README.md`; PDF asli `Tab 1.pdf` tetap utuh di ChatGPT Library, belum tersalin sebagai PDF biner ke repo.
 - [x] A1 — struktur HTML dan sistem CSS dasar.
 - [x] A2 — navigasi desktop/mobile dan terjemahan ID/EN.
-- [x] A3 — Home dengan hero maskot hantu BRD, identitas BRD Cyber Team, motto, dan keterangan Indonesia.
+- [x] A3 — Home dengan hero maskot hantu BRD dan identitas BRD Cyber Team; motto/tagline dan deskripsi identitas tambahan tidak digunakan.
 - [x] A4 — katalog empat tool rencana dengan filter kategori yang berfungsi; seluruh tool tetap berstatus Segera hadir.
 - [x] A5 — halaman Tentang, Privasi, Kontak, dan Dukung BRD. Kanal kontak/donasi dinyatakan belum dibuka; Community/Services/Members tetap ditunda.
 - [x] A6 — halaman 404 statis dan kondisi kosong.
