@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B0F14">
+  <meta name="description" content="BRD Cyber Team — portal keamanan digital, tools lokal, dan edukasi yang mengutamakan privasi.">
+  <title>BRD Cyber Team — Digital Security, Made Clear</title>
+  <link rel="icon" href="./assets/img/bodas.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/css/base.css">
+  <script src="./assets/i18n/strings.js" defer></script>
+  <script src="./assets/js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Lewati ke konten</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navigasi utama">
+      <a class="brand" href="#home" aria-label="BRD Cyber Team, beranda">
+        <span class="brand-mark"><img src="./assets/img/bodas.svg" alt=""></span>
+        <span class="brand-copy"><strong>BRD<span>.</span></strong><small>CYBER TEAM</small></span>
+      </a>
+      <div class="sidebar-label" data-i18n="workspace">WORKSPACE</div>
+      <nav class="side-nav">
+        <a href="#home" data-route="home"><span class="nav-icon">⌂</span><span data-i18n="home">Beranda</span></a>
+        <a href="#tools" data-route="tools"><span class="nav-icon">⌘</span><span data-i18n="tools">Tools</span><span class="nav-count">04</span></a>
+        <a href="#learn" data-route="learn"><span class="nav-icon">▤</span><span data-i18n="learn">Belajar</span></a>
+        <a href="#analysis" data-route="analysis"><span class="nav-icon">⌁</span><span data-i18n="analysis">Analisis</span></a>
+      </nav>
+      <div class="sidebar-label second-label" data-i18n="aboutLabel">TENTANG</div>
+      <nav class="side-nav">
+        <a href="#about" data-route="about"><span class="nav-icon">◉</span><span data-i18n="about">Tentang BRD</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-chip"><span class="status-dot"></span><span data-i18n="privacy">Mengutamakan privasi</span></div>
+        <p>BRD CYBER TEAM <span>·</span> <span data-i18n="build">Fondasi awal</span></p>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <div class="mobile-brand"><img src="./assets/img/bodas.svg" alt=""><strong>BRD<span>.</span></strong></div>
+        <div class="breadcrumb"><span>BRD</span><span class="crumb-slash">/</span><strong id="current-section">Beranda</strong></div>
+        <div class="top-actions">
+          <span class="system-status"><i></i><span data-i18n="staticSite">STATIC SITE</span></span>
+          <button class="lang-toggle" id="language-toggle" type="button" aria-label="Switch language">EN</button>
+        </div>
+      </header>
+
+      <main id="main" tabindex="-1">
+        <section class="page-view active" data-page="home">
+          <div class="hero">
+            <div class="hero-copy">
+              <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="heroEyebrow">DIGITAL SECURITY HUB</span></div>
+              <h1 data-i18n-html="heroTitle">Keamanan digital,<br><em>lebih mudah dipahami.</em></h1>
+              <p class="hero-lead" data-i18n="heroLead">Ruang untuk memahami risiko digital, menggunakan tools yang praktis, dan belajar melindungi diri di internet.</p>
+              <div class="hero-actions">
+                <a class="button button-primary" href="#tools"><span data-i18n="exploreTools">Jelajahi Tools</span><span aria-hidden="true">↗</span></a>
+                <a class="text-link" href="#about"><span data-i18n="aboutProject">Kenali BRD</span><span aria-hidden="true">→</span></a>
+              </div>
+              <div class="hero-footnote"><span class="tiny-shield">◇</span><span data-i18n="localPromise">Privasi sebagai prinsip. Bukan sekadar slogan.</span></div>
+            </div>
+            <div class="hero-art" aria-label="Maskot Bodas, hantu putih BRD">
+              <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+              <div class="art-coordinate">BRD / 001</div>
+              <img src="./assets/img/bodas.svg" alt="Maskot Bodas, hantu putih dengan ekspresi ramah">
+              <div class="art-caption"><span class="caption-dot"></span><span>BODAS</span><small>THE BRD GUARDIAN</small></div>
+            </div>
+          </div>
+
+          <div class="section-heading">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="startHere">MULAI DARI SINI</span></div><h2 data-i18n="quickAccess">Akses cepat</h2></div>
+            <a class="subtle-link" href="#tools"><span data-i18n="allTools">Semua tools</span> <span>→</span></a>
+          </div>
+          <div class="quick-grid">
+            <a class="quick-card" href="#tools"><span class="card-symbol mint">⌘</span><span class="quick-meta">01 / TOOLS</span><strong data-i18n="cardToolsTitle">Peralatan digital</strong><p data-i18n="cardToolsDesc">Kumpulan utilitas untuk kebutuhan keamanan sehari-hari.</p><span class="card-arrow">↗</span></a>
+            <a class="quick-card" href="#learn"><span class="card-symbol purple">▤</span><span class="quick-meta">02 / KNOWLEDGE</span><strong data-i18n="cardLearnTitle">Belajar & memahami</strong><p data-i18n="cardLearnDesc">Panduan praktis untuk mengenali risiko digital.</p><span class="card-arrow">↗</span></a>
+            <a class="quick-card" href="#analysis"><span class="card-symbol amber">⌁</span><span class="quick-meta">03 / INTELLIGENCE</span><strong data-i18n="cardAnalysisTitle">Ruang analisis</strong><p data-i18n="cardAnalysisDesc">Memahami indikasi ancaman dengan konteks yang jelas.</p><span class="card-arrow">↗</span></a>
+          </div>
+
+          <div class="notice-strip"><span class="notice-icon">i</span><p data-i18n="honestyNote">BRD masih dalam tahap awal. Fitur yang belum tersedia akan ditandai dengan jelas—tidak ada hasil pemeriksaan atau kemampuan yang diklaim sebelum benar-benar diuji.</p></div>
+        </section>
+
+        <section class="page-view" data-page="tools">
+          <div class="page-intro"><div class="eyebrow"><span class="eyebrow-line"></span><span>BRD / TOOLKIT</span></div><h1 data-i18n="toolsHeading">Tools <em>digital.</em></h1><p data-i18n="toolsIntro">Utilitas yang dirancang untuk membantu pekerjaan digital. Katalog ini menampilkan rencana fitur secara transparan.</p></div>
+          <div class="filter-row"><span class="filter-label" data-i18n="catalog">KATALOG</span><span class="filter-pill active" data-i18n="all">Semua</span><span class="filter-pill">ENCODE</span><span class="filter-pill">ANALYZE</span><span class="catalog-count">04 <span data-i18n="planned">DIRANCANG</span></span></div>
+          <div class="tool-grid">
+            <article class="tool-card"><div class="tool-top"><span class="tool-symbol mint">↔</span><span class="tool-id">BRD-001</span></div><span class="tool-category">ENCODE / DECODE</span><h3>Base64 & URL Encoder</h3><p data-i18n="base64Desc">Encode dan decode teks, termasuk karakter Unicode.</p><span class="tool-status"><i></i><span data-i18n="comingSoon">Segera hadir</span></span></article>
+            <article class="tool-card"><div class="tool-top"><span class="tool-symbol purple">{ }</span><span class="tool-id">BRD-002</span></div><span class="tool-category">TOKEN INSPECTOR</span><h3>JWT Decoder</h3><p data-i18n="jwtDesc">Baca header dan payload JWT tanpa memverifikasi tanda tangan.</p><span class="tool-status"><i></i><span data-i18n="comingSoon">Segera hadir</span></span></article>
+            <article class="tool-card"><div class="tool-top"><span class="tool-symbol amber">⌑</span><span class="tool-id">BRD-003</span></div><span class="tool-category">PASSWORD</span><h3>Password Generator</h3><p data-i18n="passwordDesc">Buat password acak menggunakan Web Crypto di browser.</p><span class="tool-status"><i></i><span data-i18n="comingSoon">Segera hadir</span></span></article>
+            <article class="tool-card"><div class="tool-top"><span class="tool-symbol blue">#</span><span class="tool-id">BRD-004</span></div><span class="tool-category">CRYPTOGRAPHY</span><h3>Hash Generator</h3><p data-i18n="hashDesc">Hitung hash SHA-1, SHA-256, SHA-384, dan SHA-512.</p><span class="tool-status"><i></i><span data-i18n="comingSoon">Segera hadir</span></span></article>
+          </div>
+          <div class="notice-strip"><span class="notice-icon">i</span><p data-i18n="toolDisclaimer">Katalog ini adalah daftar rencana, bukan fitur aktif. Jangan masukkan token, password, atau data rahasia ke tool yang belum tersedia.</p></div>
+        </section>
+
+        <section class="page-view" data-page="learn">
+          <div class="page-intro"><div class="eyebrow"><span class="eyebrow-line"></span><span>BRD / KNOWLEDGE</span></div><h1 data-i18n-html="learnHeading">Belajar <em>tanpa panik.</em></h1><p data-i18n="learnIntro">Pengetahuan keamanan digital yang jelas, bertahap, dan bisa dipraktikkan.</p></div>
+          <div class="empty-panel"><div class="empty-mark">▤</div><span class="quick-meta">KNOWLEDGE BASE / 00</span><h2 data-i18n="learnSoon">Pustaka sedang disiapkan.</h2><p data-i18n="learnSoonDesc">Materi akan disusun setelah fondasi tools prioritas stabil. Kami memilih panduan yang bisa dipertanggungjawabkan, bukan sekadar memenuhi halaman.</p><span class="tool-status"><i></i><span data-i18n="comingSoon">Segera hadir</span></span></div>
+        </section>
+
+        <section class="page-view" data-page="analysis">
+          <div class="page-intro"><div class="eyebrow"><span class="eyebrow-line"></span><span>BRD / INTELLIGENCE</span></div><h1 data-i18n-html="analysisHeading">Pahami <em>indikasinya.</em></h1><p data-i18n="analysisIntro">Ruang untuk mengurai sinyal, konteks, dan kemungkinan risiko digital secara bertanggung jawab.</p></div>
+          <div class="analysis-grid"><div class="analysis-panel"><span class="panel-index">01 — METHOD</span><h2 data-i18n="methodTitle">Analisis dengan konteks.</h2><p data-i18n="methodDesc">Temuan teknis perlu dibaca bersama konteks. Satu indikator tidak cukup untuk menyimpulkan sebuah pesan, file, atau tautan berbahaya.</p></div><div class="analysis-panel accent-panel"><span class="panel-index">02 — PRINCIPLE</span><h2 data-i18n="principleTitle">Indikasi, bukan vonis.</h2><p data-i18n="principleDesc">Hasil alat bantu tidak menjamin sesuatu aman atau berbahaya. Keputusan tetap membutuhkan pemeriksaan dan pertimbangan manusia.</p></div></div>
+          <div class="notice-strip"><span class="notice-icon">i</span><p data-i18n="analysisSoon">Modul analisis belum aktif. Tidak ada pemeriksaan eksternal yang dijalankan dari halaman ini.</p></div>
+        </section>
+
+        <section class="page-view" data-page="about">
+          <div class="page-intro"><div class="eyebrow"><span class="eyebrow-line"></span><span>BRD / ABOUT</span></div><h1 data-i18n-html="aboutHeading">Kenalan dengan <em>BRD.</em></h1><p data-i18n="aboutIntro">Beurit Bodas — inisiatif portal keamanan digital dan bantuan yang dibangun secara bertahap.</p></div>
+          <div class="about-layout"><div class="about-main"><h2 data-i18n="whyTitle">Dibuat untuk membantu, bukan menakut-nakuti.</h2><p data-i18n="whyDesc">Keamanan digital sering terasa rumit. BRD ingin menghadirkan alat dan penjelasan yang praktis agar orang dapat memahami risiko dan mengambil langkah perlindungan yang masuk akal.</p><h2 data-i18n="privacyTitle">Privasi sejak awal.</h2><p data-i18n="privacyDesc">Arah teknis versi awal adalah pemrosesan lokal di browser, tanpa akun, tanpa database pengguna, dan tanpa pengiriman input ke server untuk tools lokal. Implementasi setiap tool tetap harus diperiksa sebelum klaim ini berlaku untuk tool tersebut.</p></div><aside class="about-aside"><img src="./assets/img/bodas.svg" alt="Maskot Bodas"><span class="quick-meta">BRD / BEURIT BODAS</span><strong data-i18n="mascotCaption">Kecil, sigap, dan selalu waspada.</strong><p data-i18n="mascotDesc">Bodas adalah identitas visual BRD: ramah untuk diajak belajar, serius saat menjaga keamanan.</p></aside></div>
+          <div class="notice-strip"><span class="notice-icon">i</span><p data-i18n="contactNote">BRD masih dalam tahap pembangunan. Kanal komunitas, layanan bantuan, dan kontak resmi belum dibuka.</p></div>
+        </section>
+      </main>
+      <footer class="footer"><span>© <span id="year">2026</span> BRD CYBER TEAM</span><span data-i18n="footerLine">Dibangun bertahap. Diuji dengan jujur.</span></footer>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Navigasi bawah">
+    <a href="#home" data-route="home"><span>⌂</span><small data-i18n="home">Beranda</small></a>
+    <a href="#tools" data-route="tools"><span>⌘</span><small data-i18n="tools">Tools</small></a>
+    <a href="#learn" data-route="learn"><span>▤</span><small data-i18n="learn">Belajar</small></a>
+    <a href="#analysis" data-route="analysis"><span>⌁</span><small data-i18n="analysis">Analisis</small></a>
+    <a href="#about" data-route="about"><span>◉</span><small data-i18n="more">Lainnya</small></a>
+  </nav>
+</body>
+</html>
