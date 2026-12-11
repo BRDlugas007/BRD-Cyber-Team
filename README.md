@@ -1,6 +1,9 @@
 # BRD Cyber Team
 
-Portal keamanan digital dan bantuan yang dikembangkan bertahap: tools, edukasi, dan analisis indikasi ancaman dengan prinsip privasi dan kejujuran hasil.\n\n**Motto:** STAY ALERT. STAY GHOSTED.  \n**Author:** `lugaz_cyber_brd007`
+Portal keamanan digital dan bantuan yang dikembangkan bertahap: tools, edukasi, dan analisis indikasi ancaman dengan prinsip privasi dan kejujuran hasil.
+
+**Motto:** STAY ALERT. STAY GHOSTED.  
+**Author:** `lugaz_cyber_brd007`
 
 > **Status:** Fondasi antarmuka Fase A dan halaman informasi sudah diimplementasikan di repository. Pemeriksaan statis selesai; preview publik dan QA perangkat nyata belum dilakukan.
 
