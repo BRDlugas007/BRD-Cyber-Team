@@ -9,7 +9,7 @@
 - Nama Beurit Bodas tidak digunakan pada identitas publik.
 
 ## Fase aktif
-Fase B — B1–B4 diterima/dianggap beres oleh pemilik proyek (✓). Tidak ada QA lanjutan yang sedang berjalan pada fase ini.
+Fase C — implementasi C1–C4 sudah tersedia di preview. Tugas aktif: QA manual satu per satu mulai C1, lalu C2, C3, dan C4. Belum ada hasil QA manual C1–C4 yang dicatat.
 
 ## Selesai
 - [x] Repository `BRDlugas007/BRD-Cyber-Team` dibuat dan tetap private.
@@ -30,14 +30,16 @@ Fase B — B1–B4 diterima/dianggap beres oleh pemilik proyek (✓). Tidak ada 
 - [x] B3 — Password Generator tersedia di preview; panjang 8–128, empat kelompok karakter, crypto.getRandomValues dengan rejection sampling dan shuffle acak. QA manual khusus tidak dicatat; diterima pemilik proyek sebagai beres.
 - [x] B4 — Hash Generator tersedia di preview; teks/file, SHA-1/256/384/512 via Web Crypto. QA manual khusus tidak dicatat; diterima pemilik proyek sebagai beres.
 - [x] Preview Cloudflare Pages berhasil di-deploy pada branch `cloudflare-preview`; URL preview terakhir: https://cloudflare-preview.brd-cyber-team.pages.dev. Keberhasilan deployment tercatat, tetapi bukan bukti seluruh tools sudah berfungsi.
+- [x] Fase C — C1 QR Generator, C2 EXIF Analyzer, C3 Metadata Cleaner, dan C4 QR Reader telah diimplementasikan pada preview. QR Generator memakai qrcode-generator 2.0.4 (MIT) dan QR Reader memakai jsQR 1.4.0 (Apache-2.0); keduanya disimpan lokal di assets/vendor, bukan CDN. EXIF Analyzer mendukung JPEG dan tag terpilih; Metadata Cleaner mendukung JPEG/PNG/WebP hingga 15 MB; QR Reader membaca file gambar tanpa kamera dan tidak membuka tautan otomatis. QA manual C1–C4 belum dilakukan.
 
 ## Tugas aktif
-Fase B1–B4 telah ditutup berdasarkan keputusan pemilik proyek bahwa seluruhnya dianggap beres (✓). Catatan keterbatasan: B1 diuji manual di HP untuk enam skenario; B2 diuji manual di HP untuk enam skenario; B3 dan B4 belum memiliki catatan QA manual khusus; QA desktop/PC belum dilakukan.
+Implementasi C1–C4 selesai dan tersedia di preview. QA manual C1–C4 belum dilakukan; tidak ada klaim lulus fungsi sampai pengguna menguji.
 
 ## Tugas berikutnya
-1. Fase B dianggap beres sesuai keputusan pemilik proyek; QA desktop/PC dapat dilakukan kemudian jika diperlukan.
-2. Jika QA lanjutan dilakukan, prioritaskan B3 dan B4, lalu lengkapi skenario B2 yang belum diuji.
-3. Pertahankan repo private, branch `cloudflare-preview`, dan target biaya Rp0. Jangan ubah `main` atau pengaturan layanan tanpa persetujuan.
+1. QA manual C1 QR Generator pada HP.
+2. Lanjut C2 EXIF Analyzer, C3 Metadata Cleaner, lalu C4 QR Reader; satu tes per giliran.
+3. Catat hasil aktual, termasuk keterbatasan perangkat/browser.
+4. Pertahankan repo private, branch `cloudflare-preview`, dan target biaya Rp0. Jangan ubah `main`, menautkan kartu, mengaktifkan trial, atau layanan berbayar.
 
 ## Keputusan terkunci
 Lihat `DECISIONS.md`. Jangan mengubah keputusan tanpa persetujuan dan catatan baru.
