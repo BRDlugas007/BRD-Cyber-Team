@@ -6,7 +6,7 @@
 ## Identitas publik terbaru
 - Nama: BRD Cyber Team.
 - Motto: **STAY ALERT. STAY GHOSTED.**
-- Author: `lugaz_cyber_brd007`.
+- Identitas terlihat: Tim Keamanan Digital Indonesia · Keamanan Digital & Bantuan.\n- Author/Pendiri terlihat di halaman Tentang dan footer: `lugaz_cyber_brd007`.
 - Nama Beurit Bodas tidak digunakan pada identitas publik.
 
 ## Fase aktif
@@ -18,7 +18,7 @@ Fase A — verifikasi hasil implementasi UI.
 - [x] Arsip sumber v1.0 dicatat di `docs/archive/README.md`; PDF asli `Tab 1.pdf` tetap utuh di ChatGPT Library, belum tersalin sebagai PDF biner ke repo.
 - [x] A1 — struktur HTML dan sistem CSS dasar.
 - [x] A2 — navigasi desktop/mobile dan terjemahan ID/EN.
-- [x] A3 — Home dengan hero maskot hantu BRD dan akses cepat.
+- [x] A3 — Home dengan hero maskot hantu BRD, identitas BRD Cyber Team, motto, dan keterangan Indonesia.
 - [x] A4 — katalog empat tool rencana dengan filter kategori yang berfungsi; seluruh tool tetap berstatus Segera hadir.
 - [x] A5 — halaman Tentang, Privasi, Kontak, dan Dukung BRD. Kanal kontak/donasi dinyatakan belum dibuka; Community/Services/Members tetap ditunda.
 - [x] A6 — halaman 404 statis dan kondisi kosong.
