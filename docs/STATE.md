@@ -1,7 +1,7 @@
 # BRD Cyber Team — STATE
 
 **Versi dokumen acuan:** 1.1  
-**Status proyek:** UI Fase A (A1–A7) selesai dan disetujui pemilik proyek. Implementasi B1 Encoder/Decoder tersedia di preview branch; deployment terbaru sukses. QA manual Android Chrome dan desktop untuk B1 masih menunggu verifikasi.
+**Status proyek:** UI Fase A (A1–A7) selesai dan disetujui pemilik proyek. Implementasi seluruh tools Fase B (B1–B4) tersedia di branch `cloudflare-preview`; deployment preview terbaru sukses. QA manual satu per satu belum dimulai.
 
 ## Identitas publik terbaru
 - Nama: BRD Cyber Team.
@@ -9,7 +9,7 @@
 - Nama Beurit Bodas tidak digunakan pada identitas publik.
 
 ## Fase aktif
-Fase B — implementasi tools dasar. Tugas pertama: B1 Encoder/Decoder.
+Fase B — implementasi B1–B4 selesai tersedia di preview. Tugas aktif berikutnya: QA manual berurutan mulai B1, lalu B2, B3, dan B4.
 
 ## Selesai
 - [x] Repository `BRDlugas007/BRD-Cyber-Team` dibuat dan tetap private.
@@ -25,15 +25,19 @@ Fase B — implementasi tools dasar. Tugas pertama: B1 Encoder/Decoder.
 - [x] Pemeriksaan statis: seluruh 98 atribut terjemahan pada HTML memiliki key ID/EN; sembilan halaman memiliki route; aset lokal ditemukan; tidak ada skrip/CSS eksternal atau inline script.
 - [x] Sintaks JavaScript aplikasi diperiksa dengan `node --check`.
 - [x] A7 — pemilik proyek telah memeriksa UI preview terakhir dan menyatakan hasilnya oke untuk saat ini. Persetujuan ini menutup review UI awal; jangan mengubah desain lagi kecuali ada permintaan atau kebutuhan teknis nyata.
+- [x] B1 — Encoder/Decoder tersedia di preview; tombol Buka tool sudah dikonfirmasi bisa diklik. QA fungsi manual menunggu giliran setelah seluruh implementasi Fase B tersedia.
+- [x] B2 — JWT Decoder tersedia di preview; decode header/payload tiga segmen Base64URL, interpretasi klaim waktu exp/iat/nbf, tanpa verifikasi tanda tangan.
+- [x] B3 — Password Generator tersedia di preview; panjang 8–128, empat kelompok karakter, crypto.getRandomValues dengan rejection sampling dan shuffle acak.
+- [x] B4 — Hash Generator tersedia di preview; teks/file, SHA-1/256/384/512 via Web Crypto.
 - [x] Preview Cloudflare Pages berhasil di-deploy pada branch `cloudflare-preview`; URL preview terakhir: https://cloudflare-preview.brd-cyber-team.pages.dev. Keberhasilan deployment tercatat, tetapi bukan bukti seluruh tools sudah berfungsi.
 
 ## Tugas aktif
-B1 — QA manual Encoder/Decoder di preview pada Android Chrome dan desktop. Implementasi Base64 UTF-8 dan URL component encode/decode sudah tersedia. Pengujian logika otomatis di Node lulus untuk ASCII, Unicode, input kosong, input panjang (200.000 karakter), Base64 tanpa padding, Base64 rusak, UTF-8 rusak, URL Unicode, dan percent-encoding rusak. Pemeriksaan statis terjemahan ID/EN, output read-only, dan tidak adanya request jaringan pada implementasi tool juga lulus. Belum ada klaim QA browser/perangkat sampai pemeriksaan manual dilakukan.
+QA manual Fase B secara berurutan, dimulai dari B1 Encoder/Decoder. B1–B4 sudah diimplementasikan dan dideploy ke preview, tetapi belum dinyatakan selesai karena QA manual Android Chrome dan desktop belum dilakukan. Pengguna telah mengonfirmasi tombol B1 `Buka tool` dapat diklik; pengujian fungsi encoder/decoder tetap menunggu.
 
 ## Tugas berikutnya
-1. Selesaikan QA manual B1 Encoder/Decoder pada Android Chrome dan desktop; jangan mengerjakan B2 sebelum B1 lolos checklist.
-2. Setelah B1, lanjut B2 JWT Decoder, B3 Password Generator, lalu B4 Hash secara berurutan.
-3. Untuk setiap tool, perbarui katalog dan STATE; uji input normal, kosong, panjang, Unicode, batas kemampuan, dan privasi.
+1. QA manual B1 Encoder/Decoder pada Android Chrome dan desktop.
+2. Setelah B1 lolos, QA B2 JWT Decoder, lalu B3 Password Generator, dan B4 Hash Generator.
+3. Catat hasil tiap tool dan perbarui roadmap/STATE; jangan klaim lolos sebelum uji benar-benar selesai.
 4. Pertahankan repo private, branch `cloudflare-preview`, dan target biaya Rp0. Jangan ubah `main` atau pengaturan layanan tanpa persetujuan.
 
 ## Keputusan terkunci
@@ -41,7 +45,7 @@ Lihat `DECISIONS.md`. Jangan mengubah keputusan tanpa persetujuan dan catatan ba
 
 ## Masalah terbuka
 - Review UI oleh pemilik proyek sudah disetujui untuk saat ini; cakupan uji formal lintas browser/perangkat tidak dicatat secara terpisah.
-- Deployment preview tersedia di https://cloudflare-preview.brd-cyber-team.pages.dev. Jangan mengubah visibilitas repo atau branch produksi.
+- Deployment preview tersedia di https://cloudflare-preview.brd-cyber-team.pages.dev. Deployment terbaru: `29ee7050-750c-425c-b9b3-9b93c320cdf7` (commit `8dc291ee39bc7c52e1d515fd91567e9fa3164607`, status sukses). Jangan mengubah visibilitas repo atau branch produksi.
 - Ketentuan, kuota, dan penggunaan komersial Cloudflare Pages tetap perlu diverifikasi sebelum peluncuran/penggunaan yang lebih luas.
 - Isu hukum, privasi, lisensi library, dukungan browser, dan detail desain tercatat di `PROJECT.md`.
 
