@@ -2,7 +2,7 @@
 
 **Versi kerja:** 1.1  
 **Tanggal dokumen sumber:** 11 Desember 2026  
-**Status:** Implementasi awal Fase A tersedia di repo; pengujian perangkat dan deployment belum dilakukan  
+**Status:** UI Fase A (A1–A7) tersedia di branch `cloudflare-preview`, sudah di-deploy ke Cloudflare Pages preview, diperiksa dan disetujui pemilik proyek untuk saat ini. QA formal lintas perangkat/browser belum seluruhnya diverifikasi.  
 **Nama:** BRD Cyber Team (BRD = Beurit Bodas)  
 **Maskot:** Bodas, hantu putih yang baik hati dengan desain orisinal.
 
