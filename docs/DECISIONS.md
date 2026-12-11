@@ -1,0 +1,30 @@
+# BRD Cyber Team — Log Keputusan
+
+Log ini merangkum keputusan terkunci Dokumen Induk v1.1. Perubahan harus dicatat sebagai entri baru; jangan menghapus riwayat lama.
+
+| ID | Topik | Keputusan |
+|---|---|---|
+| D-01 | Nama dan maskot | BRD Cyber Team. Bodas: hantu putih lucu dan baik hati, desain orisinal. |
+| D-02 | Stack | HTML, CSS, JavaScript biasa; tanpa framework, build step, npm, backend, database, dan login pada versi awal. |
+| D-03 | Hosting | Rencana sumber: GitHub repo publik + Cloudflare Pages dan subdomain bawaan setelah validasi. Target Rp0. Repo yang dibuat pemilik saat ini private; visibilitas perlu diputuskan sebelum integrasi. |
+| D-04 | Gaya | Gelap, minimalis, aksen mint; ikuti palet Dokumen Induk. |
+| D-05 | Bahasa | Indonesia dan Inggris dengan tombol ganti; teks UI melalui satu file terjemahan. |
+| D-06 | Navigasi | Tab bar bawah di HP; sidebar kiri pada layar 768px ke atas. |
+| D-07 | Halaman belum aktif | Community, Services, Members terkunci atau ditandai belum tersedia. |
+| D-08 | Home | Hero dengan Bodas dan tools unggulan. |
+| D-09 | Katalog | Kartu grid; kategori Gambar dan Metadata, Encoding dan Kripto, Analisis Ancaman, Jaringan (Segera hadir). |
+| D-10 | Efek | Bodas melayang pelan, efek ketik judul hero, transisi halus; tanpa partikel; hormati prefers-reduced-motion. |
+| D-11 | Kontak/donasi | Kontak berupa tautan, bukan formulir. Tombol donasi placeholder sampai platform dan biaya diperiksa. |
+| D-12 | Monetisasi | Google AdSense dibatalkan. Urutan kajian: donasi, pengiklan langsung, fitur unlock; tidak aktif pada versi awal. |
+| D-13 | Urutan kerja | Kerangka UI setelah gerbang Fase 0; satu modul diselesaikan sebelum pindah. |
+| D-14 | Pembeda | Ghost-meter, lencana privasi, kartu laporan, hubungan antartools; hanya diterapkan jika aman dan realistis. |
+| D-15 | Pembuat kode | ChatGPT membantu sesuai aturan; pemilik proyek menyetujui tindakan eksternal dan menguji di perangkat. |
+| D-16 | Arah produk | Portal gabungan tools, edukasi, analisis, komunitas, dan layanan; visi jangka panjang, bukan peluncuran serentak. |
+| D-17 | Fokus awal | Website sederhana dan sedikit tools yang layak serta berfungsi; edukasi dan analisis bertahap; komunitas dan layanan ditunda. |
+| D-18 | Target pengguna | Semua kalangan, pemula sampai praktisi; penjelasan bertingkat tanpa menggandakan sistem. |
+| D-19 | Akses publik | Tools dan konten publik tanpa login; akun dan premium ditunda. |
+| D-20 | Otomatisasi | ChatGPT membantu riset, dokumentasi, perencanaan, desain, kode, dan review. Pembuatan akun/repo, perubahan layanan, publikasi, atau tindakan berbiaya memerlukan persetujuan pemilik. |
+
+## Riwayat tambahan
+- 2026-12-11: Dokumen kerja v1.1 menetapkan D-16 sampai D-20 dan menggantikan v1.0 sebagai acuan kerja; v1.0 tetap arsip.
+- 2026-12-11: Repository `BRD-Cyber-Team` dibuat private oleh pemilik. Ini berbeda dari rencana repo publik pada D-03 dan perlu keputusan sebelum hosting.
