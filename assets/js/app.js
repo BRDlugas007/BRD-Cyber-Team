@@ -355,9 +355,19 @@
     try {
       const value = qrGenInput.value.trim();
       if (!value || value.length > 1500 || typeof window.qrcode !== "function") throw new Error("invalid");
+      if (!window.qrcode.stringToBytesFuncs || !window.qrcode.stringToBytesFuncs["UTF-8"]) throw new Error("utf8-unavailable");
+      window.qrcode.stringToBytes = window.qrcode.stringToBytesFuncs["UTF-8"];
       const qr = window.qrcode(0, "M");
       qr.addData(value, "Byte"); qr.make();
-      const dataUrl = qr.createDataURL(5, 20);
+      const modules = qr.getModuleCount(), cell = 6, margin = 24, size = modules * cell + margin * 2;
+      const canvas = document.createElement("canvas"); canvas.width = size; canvas.height = size;
+      const context = canvas.getContext("2d"); if (!context) throw new Error("canvas-unavailable");
+      context.fillStyle = "#ffffff"; context.fillRect(0, 0, size, size);
+      context.fillStyle = "#000000";
+      for (let row = 0; row < modules; row++) for (let col = 0; col < modules; col++) {
+        if (qr.isDark(row, col)) context.fillRect(margin + col * cell, margin + row * cell, cell, cell);
+      }
+      const dataUrl = canvas.toDataURL("image/png");
       qrGenPreview.src = dataUrl; qrGenPreview.alt = "Generated QR Code";
       qrGenPreview.hidden = false; qrGenDownload.href = dataUrl; qrGenDownload.hidden = false;
       qrGenStatus.dataset.i18n = "qrGenSuccess"; qrGenStatus.textContent = currentDictionary().qrGenSuccess;
