@@ -18,9 +18,9 @@ Roadmap mengikuti Dokumen Induk v1.1. Jangan memulai fase berikutnya sebelum ger
 - [x] A4 Katalog tools dengan kategori dan placeholder “Segera hadir”.
 - [x] A5 Halaman Tentang, Privasi, Kontak, dan Dukung/Donasi (informasi status; kanal belum dibuka); Community/Services/Members tetap terkunci.
 - [x] A6 Halaman 404 dan kondisi kosong.
-- [ ] A7 Uji Android dan desktop; perbaiki dan perbarui STATE. (Belum dapat diselesaikan tanpa preview browser/perangkat nyata.)
+- [x] A7 Review UI oleh pemilik proyek: versi preview terakhir sudah diperiksa dan disetujui untuk saat ini. QA lintas browser/perangkat yang tidak secara khusus dikonfirmasi tetap dicatat sebagai belum terverifikasi.
 
-**Gerbang Fase A:** halaman rencana terbuka dan responsif; tidak ada elemen yang berpura-pura berfungsi; biaya dan request jaringan sesuai kebijakan.
+**Gerbang Fase A:** UI preview sudah diperiksa dan disetujui pemilik proyek untuk saat ini. Implementasi A1–A6 tersedia; tools masih placeholder dan bukan bagian dari UI yang dinyatakan berfungsi. Pemeriksaan teknis lintas browser/perangkat yang belum dilakukan tidak boleh diklaim.
 
 ## Fase B — Tools dasar
 - [ ] B1 Encoder/Decoder.
