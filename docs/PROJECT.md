@@ -1,0 +1,226 @@
+# BRD Cyber Team — Dokumen Induk Proyek
+
+**Versi kerja:** 1.1  
+**Tanggal dokumen sumber:** 11 Desember 2026  
+**Status:** Perencanaan (belum ada kode)  
+**Nama:** BRD Cyber Team (BRD = Beurit Bodas)  
+**Maskot:** Bodas, hantu putih yang baik hati dengan desain orisinal.
+
+## 0. Tata kelola dokumen
+
+Dokumen ini menjadi acuan proyek. Jika pesan lama atau jawaban AI bertentangan dengan keputusan yang tercatat, keputusan di dokumen kerja terbaru menjadi acuan. Usulan, asumsi, dan hal yang belum diverifikasi tidak boleh dianggap sebagai keputusan terkunci.
+
+Versi 1.1 adalah dokumen kerja terbaru. Versi 1.0 harus tetap diarsipkan dan tidak diubah. Perubahan keputusan dicatat di `DECISIONS.md`.
+
+## 1. Ringkasan dan tujuan
+
+BRD adalah portal web keamanan digital dengan arah jangka panjang yang menggabungkan:
+- Tools keamanan digital.
+- Edukasi dan panduan.
+- Analisis indikasi ancaman, penipuan, tautan, email, metadata, dan indikator ancaman.
+- Komunitas.
+- Layanan bantuan digital.
+
+Visi tersebut bukan target peluncuran serentak. Pengembangan dilakukan bertahap berdasarkan manfaat, kelayakan teknis, biaya, privasi, dan kemampuan pemeliharaan.
+
+Tujuan:
+- Menawarkan tools yang benar-benar berfungsi dan diuji.
+- Menyediakan edukasi untuk pemula dan pengguna berpengalaman.
+- Menyajikan analisis dengan batas kemampuan yang jelas.
+- Membuat portal modular yang dapat dikembangkan tanpa membangun ulang fondasi.
+- Menjaga target biaya operasional awal Rp0.
+
+## 2. Target versi awal
+
+- Website dapat digunakan dari HP dan desktop.
+- Sejumlah kecil tools prioritas berfungsi.
+- Tools dan konten publik dapat digunakan tanpa login.
+- Tidak menggunakan API berbayar, server khusus, atau penyimpanan data pengguna.
+- Fitur yang belum selesai diberi label **Segera hadir** atau dikunci.
+
+Target pengguna adalah semua kalangan, dari pemula sampai praktisi. Penjelasan dibuat bertingkat tanpa membuat dua sistem terpisah.
+
+## 3. Prinsip dan batasan
+
+### Biaya
+Tidak menggunakan VPS, domain berbayar, API berbayar, atau langganan pada tahap awal. Jika kuota gratis tidak cukup atau ketentuan layanan tidak cocok, fitur ditunda atau dievaluasi. Jangan otomatis berpindah ke layanan berbayar. Jangan menautkan kartu atau mengaktifkan upgrade tanpa persetujuan eksplisit pemilik proyek.
+
+### Privasi
+Utamakan pemrosesan di perangkat pengguna. Tool lokal tidak boleh mengunggah atau mengirim input ke pihak lain. Versi awal tidak menggunakan login, cookie, analytics, atau skrip pihak ketiga. Fitur eksternal harus menjelaskan data yang dikirim sebelum digunakan. Jangan tampilkan label “Diproses di perangkatmu” jika data sebenarnya keluar dari perangkat.
+
+### Akses
+Tools dan konten publik tanpa login. Akun, keanggotaan, dan premium ditunda sampai ada kebutuhan nyata serta evaluasi biaya, privasi, hukum, dan persetujuan pemilik proyek.
+
+### Kejujuran hasil
+Hasil analisis adalah indikasi, bukan kepastian. Setiap tool menjelaskan fungsi, batas kemampuan, dan peringatan. Jangan menyebut file, pesan, atau tautan “aman” berdasarkan pemeriksaan terbatas.
+
+### Fokus
+Selesaikan satu modul dan checklist pengujiannya sebelum berpindah ke modul berikutnya.
+
+## 4. Struktur situs yang direncanakan
+
+- Home.
+- Tools: katalog dan halaman masing-masing tool.
+- Belajar (Knowledge): artikel, tutorial, dan panduan.
+- Analisis (Intelligence): alat analisis lokal.
+- Lainnya: Community, Services, Members, Tentang BRD, Kebijakan Privasi, Kontak, Dukung/Donasi.
+
+Versi awal berfokus pada Home, katalog Tools, halaman tool yang aktif, dan informasi dasar. Belajar menyusul setelah tools prioritas stabil. Analisis berkembang setelah fondasi tools tersedia. Community, Services, Members, panel admin, dan akun ditunda. Panel admin tidak dibuat pada tahap awal; konten dikelola melalui repo setelah alur HP terbukti.
+
+## 5. Pengalaman dan desain
+
+- Gaya gelap, minimalis, aksen mint.
+- Mobile-first, tetap nyaman di desktop.
+- Font bawaan perangkat; ikon SVG inline.
+- Bahasa Indonesia dan Inggris; teks UI dipusatkan pada satu file terjemahan.
+- HP di bawah 768px: tab bar bawah lima slot (Home, Tools, Belajar, Analisis, Lainnya), kartu dua kolom, target sentuh minimal 44px.
+- Layar 768px ke atas: sidebar kiri.
+- Layar 1100px ke atas: konten maksimal 1100px; kartu 3–4 kolom.
+- Halaman tool di layar lebar: input kiri dan hasil kanan; di HP ditumpuk.
+- Fokus keyboard terlihat dan hormati `prefers-reduced-motion`.
+
+Palet dari dokumen sumber:
+- Latar `#0B0F14`
+- Kartu `#121821`
+- Garis `#1E2733`
+- Teks `#E6EDF3`
+- Teks redup `#8B98A5`
+- Mint `#3DDC97`
+- Bodas `#A78BFA`
+- Waspada `#FFB020`
+- Bahaya `#FF5C6C`
+
+Kontras palet belum diukur dan wajib diuji. Jangan menambah warna tanpa keputusan baru.
+
+## 6. Kandidat tools dan batasnya
+
+Daftar ini adalah kandidat/spesifikasi awal, bukan janji semua fitur masuk rilis pertama.
+
+| Tool | Fungsi rencana | Batas/peringatan |
+|---|---|---|
+| Encoder/Decoder | Base64 dan URL encode/decode; Unicode | Base64 bukan enkripsi |
+| JWT Decoder | Membaca header, payload, exp/iat/nbf | Tidak memverifikasi tanda tangan; jangan tempel token produksi |
+| Password Generator | Panjang 8–128, opsi karakter | Gunakan `crypto.getRandomValues`; tidak menyimpan password |
+| Hash | SHA-1/256/384/512 untuk teks dan file melalui Web Crypto | Tidak ada MD5/streaming di Web Crypto; file besar dapat membebani memori HP |
+| QR Generator | Membuat QR dari teks/URL dan unduh gambar | Jangan encode rahasia; uji Unicode dan teks panjang |
+| QR Reader | Membaca QR gambar/kamera | Dukungan browser tidak merata; kamera perlu HTTPS dan izin; hasil tidak dibuka otomatis |
+| EXIF Analyzer | Membaca metadata foto, waktu, kamera, GPS jika ada | Metadata bisa tidak ada; HEIC belum diverifikasi |
+| Pembersih metadata foto | Gambar ulang ke canvas dan unduh hasil | Format/kualitas dapat berubah; orientasi harus benar |
+| Anatomi URL | Mengurai URL dan menandai indikator | Tidak membuka URL; hasil hanya indikasi |
+| Scam Text Analyzer | Aturan indikasi urgensi, OTP/PIN, transfer, hadiah, penyamaran, tautan | Bisa salah positif/negatif; bukan kepastian |
+| Email Header Analyzer | Membaca Received dan informasi header | Header dapat dipalsukan |
+| Ekstraktor IOC & defang | Ekstrak indikator dan defang agar tidak aktif | Validasi format; jangan mengakses indikator otomatis |
+| DNS Lookup | Pertimbangkan kemudian | Kuota, CORS, privasi, dan ketentuan penyedia harus diverifikasi |
+
+Pembeda yang direncanakan:
+- Ghost-meter menunjukkan tingkat perhatian dan alasan, bukan jaminan aman.
+- Lencana “Diproses di perangkatmu” hanya jika tidak ada pengiriman data keluar.
+- Kartu laporan dengan Salin dan, jika layak, Unduh.
+- Hasil QR dapat diteruskan ke Anatomi URL tanpa membuka tautan otomatis.
+
+Semua pembeda harus dibuktikan melalui implementasi dan pengujian sebelum diklaim aktif.
+
+## 7. Arsitektur teknis rencana
+
+Stack awal: HTML, CSS, JavaScript biasa. Tidak ada framework, build step, npm, TypeScript, backend, database, login, cookie, analytics, skrip iklan, API berbayar, CDN font/ikon, atau gambar eksternal.
+
+Struktur awal yang direncanakan:
+
+```text
+/
+├── index.html
+├── assets/
+│   ├── css/base.css
+│   ├── js/app.js
+│   ├── i18n/strings.js
+│   └── img/
+├── tools/<nama>/
+│   ├── index.html
+│   └── tool.js
+├── pages/
+├── vendor/
+└── docs/
+    ├── PROJECT.md
+    ├── ROADMAP.md
+    ├── RULES.md
+    ├── STATE.md
+    └── DECISIONS.md
+```
+
+Aturan teknis:
+- Tidak ada request jaringan saat tool lokal digunakan, kecuali fitur eksternal yang diberi label dan disetujui.
+- Input pengguna tidak tepercaya: gunakan `textContent`, bukan `innerHTML`; tanpa `eval` atau `new Function`.
+- File diproses di memori dan tidak disimpan; lepaskan object URL setelah dipakai.
+- Hash menggunakan Web Crypto.
+- Acak untuk keamanan memakai `crypto.getRandomValues`; `Math.random` dilarang untuk kebutuhan keamanan.
+- Library pihak ketiga harus diajukan (nama, versi, lisensi, ukuran, alasan), disetujui, lalu disimpan versi tetap di `/vendor`; tanpa CDN.
+- CSP dan cara pemasangannya di Cloudflare Pages perlu dikaji sebelum peluncuran.
+
+## 8. Hosting dan batas biaya
+
+Rencana hosting: GitHub repository dan Cloudflare Pages dengan subdomain bawaan setelah validasi. Repo ini saat ini dibuat **private** sesuai pengaturan pemilik. Dokumen sumber versi 1.1 menyebut rencana repo publik + Cloudflare Pages; perbedaan visibilitas ini perlu diputuskan sebelum integrasi hosting, karena visibilitas repo dan pilihan hosting harus cocok.
+
+Angka kuota pada versi 1.0 belum diverifikasi ulang untuk versi 1.1. Jangan menjadikannya dasar keputusan tanpa pemeriksaan dokumentasi resmi terbaru. Hindari layanan dengan overage atau auto-upgrade. Jika kuota habis, hentikan/kurangi fitur dan evaluasi; jangan mengaktifkan layanan berbayar otomatis.
+
+## 9. Hukum, etika, dan keamanan
+
+Semua penggunaan tools keamanan harus sah dan berizin. BRD tidak boleh memfasilitasi akses tanpa izin, pengintaian, atau klaim kepastian yang tidak didukung.
+
+Hal berikut belum dipastikan dan perlu kajian sebelum peluncuran yang relevan:
+- Kewajiban PSE lingkup privat untuk bentuk layanan yang benar-benar dijalankan.
+- Aturan perlindungan data pribadi yang berlaku.
+- Ketentuan hosting dan penggunaan komersial.
+- Dukungan browser dan format file.
+- Lisensi, versi, ukuran, dan keamanan library eksternal.
+
+## 10. Monetisasi
+
+Google AdSense dibatalkan dalam keputusan versi 1.0. Monetisasi bukan prioritas versi awal:
+1. Donasi: opsi pertama untuk dikaji; platform belum dipilih.
+2. Pengiklan langsung: hanya setelah ada pengunjung nyata dan sponsor diberi label jelas. Hindari skrip pihak ketiga pada halaman tool yang menerima token/foto.
+3. Fitur unlock/premium: ditunda karena memerlukan login, pembayaran, backend, dan pemeriksaan izin hosting.
+
+Tidak menjual data pengguna, tidak menyembunyikan biaya, tidak memaksa pembayaran, dan tools inti tetap gratis. Tidak ada monetisasi tanpa persetujuan pemilik proyek.
+
+## 11. QA dan definisi selesai
+
+Perangkat utama: Android Chrome; desktop Chrome dan Firefox. iOS Safari diuji jika perangkat tersedia; jika belum, nyatakan belum diuji.
+
+Setiap tugas:
+- Smoke test Home, katalog, dan tools yang telah aktif.
+- Uji input normal, kosong, panjang, Unicode, dan skenario khusus.
+- Pastikan tidak ada request jaringan tanpa izin.
+- Uji keyboard, fokus, kontras, label, target sentuh, dan `prefers-reduced-motion`.
+- Catat performa setelah pengukuran; jangan mengarang target angka.
+- Prioritas bug: P0 data keluar tanpa sengaja; P1 fungsi utama rusak; P2 tampilan; P3 kosmetik.
+
+Tool selesai jika fungsi utama dan skenario uji lolos, batas/peringatan tersedia dalam ID/EN, tidak ada request tak disetujui, katalog dan STATE diperbarui, serta halaman tidak merusak halaman lain.
+
+## 12. Hal yang belum pasti
+
+1. Kenyamanan alur GitHub dan Cloudflare sepenuhnya dari HP.
+2. Ketentuan, kuota, dan penggunaan komersial Cloudflare Pages.
+3. Lisensi/versi/ukuran/keamanan library EXIF, QR, decoder QR cadangan, dan MD5.
+4. Dukungan HEIC dan format gambar untuk pembersih metadata.
+5. DNS over HTTPS: kuota, CORS, privasi, dan ketentuan penyedia.
+6. Kewajiban PSE lingkup privat dan aturan data pribadi.
+7. Platform donasi, biaya, dan ketentuannya.
+8. Penempatan maskot, persistensi bahasa, dan kontras palet.
+9. Target performa dan pemasangan CSP.
+10. Dukungan iOS Safari/browser lain yang belum diuji.
+11. Validasi kebutuhan pengguna melalui penggunaan nyata.
+
+## 13. Sumber awal dari dokumen induk
+
+Daftar berikut dipertahankan sebagai titik awal, bukan bukti bahwa informasi telah diperiksa ulang:
+- Cloudflare Pages limits: https://developers.cloudflare.com/pages/platform/limits/
+- Cloudflare Workers limits: https://developers.cloudflare.com/workers/platform/limits/
+- Supabase pricing: https://supabase.com/pricing
+- GitHub Pages limits: https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits
+- Web Crypto digest: https://developer.mozilla.org/docs/Web/API/SubtleCrypto/digest
+- BarcodeDetector support: https://caniuse.com/mdn-api-barcodedetector-barcodedetector
+- Cloudflare DNS over HTTPS: https://developers.cloudflare.com/1.1.1.1/encryption/dns-over-https/make-api-requests/dns-json/
+- Google publisher policies: https://support.google.com/publisherpolicies/answer/10502938
+- Informasi PSE yang dicantumkan sumber: https://www.antaranews.com/berita/5745187/kemkomdigi-minta-25-pse-penuhi-kewajiban-pendaftaran
+
+**Catatan:** verifikasi ulang sumber resmi dan catat tanggal pemeriksaan sebelum keputusan teknis, hukum, atau biaya dibuat.
