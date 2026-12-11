@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 340" role="img" aria-labelledby="title desc">
-<title id="title">Bodas, BRD mascot</title><desc id="desc">A friendly white ghost mascot with a subtle mint aura.</desc>
+<title id="title">BRD mascot</title><desc id="desc">A friendly white ghost mascot with a subtle mint aura.</desc>
 <defs><linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cbd7df"/></linearGradient><filter id="shadow" x="-40%" y="-30%" width="180%" height="180%"><feGaussianBlur stdDeviation="10"/></filter></defs>
 <ellipse cx="160" cy="310" rx="83" ry="13" fill="#3ddc97" opacity=".17" filter="url(#shadow)"/>
 <path d="M68 164C68 92 108 39 160 39s92 53 92 125v119c0 13-13 19-24 10l-19-16-22 19c-9 8-18 8-27 0l-21-18-22 18c-10 8-19 7-27-2l-16-17-20 15c-11 8-26 2-26-12V164Z" fill="url(#body)" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
