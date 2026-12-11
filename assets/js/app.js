@@ -22,6 +22,7 @@
     });
     document.getElementById("language-toggle").textContent = language === "id" ? "EN" : "ID";
     updateRoute();
+    if (jwtInput && jwtInput.value.trim()) processJwt();
   }
 
   function updateRoute() {
