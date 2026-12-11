@@ -1,7 +1,7 @@
 (() => {
   "use strict";
-  const pages = ["home", "tools", "learn", "analysis", "about", "privacy", "contact", "support", "notfound"];
-  const labels = {id:{home:"Beranda",tools:"Tools",learn:"Belajar",analysis:"Analisis",about:"Tentang BRD",privacy:"Kebijakan Privasi",contact:"Kontak",support:"Dukung BRD",notfound:"Tidak ditemukan"},en:{home:"Home",tools:"Tools",learn:"Learn",analysis:"Analysis",about:"About BRD",privacy:"Privacy Policy",contact:"Contact",support:"Support BRD",notfound:"Not found"}};
+  const pages = ["home", "tools", "learn", "analysis", "about"];
+  const labels = {id:{home:"Beranda",tools:"Tools",learn:"Belajar",analysis:"Analisis",about:"Tentang BRD"},en:{home:"Home",tools:"Tools",learn:"Learn",analysis:"Analysis",about:"About BRD"}};
   let language = "id";
 
   function translate() {
@@ -22,7 +22,7 @@
 
   function updateRoute() {
     const requested = location.hash.replace(/^#/, "").toLowerCase();
-    const page = requested === "" ? "home" : (pages.includes(requested) ? requested : "notfound");
+    const page = pages.includes(requested) ? requested : "home";
     document.querySelectorAll("[data-page]").forEach((section) => {
       const active = section.dataset.page === page;
       section.classList.toggle("active", active);
@@ -46,19 +46,6 @@
     translate();
   });
   window.addEventListener("hashchange", updateRoute);
-  document.querySelectorAll("[data-filter]").forEach((button) => {
-    button.addEventListener("click", () => {
-      const filter = button.dataset.filter;
-      document.querySelectorAll("[data-filter]").forEach((item) => {
-        const selected = item === button;
-        item.classList.toggle("active", selected);
-        item.setAttribute("aria-pressed", String(selected));
-      });
-      document.querySelectorAll(".tool-card[data-category]").forEach((card) => {
-        card.hidden = filter !== "all" && card.dataset.category !== filter;
-      });
-    });
-  });
   document.getElementById("year").textContent = String(new Date().getFullYear());
   translate();
 })();
