@@ -26,6 +26,9 @@ Log ini merangkum keputusan terkunci Dokumen Induk v1.1. Perubahan harus dicatat
 | D-20 | Otomatisasi | ChatGPT membantu riset, dokumentasi, perencanaan, desain, kode, dan review. Pembuatan akun/repo, perubahan layanan, publikasi, atau tindakan berbiaya memerlukan persetujuan pemilik. |
 | D-21 | Identitas publik | Nama publik BRD Cyber Team; motto **STAY ALERT. STAY GHOSTED.**; identitas bidang/lokasi **Tim Keamanan Digital Indonesia · Keamanan Digital & Bantuan**; author/pendiri `lugaz_cyber_brd007` harus terlihat pada halaman. Nama Beurit Bodas tidak digunakan pada identitas publik. |
 
+## Keputusan tambahan
+- **D-22 — Koreksi identitas publik (2026-12-11):** Untuk versi website saat ini, tampilkan hanya nama **BRD Cyber Team** dan author `lugaz_cyber_brd007`. Jangan menambahkan motto, tagline, atau deskripsi identitas lain yang tidak ada pada desain awal. Keputusan ini menggantikan bagian motto dan identitas bidang/lokasi pada D-21; nama Beurit Bodas tetap tidak digunakan pada identitas publik.
+
 ## Riwayat tambahan
 - 2026-12-11: Dokumen kerja v1.1 menetapkan D-16 sampai D-20 dan menggantikan v1.0 sebagai acuan kerja; v1.0 tetap arsip.
 - 2026-12-11: Repository `BRD-Cyber-Team` dibuat private oleh pemilik. Ini berbeda dari rencana repo publik pada D-03 dan perlu keputusan sebelum hosting.
