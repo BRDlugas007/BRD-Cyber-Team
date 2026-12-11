@@ -12,13 +12,13 @@ Roadmap mengikuti Dokumen Induk v1.1. Jangan memulai fase berikutnya sebelum ger
 **Gerbang Fase 0:** halaman Hello tampil di HP dan desktop; alur edit/deploy dari HP terbukti; biaya tetap Rp0; ketentuan layanan relevan diperiksa. Jika tidak lolos, berhenti dan evaluasi alternatif gratis.
 
 ## Fase A — Kerangka UI
-- [ ] A1 Buat `base.css` dan `index.html` dasar.
-- [ ] A2 Navigasi responsif dan sistem terjemahan ID/EN.
-- [ ] A3 Home dengan hero Bodas dan tools unggulan.
-- [ ] A4 Katalog tools dengan kategori dan placeholder “Segera hadir”.
-- [ ] A5 Halaman Tentang, Privasi, Kontak, Dukung/Donasi; Community/Services/Members tetap terkunci.
-- [ ] A6 Halaman 404 dan kondisi kosong.
-- [ ] A7 Uji Android dan desktop; perbaiki dan perbarui STATE.
+- [x] A1 Buat `base.css` dan `index.html` dasar.
+- [x] A2 Navigasi responsif dan sistem terjemahan ID/EN.
+- [x] A3 Home dengan hero Bodas dan tools unggulan.
+- [x] A4 Katalog tools dengan kategori dan placeholder “Segera hadir”.
+- [x] A5 Halaman Tentang, Privasi, Kontak, dan Dukung/Donasi (informasi status; kanal belum dibuka); Community/Services/Members tetap terkunci.
+- [x] A6 Halaman 404 dan kondisi kosong.
+- [ ] A7 Uji Android dan desktop; perbaiki dan perbarui STATE. (Belum dapat diselesaikan tanpa preview browser/perangkat nyata.)
 
 **Gerbang Fase A:** halaman rencana terbuka dan responsif; tidak ada elemen yang berpura-pura berfungsi; biaya dan request jaringan sesuai kebijakan.
 
