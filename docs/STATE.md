@@ -3,7 +3,7 @@
 **Versi dokumen acuan:** 1.1  
 **Status proyek:** Implementasi kode Fase A (A1–A6) sudah masuk repository. QA perangkat nyata dan preview publik belum dilakukan.
 
-## Fase aktif
+## Identitas publik terbaru\n- Nama: BRD Cyber Team.\n- Motto: **STAY ALERT. STAY GHOSTED.**\n- Author: `lugaz_cyber_brd007`.\n- Nama Beurit Bodas tidak digunakan pada identitas publik.\n\n## Fase aktif
 Fase A — verifikasi hasil implementasi UI.
 
 ## Selesai
