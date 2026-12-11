@@ -32,10 +32,13 @@ Urutan implementasi dan QA B1–B4 telah dijalankan. Pemilik proyek menetapkan B
 **Status gerbang:** Fase B ditutup berdasarkan keputusan penerimaan pemilik proyek. Ini tidak mengubah catatan bahwa QA desktop/PC belum dilakukan dan pengujian manual B3–B4 belum tercatat. Kebijakan Privasi dan kewajiban PSE tetap ditinjau sebelum promosi publik luas.
 
 ## Fase C — Gambar dan QR
-- [ ] C1 QR Generator.
-- [ ] C2 EXIF Analyzer.
-- [ ] C3 Pembersih metadata foto.
-- [ ] C4 QR Reader dengan decoder cadangan yang disetujui.
+Implementasi C1–C4 tersedia di preview. Seluruh tool masih menunggu QA manual; implementasi/deployment bukan bukti bahwa semua fungsi sudah lolos uji.
+- [x] C1 QR Generator — membuat QR dari teks/URL dan mengunduh PNG; library lokal qrcode-generator 2.0.4 (MIT).
+- [x] C2 EXIF Analyzer — membaca tag EXIF terpilih dari JPEG, termasuk koordinat GPS jika tersedia; tidak mendukung semua tag/format.
+- [x] C3 Metadata Cleaner — menggambar ulang JPEG, PNG, dan WebP melalui Canvas; batas file 15 MB; kualitas/format dapat berubah.
+- [x] C4 QR Reader — membaca QR dari file JPEG, PNG, dan WebP melalui jsQR 1.4.0 (Apache-2.0); hanya unggah gambar, tanpa kamera dan tanpa membuka tautan otomatis.
+
+**Status gerbang:** Implementasi C1–C4 selesai dan ter-deploy ke preview; QA manual HP/desktop belum dilakukan. Lanjutkan pengujian satu per satu mulai C1.
 
 ## Fase D — Analisis
 - [ ] D1 Anatomi URL dan Ghost-meter.
