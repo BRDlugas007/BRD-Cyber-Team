@@ -17,7 +17,7 @@ Fase A — verifikasi hasil implementasi UI.
 - [x] A5 — halaman Tentang, Privasi, Kontak, dan Dukung BRD. Kanal kontak/donasi dinyatakan belum dibuka; Community/Services/Members tetap ditunda.
 - [x] A6 — halaman 404 statis dan kondisi kosong.
 - [x] Header keamanan dasar untuk Cloudflare Pages disiapkan di `_headers`.
-- [x] Pemeriksaan statis: seluruh 94 atribut terjemahan pada HTML memiliki key ID/EN; sembilan halaman memiliki route; aset lokal ditemukan; tidak ada skrip/CSS eksternal atau inline script.
+- [x] Pemeriksaan statis: seluruh 98 atribut terjemahan pada HTML memiliki key ID/EN; sembilan halaman memiliki route; aset lokal ditemukan; tidak ada skrip/CSS eksternal atau inline script.
 - [x] Sintaks JavaScript aplikasi diperiksa dengan `node --check`.
 - [ ] A7 — pengujian tampilan dan navigasi pada Android Chrome serta desktop Chrome/Firefox belum dilakukan.
 - [ ] Belum ada preview/deployment. Tidak ada tool yang dinyatakan aktif.
