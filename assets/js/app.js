@@ -41,6 +41,90 @@
     window.scrollTo({top:0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
   }
 
+  const encoderInput = document.getElementById("encoder-input");
+  const encoderOutput = document.getElementById("encoder-output");
+  const encoderStatus = document.getElementById("encoder-status");
+  let encoderMode = "base64-encode";
+
+  function currentDictionary() {
+    return window.BRD_STRINGS && window.BRD_STRINGS[language];
+  }
+
+  function bytesToBase64(bytes) {
+    let binary = "";
+    const chunkSize = 0x8000;
+    for (let offset = 0; offset < bytes.length; offset += chunkSize) {
+      const chunk = bytes.subarray(offset, offset + chunkSize);
+      binary += String.fromCharCode(...chunk);
+    }
+    return btoa(binary);
+  }
+
+  function encodeBase64Utf8(value) {
+    return bytesToBase64(new TextEncoder().encode(value));
+  }
+
+  function decodeBase64Utf8(value) {
+    const compact = value.replace(/\s+/g, "");
+    if (compact === "") return "";
+    if (!/^[A-Za-z0-9+/]*={0,2}$/.test(compact)) throw new Error("invalid-base64");
+    const unpadded = compact.replace(/=+$/, "");
+    const padding = compact.length - unpadded.length;
+    const remainder = unpadded.length % 4;
+    if (remainder === 1 || (padding > 0 && (compact.length % 4 !== 0 || padding !== (4 - remainder)))) {
+      throw new Error("invalid-base64");
+    }
+    const normalized = unpadded + "=".repeat((4 - remainder) % 4);
+    if (!/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(normalized)) {
+      throw new Error("invalid-base64");
+    }
+    const binary = atob(normalized);
+    const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
+    return new TextDecoder("utf-8", {fatal:true}).decode(bytes);
+  }
+
+  function processEncoder() {
+    if (!encoderInput || !encoderOutput || !encoderStatus) return;
+    const input = encoderInput.value;
+    try {
+      let result;
+      switch (encoderMode) {
+        case "base64-encode": result = encodeBase64Utf8(input); break;
+        case "base64-decode": result = decodeBase64Utf8(input); break;
+        case "url-encode": result = encodeURIComponent(input); break;
+        case "url-decode": result = decodeURIComponent(input); break;
+        default: throw new Error("unknown-mode");
+      }
+      encoderOutput.value = result;
+      const dictionary = currentDictionary();
+      encoderStatus.textContent = dictionary ? dictionary.encoderSuccess : "Selesai.";
+    } catch (error) {
+      encoderOutput.value = "";
+      const dictionary = currentDictionary();
+      encoderStatus.textContent = dictionary ? dictionary.encoderInvalid : "Input tidak valid.";
+    }
+  }
+
+  document.querySelectorAll("[data-encoder-mode]").forEach((button) => {
+    button.addEventListener("click", () => {
+      encoderMode = button.dataset.encoderMode;
+      document.querySelectorAll("[data-encoder-mode]").forEach((item) => {
+        item.setAttribute("aria-pressed", String(item === button));
+        item.classList.toggle("button-primary", item === button);
+      });
+      if (encoderInput) encoderInput.focus();
+    });
+  });
+  const encoderRun = document.getElementById("encoder-run");
+  if (encoderRun) encoderRun.addEventListener("click", processEncoder);
+  const encoderClear = document.getElementById("encoder-clear");
+  if (encoderClear) encoderClear.addEventListener("click", () => {
+    encoderInput.value = "";
+    encoderOutput.value = "";
+    encoderStatus.textContent = currentDictionary().encoderIdle;
+    encoderInput.focus();
+  });
+
   document.getElementById("language-toggle").addEventListener("click", () => {
     language = language === "id" ? "en" : "id";
     translate();
