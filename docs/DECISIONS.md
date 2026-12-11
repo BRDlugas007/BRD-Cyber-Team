@@ -29,6 +29,8 @@ Log ini merangkum keputusan terkunci Dokumen Induk v1.1. Perubahan harus dicatat
 ## Keputusan tambahan
 - **D-22 — Koreksi identitas publik (2026-12-11):** Untuk versi website saat ini, tampilkan hanya nama **BRD Cyber Team** dan author `lugaz_cyber_brd007`. Jangan menambahkan motto, tagline, atau deskripsi identitas lain yang tidak ada pada desain awal. Keputusan ini menggantikan bagian motto dan identitas bidang/lokasi pada D-21; nama Beurit Bodas tetap tidak digunakan pada identitas publik.
 
+- **D-23 — Batas biaya dan library lokal (2026-12-11):** Target biaya proyek tetap Rp0. Tidak boleh mengaktifkan layanan/API/hosting/library berbayar, kartu pembayaran, trial berbayar, auto-upgrade, atau overage. Jika opsi gratis habis/tidak layak, hentikan atau tunda fitur. Monetisasi dan fitur premium baru dibahas setelah proyek final dan dengan persetujuan pemilik. Pemilik proyek memberi keleluasaan memilih cara teknis terbaik selama tidak menimbulkan biaya; library open-source gratis boleh digunakan dengan lisensi yang sesuai dan disimpan lokal di repo. C1 memakai qrcode-generator 2.0.4 (MIT) dan C4 memakai jsQR 1.4.0 (Apache-2.0), dengan teks lisensi di assets/vendor/THIRD_PARTY_NOTICES.md; tidak dimuat dari CDN.
+
 ## Riwayat tambahan
 - 2026-12-11: Dokumen kerja v1.1 menetapkan D-16 sampai D-20 dan menggantikan v1.0 sebagai acuan kerja; v1.0 tetap arsip.
 - 2026-12-11: Repository `BRD-Cyber-Team` dibuat private oleh pemilik. Ini berbeda dari rencana repo publik pada D-03 dan perlu keputusan sebelum hosting.
