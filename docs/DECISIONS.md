@@ -4,7 +4,7 @@ Log ini merangkum keputusan terkunci Dokumen Induk v1.1. Perubahan harus dicatat
 
 | ID | Topik | Keputusan |
 |---|---|---|
-| D-01 | Nama dan maskot | BRD Cyber Team. Bodas: hantu putih lucu dan baik hati, desain orisinal. |
+| D-01 | Nama dan maskot | BRD Cyber Team. Maskot: hantu putih lucu dan baik hati, desain orisinal. |
 | D-02 | Stack | HTML, CSS, JavaScript biasa; tanpa framework, build step, npm, backend, database, dan login pada versi awal. |
 | D-03 | Hosting | Rencana sumber: GitHub repo publik + Cloudflare Pages dan subdomain bawaan setelah validasi. Target Rp0. Repo yang dibuat pemilik saat ini private; visibilitas perlu diputuskan sebelum integrasi. |
 | D-04 | Gaya | Gelap, minimalis, aksen mint; ikuti palet Dokumen Induk. |
@@ -13,7 +13,7 @@ Log ini merangkum keputusan terkunci Dokumen Induk v1.1. Perubahan harus dicatat
 | D-07 | Halaman belum aktif | Community, Services, Members terkunci atau ditandai belum tersedia. |
 | D-08 | Home | Hero dengan Bodas dan tools unggulan. |
 | D-09 | Katalog | Kartu grid; kategori Gambar dan Metadata, Encoding dan Kripto, Analisis Ancaman, Jaringan (Segera hadir). |
-| D-10 | Efek | Bodas melayang pelan, efek ketik judul hero, transisi halus; tanpa partikel; hormati prefers-reduced-motion. |
+| D-10 | Efek | maskot melayang pelan, efek ketik judul hero, transisi halus; tanpa partikel; hormati prefers-reduced-motion. |
 | D-11 | Kontak/donasi | Kontak berupa tautan, bukan formulir. Tombol donasi placeholder sampai platform dan biaya diperiksa. |
 | D-12 | Monetisasi | Google AdSense dibatalkan. Urutan kajian: donasi, pengiklan langsung, fitur unlock; tidak aktif pada versi awal. |
 | D-13 | Urutan kerja | Kerangka UI setelah gerbang Fase 0; satu modul diselesaikan sebelum pindah. |
