@@ -3,7 +3,7 @@
 Portal keamanan digital dan bantuan yang dikembangkan bertahap: tools, edukasi, dan analisis indikasi ancaman dengan prinsip privasi dan kejujuran hasil.
 
 **Motto:** STAY ALERT. STAY GHOSTED.  
-**Author:** `lugaz_cyber_brd007`
+**Identitas:** Tim keamanan digital Indonesia — Keamanan Digital & Bantuan.  \n**Author / Pendiri:** `lugaz_cyber_brd007`
 
 > **Status:** Fondasi antarmuka Fase A dan halaman informasi sudah diimplementasikan di repository. Pemeriksaan statis selesai; preview publik dan QA perangkat nyata belum dilakukan.
 
