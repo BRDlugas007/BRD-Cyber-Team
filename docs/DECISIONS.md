@@ -11,7 +11,7 @@ Log ini merangkum keputusan terkunci Dokumen Induk v1.1. Perubahan harus dicatat
 | D-05 | Bahasa | Indonesia dan Inggris dengan tombol ganti; teks UI melalui satu file terjemahan. |
 | D-06 | Navigasi | Tab bar bawah di HP; sidebar kiri pada layar 768px ke atas. |
 | D-07 | Halaman belum aktif | Community, Services, Members terkunci atau ditandai belum tersedia. |
-| D-08 | Home | Hero dengan Bodas dan tools unggulan. |
+| D-08 | Home | Hero dengan maskot hantu BRD dan tools unggulan. |
 | D-09 | Katalog | Kartu grid; kategori Gambar dan Metadata, Encoding dan Kripto, Analisis Ancaman, Jaringan (Segera hadir). |
 | D-10 | Efek | maskot melayang pelan, efek ketik judul hero, transisi halus; tanpa partikel; hormati prefers-reduced-motion. |
 | D-11 | Kontak/donasi | Kontak berupa tautan, bukan formulir. Tombol donasi placeholder sampai platform dan biaya diperiksa. |
@@ -23,8 +23,10 @@ Log ini merangkum keputusan terkunci Dokumen Induk v1.1. Perubahan harus dicatat
 | D-17 | Fokus awal | Website sederhana dan sedikit tools yang layak serta berfungsi; edukasi dan analisis bertahap; komunitas dan layanan ditunda. |
 | D-18 | Target pengguna | Semua kalangan, pemula sampai praktisi; penjelasan bertingkat tanpa menggandakan sistem. |
 | D-19 | Akses publik | Tools dan konten publik tanpa login; akun dan premium ditunda. |
-| D-20 | Otomatisasi | ChatGPT membantu riset, dokumentasi, perencanaan, desain, kode, dan review. Pembuatan akun/repo, perubahan layanan, publikasi, atau tindakan berbiaya memerlukan persetujuan pemilik. |\n| D-21 | Identitas publik | Nama publik BRD Cyber Team; motto **STAY ALERT. STAY GHOSTED.**; author `lugaz_cyber_brd007`. Nama Beurit Bodas tidak digunakan pada identitas publik. |
+| D-20 | Otomatisasi | ChatGPT membantu riset, dokumentasi, perencanaan, desain, kode, dan review. Pembuatan akun/repo, perubahan layanan, publikasi, atau tindakan berbiaya memerlukan persetujuan pemilik. |
+| D-21 | Identitas publik | Nama publik BRD Cyber Team; motto **STAY ALERT. STAY GHOSTED.**; author `lugaz_cyber_brd007`. Nama Beurit Bodas tidak digunakan pada identitas publik. |
 
 ## Riwayat tambahan
 - 2026-12-11: Dokumen kerja v1.1 menetapkan D-16 sampai D-20 dan menggantikan v1.0 sebagai acuan kerja; v1.0 tetap arsip.
-- 2026-12-11: Repository `BRD-Cyber-Team` dibuat private oleh pemilik. Ini berbeda dari rencana repo publik pada D-03 dan perlu keputusan sebelum hosting.\n- 2026-12-11: Identitas publik diperbarui dengan motto **STAY ALERT. STAY GHOSTED.** dan author `lugaz_cyber_brd007`; nama Beurit Bodas tidak digunakan pada website publik.
+- 2026-12-11: Repository `BRD-Cyber-Team` dibuat private oleh pemilik. Ini berbeda dari rencana repo publik pada D-03 dan perlu keputusan sebelum hosting.
+- 2026-12-11: Identitas publik diperbarui dengan motto **STAY ALERT. STAY GHOSTED.** dan author `lugaz_cyber_brd007`; nama Beurit Bodas tidak digunakan pada website publik.
