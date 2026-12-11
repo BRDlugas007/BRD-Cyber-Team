@@ -23,10 +23,11 @@ Roadmap mengikuti Dokumen Induk v1.1. Jangan memulai fase berikutnya sebelum ger
 **Gerbang Fase A:** UI preview sudah diperiksa dan disetujui pemilik proyek untuk saat ini. Implementasi A1–A6 tersedia; tools masih placeholder dan bukan bagian dari UI yang dinyatakan berfungsi. Pemeriksaan teknis lintas browser/perangkat yang belum dilakukan tidak boleh diklaim.
 
 ## Fase B — Tools dasar
-- [ ] B1 Encoder/Decoder — implementasi tersedia di preview; menunggu QA manual Android Chrome dan desktop sebelum dinyatakan selesai.
-- [ ] B2 JWT Decoder.
-- [ ] B3 Password Generator.
-- [ ] B4 Hash.
+Urutan disepakati: selesaikan implementasi B1–B4 terlebih dahulu, lalu lakukan QA manual satu per satu mulai B1 hingga B4. Semua tool sudah tersedia di branch `cloudflare-preview` dan deployment preview terbaru sukses; seluruhnya masih berstatus uji coba sampai QA manual selesai.
+- [ ] B1 Encoder/Decoder — implementasi tersedia; menunggu QA manual.
+- [ ] B2 JWT Decoder — implementasi tersedia; menunggu QA manual.
+- [ ] B3 Password Generator — implementasi tersedia; menunggu QA manual.
+- [ ] B4 Hash Generator — implementasi tersedia; menunggu QA manual.
 
 **Gerbang Fase B:** setiap tool lolos definisi selesai dan uji manual Android Chrome serta desktop. Kebijakan Privasi dan kewajiban PSE ditinjau sebelum promosi publik luas.
 
