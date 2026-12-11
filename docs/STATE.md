@@ -10,6 +10,7 @@ Fase 0 — persiapan dan pembuktian alur HP.
 - [x] Repository `BRDlugas007/BRD-Cyber-Team` dibuat.
 - [x] Repository saat ini bersifat private sesuai pengaturan pemilik.
 - [x] Dokumentasi awal v1.1 dimasukkan ke repo.
+- [x] Arsip sumber v1.0 dicatat di `docs/archive/README.md`; PDF asli `Tab 1.pdf` tetap utuh di ChatGPT Library, belum tersalin sebagai PDF biner ke repo.
 - [ ] Belum ada kode aplikasi.
 - [ ] Belum ada deployment.
 - [ ] Belum ada pengujian aplikasi di Android atau desktop.
