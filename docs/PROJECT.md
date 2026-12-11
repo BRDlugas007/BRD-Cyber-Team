@@ -102,10 +102,10 @@ Daftar ini adalah kandidat/spesifikasi awal, bukan janji semua fitur masuk rilis
 | JWT Decoder | Membaca header, payload, exp/iat/nbf | Tidak memverifikasi tanda tangan; jangan tempel token produksi |
 | Password Generator | Panjang 8–128, opsi karakter | Gunakan `crypto.getRandomValues`; tidak menyimpan password |
 | Hash | SHA-1/256/384/512 untuk teks dan file melalui Web Crypto | Tidak ada MD5/streaming di Web Crypto; file besar dapat membebani memori HP |
-| QR Generator | Membuat QR dari teks/URL dan unduh gambar | Jangan encode rahasia; uji Unicode dan teks panjang |
-| QR Reader | Membaca QR gambar/kamera | Dukungan browser tidak merata; kamera perlu HTTPS dan izin; hasil tidak dibuka otomatis |
-| EXIF Analyzer | Membaca metadata foto, waktu, kamera, GPS jika ada | Metadata bisa tidak ada; HEIC belum diverifikasi |
-| Pembersih metadata foto | Gambar ulang ke canvas dan unduh hasil | Format/kualitas dapat berubah; orientasi harus benar |
+| QR Generator | Membuat QR PNG dari teks/URL secara lokal; UTF-8 | Jangan encode rahasia; teks panjang dapat membuat QR padat; cek hasil scan |
+| QR Reader | Membaca QR dari unggahan JPEG/PNG/WebP menggunakan jsQR; tanpa kamera | Batas file 15 MB; hasil tidak dibuka otomatis; keberhasilan bergantung kualitas/resolusi gambar |
+| EXIF Analyzer | Membaca tag EXIF terpilih dari JPEG, termasuk GPS jika tersedia | Bukan pembaca semua tag; GPS sensitif; file dibatasi 15 MB |
+| Pembersih metadata foto | Gambar ulang JPEG/PNG/WebP melalui Canvas dan unduh hasil; batas 15 MB | Format/kualitas/profil warna dapat berubah; periksa hasil; tidak mendukung HEIC/GIF/animasi |
 | Anatomi URL | Mengurai URL dan menandai indikator | Tidak membuka URL; hasil hanya indikasi |
 | Scam Text Analyzer | Aturan indikasi urgensi, OTP/PIN, transfer, hadiah, penyamaran, tautan | Bisa salah positif/negatif; bukan kepastian |
 | Email Header Analyzer | Membaca Received dan informasi header | Header dapat dipalsukan |
@@ -153,7 +153,7 @@ Aturan teknis:
 - File diproses di memori dan tidak disimpan; lepaskan object URL setelah dipakai.
 - Hash menggunakan Web Crypto.
 - Acak untuk keamanan memakai `crypto.getRandomValues`; `Math.random` dilarang untuk kebutuhan keamanan.
-- Library pihak ketiga harus diajukan (nama, versi, lisensi, ukuran, alasan), disetujui, lalu disimpan versi tetap di `/vendor`; tanpa CDN.
+- Library pihak ketiga harus diajukan (nama, versi, lisensi, ukuran, alasan), disetujui, lalu disimpan versi tetap di `/vendor`; tanpa CDN. Pengecualian yang disetujui untuk Fase C: qrcode-generator 2.0.4 (MIT) dan jsQR 1.4.0 (Apache-2.0), keduanya disimpan lokal di `assets/vendor` dengan teks lisensi.
 - CSP dan cara pemasangannya di Cloudflare Pages perlu dikaji sebelum peluncuran.
 
 ## 8. Hosting dan batas biaya
@@ -200,7 +200,7 @@ Tool selesai jika fungsi utama dan skenario uji lolos, batas/peringatan tersedia
 
 1. Kenyamanan alur GitHub dan Cloudflare sepenuhnya dari HP.
 2. Ketentuan, kuota, dan penggunaan komersial Cloudflare Pages.
-3. Lisensi/versi/ukuran/keamanan library EXIF, QR, decoder QR cadangan, dan MD5.
+3. Lisensi/versi/ukuran/keamanan library tambahan; qrcode-generator 2.0.4 (MIT) dan jsQR 1.4.0 (Apache-2.0) telah dipatok dan disimpan lokal. Parser EXIF dibuat tanpa library tambahan.
 4. Dukungan HEIC dan format gambar untuk pembersih metadata.
 5. DNS over HTTPS: kuota, CORS, privasi, dan ketentuan penyedia.
 6. Kewajiban PSE lingkup privat dan aturan data pribadi.
