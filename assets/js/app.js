@@ -453,7 +453,7 @@
   document.getElementById("exif-run").addEventListener("click", async () => {
     exifOutput.value="";
     const file=exifFile.files && exifFile.files[0];
-    if(!file){exifStatus.dataset.i18n="exifInvalid";exifStatus.textContent=currentDictionary().exifInvalid;return;}
+    if(!file||file.type!=="image/jpeg"||file.size>15*1024*1024){exifStatus.dataset.i18n="exifInvalid";exifStatus.textContent=currentDictionary().exifInvalid;return;}
     try {
       const rows=readExif(await file.arrayBuffer());
       if(rows===null){exifStatus.dataset.i18n="exifNoData";exifStatus.textContent=currentDictionary().exifNoData;return;}
@@ -491,7 +491,7 @@
       if(cleanerObjectUrl) URL.revokeObjectURL(cleanerObjectUrl);
       cleanerObjectUrl=URL.createObjectURL(blob);
       cleanerPreview.src=cleanerObjectUrl;cleanerPreview.hidden=false;
-      const ext=mime==="image/png"?"png":mime==="image/webp"?"webp":"jpg";
+      const actualMime=blob.type||mime;const ext=actualMime==="image/png"?"png":actualMime==="image/webp"?"webp":"jpg";
       cleanerDownload.href=cleanerObjectUrl;cleanerDownload.download=(file.name.replace(/\.[^.]+$/,"")||"image")+"-cleaned."+ext;cleanerDownload.hidden=false;
       cleanerStatus.dataset.i18n="cleanerSuccess";cleanerStatus.textContent=currentDictionary().cleanerSuccess;
     } catch(error) {cleanerStatus.dataset.i18n="cleanerInvalid";cleanerStatus.textContent=currentDictionary().cleanerInvalid;}
@@ -510,13 +510,14 @@
   document.getElementById("qr-reader-run").addEventListener("click",async()=>{
     qrReaderOutput.value="";
     const file=qrReaderFile.files&&qrReaderFile.files[0];
-    if(!file||!["image/jpeg","image/png","image/webp"].includes(file.type)){qrReaderStatus.dataset.i18n="qrReaderInvalid";qrReaderStatus.textContent=currentDictionary().qrReaderInvalid;return;}
+    if(!file||!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>15*1024*1024){qrReaderStatus.dataset.i18n="qrReaderInvalid";qrReaderStatus.textContent=currentDictionary().qrReaderInvalid;return;}
     let sourceUrl="";
     try {
       if(typeof window.jsQR!=="function") throw new Error("decoder-unavailable");
       sourceUrl=URL.createObjectURL(file);
       const img=new Image();
       await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=sourceUrl;});
+      if(!img.naturalWidth||!img.naturalHeight||img.naturalWidth>10000||img.naturalHeight>10000||img.naturalWidth*img.naturalHeight>40000000)throw new Error("image-too-large");
       const scale=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));
       const width=Math.max(1,Math.round(img.naturalWidth*scale)),height=Math.max(1,Math.round(img.naturalHeight*scale));
       const canvas=document.createElement("canvas");canvas.width=width;canvas.height=height;
