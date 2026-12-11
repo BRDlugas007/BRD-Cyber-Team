@@ -32,13 +32,13 @@ Urutan implementasi dan QA B1–B4 telah dijalankan. Pemilik proyek menetapkan B
 **Status gerbang:** Fase B ditutup berdasarkan keputusan penerimaan pemilik proyek. Ini tidak mengubah catatan bahwa QA desktop/PC belum dilakukan dan pengujian manual B3–B4 belum tercatat. Kebijakan Privasi dan kewajiban PSE tetap ditinjau sebelum promosi publik luas.
 
 ## Fase C — Gambar dan QR
-Implementasi C1–C4 tersedia di preview. Seluruh tool masih menunggu QA manual; implementasi/deployment bukan bukti bahwa semua fungsi sudah lolos uji.
-- [x] C1 QR Generator — membuat QR dari teks/URL dan mengunduh PNG; library lokal qrcode-generator 2.0.4 (MIT).
-- [x] C2 EXIF Analyzer — membaca tag EXIF terpilih dari JPEG, termasuk koordinat GPS jika tersedia; tidak mendukung semua tag/format.
-- [x] C3 Metadata Cleaner — menggambar ulang JPEG, PNG, dan WebP melalui Canvas; batas file 15 MB; kualitas/format dapat berubah.
-- [x] C4 QR Reader — membaca QR dari file JPEG, PNG, dan WebP melalui jsQR 1.4.0 (Apache-2.0); hanya unggah gambar, tanpa kamera dan tanpa membuka tautan otomatis.
+Implementasi C1–C4 tersedia di preview. QA manual pengguna diterima untuk sebagian tes C1/C2; tes yang belum dikonfirmasi tetap terbuka.
+- [x] C1 QR Generator — membuat QR dari teks/URL dan mengunduh PNG; library lokal qrcode-generator 2.0.4 (MIT). Pengguna mengirim hasil QR yang terbaca kembali sebagai teks `BRD Cyber Team QR Test 🌏`; verifikasi unduhan file di perangkat belum dipisahkan.
+- [x] C2 EXIF Analyzer — membaca tag EXIF terpilih dari JPEG. Pengguna mengonfirmasi tag Make, Model, DateTime, DateTimeOriginal, DateTimeDigitized, Software, dan Orientation tampil dari foto TECNO; keberadaan GPS pada file uji belum terkonfirmasi.
+- [x] C3 Metadata Cleaner — menggambar ulang JPEG, PNG, dan WebP melalui Canvas; batas file 15 MB; kualitas/format dapat berubah. QA manual pengguna masih menunggu.
+- [x] C4 QR Reader — membaca QR dari file JPEG, PNG, dan WebP melalui jsQR 1.4.0 (Apache-2.0); hanya unggah gambar, tanpa kamera dan tanpa membuka tautan otomatis. QA manual pengguna masih menunggu.
 
-**Status gerbang:** Implementasi C1–C4 selesai dan ter-deploy ke preview; QA manual HP/desktop belum dilakukan. Lanjutkan pengujian satu per satu mulai C1.
+**Status gerbang:** Implementasi C1–C4 selesai dan ter-deploy ke preview. QA C1/C2 baru mencakup hasil yang dikonfirmasi di atas; C3/C4 masih menunggu. Lanjutkan QA sesuai urutan yang sedang berjalan.
 
 ## Fase D — Analisis
 - [ ] D1 Anatomi URL dan Ghost-meter.
@@ -60,6 +60,17 @@ Implementasi C1–C4 tersedia di preview. Seluruh tool masih menunggu QA manual;
 
 ## Fase G — Ditunda
 Login, komunitas, layanan, panel admin, pembayaran, dan fitur premium. Syarat mulai: kebutuhan nyata, validasi biaya/hukum/privasi, pemeriksaan hosting komersial, dan persetujuan tertulis pemilik proyek.
+
+## Fase H — BRD Image Intelligence (rencana, belum diimplementasikan)
+- [ ] H1 Spesifikasi batas file, pixel, jumlah gambar, pembatalan, dan fallback perangkat.
+- [ ] H2 Pipeline satu unggahan: validasi file → metadata → fingerprint ringan → ringkasan; satu tahap selesai sebelum tahap berikutnya.
+- [ ] H3 Analisis opsional: OCR, ELA/heatmap, geometri, blur/resampling, dan pembacaan struktur file; validasi library/ukuran/lisensi sebelum memilih.
+- [ ] H4 Korelasi multi-gambar secara berurutan: exact/near duplicate, perbandingan fingerprint, metadata yang tersedia, dan catatan relasi.
+- [ ] H5 Laporan bukti lokal dengan sumber data, waktu pencatatan, metode, keterbatasan, dan tingkat keyakinan; jangan menyamakan waktu unggah/rekam pengguna dengan waktu pertama di internet.
+- [ ] H6 Reverse-search link builder tanpa upload otomatis; layanan eksternal hanya dibuka atas tindakan eksplisit pengguna setelah peringatan privasi.
+- [ ] H7 Uji Android Chrome pada perangkat target, termasuk gambar besar, banyak gambar, pembatalan, tab latar, dan kondisi memori rendah; desktop diuji terpisah.
+
+**Gerbang Fase H:** tidak dimulai sebelum gerbang Fase C dan prioritas QA yang sedang berjalan diselesaikan. Implementasi wajib local-first, bertahap, konkurensi rendah, dapat dibatalkan, dan tidak mengklaim deteksi RAM bebas secara andal. Jika analisis tertentu terlalu berat di HP atau butuh layanan berbayar, fitur tersebut ditunda atau dijadikan opsional—bukan dipaksakan.
 
 ## Definisi selesai
 - Tool berjalan untuk input normal, kosong, sangat panjang, dan Unicode sesuai karakteristiknya.
