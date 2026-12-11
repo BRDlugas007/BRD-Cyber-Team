@@ -24,7 +24,7 @@ Log ini merangkum keputusan terkunci Dokumen Induk v1.1. Perubahan harus dicatat
 | D-18 | Target pengguna | Semua kalangan, pemula sampai praktisi; penjelasan bertingkat tanpa menggandakan sistem. |
 | D-19 | Akses publik | Tools dan konten publik tanpa login; akun dan premium ditunda. |
 | D-20 | Otomatisasi | ChatGPT membantu riset, dokumentasi, perencanaan, desain, kode, dan review. Pembuatan akun/repo, perubahan layanan, publikasi, atau tindakan berbiaya memerlukan persetujuan pemilik. |
-| D-21 | Identitas publik | Nama publik BRD Cyber Team; motto **STAY ALERT. STAY GHOSTED.**; author `lugaz_cyber_brd007`. Nama Beurit Bodas tidak digunakan pada identitas publik. |
+| D-21 | Identitas publik | Nama publik BRD Cyber Team; motto **STAY ALERT. STAY GHOSTED.**; identitas bidang/lokasi **Tim Keamanan Digital Indonesia · Keamanan Digital & Bantuan**; author/pendiri `lugaz_cyber_brd007` harus terlihat pada halaman. Nama Beurit Bodas tidak digunakan pada identitas publik. |
 
 ## Riwayat tambahan
 - 2026-12-11: Dokumen kerja v1.1 menetapkan D-16 sampai D-20 dan menggantikan v1.0 sebagai acuan kerja; v1.0 tetap arsip.
