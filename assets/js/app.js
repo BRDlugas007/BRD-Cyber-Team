@@ -46,6 +46,19 @@
     translate();
   });
   window.addEventListener("hashchange", updateRoute);
+  document.querySelectorAll("[data-filter]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const filter = button.dataset.filter;
+      document.querySelectorAll("[data-filter]").forEach((item) => {
+        const selected = item === button;
+        item.classList.toggle("active", selected);
+        item.setAttribute("aria-pressed", String(selected));
+      });
+      document.querySelectorAll(".tool-card[data-category]").forEach((card) => {
+        card.hidden = filter !== "all" && card.dataset.category !== filter;
+      });
+    });
+  });
   document.getElementById("year").textContent = String(new Date().getFullYear());
   translate();
 })();
