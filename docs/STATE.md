@@ -1,7 +1,7 @@
 # BRD Cyber Team — STATE
 
 **Versi dokumen acuan:** 1.1  
-**Status proyek:** UI Fase A (A1–A7) selesai dan disetujui pemilik proyek. Implementasi seluruh tools Fase B (B1–B4) tersedia di branch `cloudflare-preview`; deployment preview terbaru sukses. Pemilik proyek menetapkan B1–B4 dianggap beres (✓). Catatan QA tetap membedakan tes yang terkonfirmasi dari yang belum dilakukan.
+**Status proyek:** UI Fase A (A1–A7) selesai dan disetujui pemilik proyek. Implementasi seluruh tools Fase B (B1–B4) tersedia di branch `cloudflare-preview`; deployment preview terakhir berhasil. Pemilik proyek menetapkan B1–B4 dianggap beres (✓). Catatan QA tetap membedakan tes yang terkonfirmasi dari yang belum dilakukan.
 
 ## Identitas publik terbaru
 - Nama: BRD Cyber Team.
@@ -9,7 +9,7 @@
 - Nama Beurit Bodas tidak digunakan pada identitas publik.
 
 ## Fase aktif
-Fase C — implementasi C1–C4 sudah tersedia di preview. Tugas aktif: QA manual satu per satu mulai C1, lalu C2, C3, dan C4. Belum ada hasil QA manual C1–C4 yang dicatat.
+Fase C — implementasi C1–C4 tersedia di preview. QA manual dilakukan satu per satu; hasil yang telah dikonfirmasi: C1 QR menghasilkan teks yang dapat dibaca kembali; C2 menampilkan tag EXIF dasar pada foto uji. C2 GPS belum terkonfirmasi. C3 dan C4 masih menunggu QA manual pengguna.
 
 ## Selesai
 - [x] Repository `BRDlugas007/BRD-Cyber-Team` dibuat dan tetap private.
@@ -30,16 +30,22 @@ Fase C — implementasi C1–C4 sudah tersedia di preview. Tugas aktif: QA manua
 - [x] B3 — Password Generator tersedia di preview; panjang 8–128, empat kelompok karakter, crypto.getRandomValues dengan rejection sampling dan shuffle acak. QA manual khusus tidak dicatat; diterima pemilik proyek sebagai beres.
 - [x] B4 — Hash Generator tersedia di preview; teks/file, SHA-1/256/384/512 via Web Crypto. QA manual khusus tidak dicatat; diterima pemilik proyek sebagai beres.
 - [x] Preview Cloudflare Pages berhasil di-deploy pada branch `cloudflare-preview`; URL preview terakhir: https://cloudflare-preview.brd-cyber-team.pages.dev. Keberhasilan deployment tercatat, tetapi bukan bukti seluruh tools sudah berfungsi.
-- [x] Fase C — C1 QR Generator, C2 EXIF Analyzer, C3 Metadata Cleaner, dan C4 QR Reader telah diimplementasikan pada preview. QR Generator memakai qrcode-generator 2.0.4 (MIT) dan QR Reader memakai jsQR 1.4.0 (Apache-2.0); keduanya disimpan lokal di assets/vendor, bukan CDN. EXIF Analyzer mendukung JPEG dan tag terpilih; Metadata Cleaner mendukung JPEG/PNG/WebP hingga 15 MB; QR Reader membaca file gambar tanpa kamera dan tidak membuka tautan otomatis. QA manual C1–C4 belum dilakukan.
+- [x] Fase C — C1 QR Generator, C2 EXIF Analyzer, C3 Metadata Cleaner, dan C4 QR Reader telah diimplementasikan pada preview. QR Generator memakai qrcode-generator 2.0.4 (MIT) dan QR Reader memakai jsQR 1.4.0 (Apache-2.0); keduanya disimpan lokal di assets/vendor, bukan CDN. EXIF Analyzer mendukung JPEG dan tag terpilih; Metadata Cleaner mendukung JPEG/PNG/WebP hingga 15 MB; QR Reader membaca file gambar tanpa kamera dan tidak membuka tautan otomatis. Implementasi tersedia; status QA dirinci di bagian fase aktif.
 
 ## Tugas aktif
-Implementasi C1–C4 selesai dan tersedia di preview. QA manual C1–C4 belum dilakukan; tidak ada klaim lulus fungsi sampai pengguna menguji.
+Lanjutkan QA manual Fase C pada preview. C1/C2 memiliki bukti uji pengguna terbatas; C3 Metadata Cleaner adalah tes berikutnya sesuai urutan. C4 menyusul.
 
 ## Tugas berikutnya
-1. QA manual C1 QR Generator pada HP.
-2. Lanjut C2 EXIF Analyzer, C3 Metadata Cleaner, lalu C4 QR Reader; satu tes per giliran.
+1. QA manual C3 Metadata Cleaner pada HP.
+2. QA manual C4 QR Reader pada HP.
 3. Catat hasil aktual, termasuk keterbatasan perangkat/browser.
 4. Pertahankan repo private, branch `cloudflare-preview`, dan target biaya Rp0. Jangan ubah `main`, menautkan kartu, mengaktifkan trial, atau layanan berbayar.
+
+## Rencana masa depan yang baru dicatat
+- BRD Image Intelligence disetujui sebagai arah perencanaan, bukan implementasi.
+- Keputusan D-24: local-first; analisis bertahap/berurutan; OCR/ELA dan modul berat opsional; multi-image diproses dengan konkurensi rendah; batas file/pixel/jumlah; bisa dibatalkan; buffer, bitmap, canvas, dan object URL dilepas; Worker untuk responsivitas bukan klaim penghematan RAM; tidak mengandalkan deteksi RAM bebas; library gratis dan lokal setelah validasi; reverse search tidak mengunggah otomatis.
+- Fase H ditambahkan ke roadmap setelah fase yang sudah ada. Tidak dimulai sebelum gerbang Fase C dan QA aktif selesai.
+- Belum ada kode, library, halaman, atau deployment BRD Image Intelligence yang dibuat.
 
 ## Keputusan terkunci
 Lihat `DECISIONS.md`. Jangan mengubah keputusan tanpa persetujuan dan catatan baru.
@@ -54,4 +60,4 @@ Lihat `DECISIONS.md`. Jangan mengubah keputusan tanpa persetujuan dan catatan ba
 - Persetujuan sebelum tindakan eksternal baru, layanan baru, library pihak ketiga, perubahan visibilitas repo, perubahan branch produksi, atau biaya. Target Rp0 tetap wajib.
 
 ## Catatan
-UI awal A1–A7 telah diperiksa dan disetujui pemilik proyek untuk saat ini. Persetujuan UI tidak berarti tools sudah aktif atau seluruh matriks browser/perangkat sudah diuji. Fase B menjadi tahap kerja berikutnya.
+UI awal A1–A7 telah diperiksa dan disetujui pemilik proyek untuk saat ini. Persetujuan UI tidak berarti tools sudah aktif atau seluruh matriks browser/perangkat sudah diuji. Fase C masih dalam QA manual pengguna.
