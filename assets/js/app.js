@@ -684,6 +684,68 @@
   document.getElementById("scam-analyzer-run").addEventListener("click",analyzeScamText);
   document.getElementById("scam-analyzer-clear").addEventListener("click",()=>{scamInput.value="";scamOutput.value="";scamStatus.dataset.i18n="scamAnalyzerIdle";scamStatus.textContent=currentDictionary().scamAnalyzerIdle;scamInput.focus();});
 
+
+  // Phase D3: RFC 5322-style header unfolding and field inspection.
+  const emailInput=document.getElementById("email-analyzer-input"),emailOutput=document.getElementById("email-analyzer-output"),emailStatus=document.getElementById("email-analyzer-status");
+  const openEmailTool=document.getElementById("open-email-analyzer");
+  if(openEmailTool)openEmailTool.addEventListener("click",()=>{document.getElementById("email-analyzer-tool").scrollIntoView({behavior:"smooth",block:"start"});emailInput.focus({preventScroll:true});});
+  function analyzeEmailHeader(){
+    emailOutput.value="";const raw=emailInput.value,d=currentDictionary();
+    if(!raw.trim()||raw.length>50000){emailStatus.dataset.i18n="emailAnalyzerInvalid";emailStatus.textContent=d.emailAnalyzerInvalid;return;}
+    const lines=raw.split(/\r?\n/),fields=[],malformed=[];let bodyFound=false;
+    for(const line of lines){
+      if(!line.trim()){bodyFound=true;break;}
+      if(/^[ \t]/.test(line)&&fields.length){fields[fields.length-1].value+=" "+line.trim();continue;}
+      const match=line.match(/^([A-Za-z0-9-]+):[ \t]*(.*)$/);
+      if(match)fields.push({name:match[1].toLowerCase(),display:match[1],value:match[2]});
+      else malformed.push(line);
+    }
+    if(!fields.length){emailStatus.dataset.i18n="emailAnalyzerInvalid";emailStatus.textContent=d.emailAnalyzerInvalid;return;}
+    const pick=name=>fields.filter(f=>f.name===name).map(f=>f.value);
+    const linesOut=[d.emailResultHeading,"",d.emailKeyFields];
+    ["from","sender","reply-to","return-path","date","message-id"].forEach(name=>pick(name).forEach(value=>linesOut.push(name+": "+value)));
+    linesOut.push("",d.emailReceived);
+    const received=pick("received");linesOut.push(...(received.length?received.map((v,i)=>(i+1)+". "+v):[d.emailNone]));
+    linesOut.push("",d.emailAuthResults);
+    const auth=pick("authentication-results");
+    if(auth.length){
+      auth.forEach((value,i)=>{linesOut.push((i+1)+". "+value);const re=/\b(spf|dkim|dmarc)\s*=\s*([a-z0-9_-]+)/gi;let m;while((m=re.exec(value)))linesOut.push("   "+m[1].toUpperCase()+" = "+m[2]);});
+    }else linesOut.push(d.emailNone);
+    const duplicates=fields.map(f=>f.name).filter((name,i,all)=>all.indexOf(name)!==i);
+    linesOut.push("",d.emailMeta+": "+fields.length+" "+d.emailFields+", "+duplicates.length+" "+d.emailDuplicates);
+    if(duplicates.length)linesOut.push(Array.from(new Set(duplicates)).join(", "));
+    if(malformed.length)linesOut.push("",d.emailMalformed+": "+malformed.length);
+    linesOut.push("",d.emailTrustNote);
+    emailOutput.value=linesOut.join("\n");emailStatus.dataset.i18n="emailAnalyzerSuccess";emailStatus.textContent=d.emailAnalyzerSuccess;
+  }
+  document.getElementById("email-analyzer-run").addEventListener("click",analyzeEmailHeader);
+  document.getElementById("email-analyzer-clear").addEventListener("click",()=>{emailInput.value="";emailOutput.value="";emailStatus.dataset.i18n="emailAnalyzerIdle";emailStatus.textContent=currentDictionary().emailAnalyzerIdle;emailInput.focus();});
+
+  // Phase D4: conservative local IOC candidate extraction and text defanging.
+  const iocInput=document.getElementById("ioc-extractor-input"),iocOutput=document.getElementById("ioc-extractor-output"),iocStatus=document.getElementById("ioc-extractor-status");
+  const openIocTool=document.getElementById("open-ioc-extractor");
+  if(openIocTool)openIocTool.addEventListener("click",()=>{document.getElementById("ioc-extractor-tool").scrollIntoView({behavior:"smooth",block:"start"});iocInput.focus({preventScroll:true});});
+  function defangIoc(value){return value.replace(/^https:/i,"hxxps:").replace(/^http:/i,"hxxp:").replace(/\./g,"[.]").replace(/:/g,"[:]");}
+  function extractIocs(){
+    iocOutput.value="";const raw=iocInput.value,d=currentDictionary();
+    if(!raw.trim()||raw.length>50000){iocStatus.dataset.i18n="iocExtractorInvalid";iocStatus.textContent=d.iocExtractorInvalid;return;}
+    const normalized=raw.replace(/hxxps?/gi,m=>m.toLowerCase()==="hxxps"?"https":"http").replace(/\[\.\]|\(\.\)/g,".").replace(/\[:\]/g,":");
+    const found=[],seen=new Map();
+    const add=(type,value)=>{const key=type+"|"+value.toLowerCase();if(seen.has(key)){seen.get(key).count++;return;}const item={type,value,count:1};seen.set(key,item);found.push(item);};
+    const urls=normalized.match(/https?:\/\/[^\s<>"']+/gi)||[];
+    urls.forEach(v=>add("URL",v.replace(/[),.;!?]+$/,"")));
+    const ips=normalized.match(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g)||[];
+    ips.forEach(v=>{if(v.split(".").every(part=>Number(part)<=255))add("IPv4",v);});
+    const hashes=normalized.match(/\b[a-f0-9]{32}(?:[a-f0-9]{8}|[a-f0-9]{32}|[a-f0-9]{96})?\b/gi)||[];
+    hashes.forEach(v=>{const type=({32:"MD5 candidate",40:"SHA-1 candidate",64:"SHA-256 candidate",128:"SHA-512 candidate"})[v.length];if(type)add(type,v);});
+    const domains=normalized.match(/\b(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}\b/gi)||[];
+    domains.forEach(v=>add("Domain candidate",v.toLowerCase()));
+    iocOutput.value=found.length?found.map((item,i)=>(i+1)+". ["+item.type+"] "+defangIoc(item.value)+(item.count>1?" ("+item.count+" "+d.iocOccurrences+")":"")).join("\n"):d.iocNone;
+    iocOutput.value+="\n\n"+d.iocNote;iocStatus.dataset.i18n="iocExtractorSuccess";iocStatus.textContent=d.iocExtractorSuccess;
+  }
+  document.getElementById("ioc-extractor-run").addEventListener("click",extractIocs);
+  document.getElementById("ioc-extractor-clear").addEventListener("click",()=>{iocInput.value="";iocOutput.value="";iocStatus.dataset.i18n="iocExtractorIdle";iocStatus.textContent=currentDictionary().iocExtractorIdle;iocInput.focus();});
+
   document.getElementById("language-toggle").addEventListener("click", () => {
     language = language === "id" ? "en" : "id";
     translate();
