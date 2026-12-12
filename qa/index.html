@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B0F14">
+  <meta name="robots" content="noindex,nofollow">
+  <title>BRD QA Engine</title>
+  <link rel="stylesheet" href="./qa.css">
+  <script src="./qa.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <a class="brand" href="../" aria-label="BRD Cyber Team">BRD<span>.</span><small> QA ENGINE</small></a>
+      <span class="local-tag">LOCAL TEST RUNNER</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">BRD / INTERNAL QUALITY CHECK</p>
+      <h1>Uji fungsi.<br><em>Catat hasilnya.</em></h1>
+      <p class="lead">Penguji internal untuk D1–D5. Tes memakai data dummy di tab preview BRD yang dibuka dari halaman ini.</p>
+    </section>
+
+    <section class="safety">
+      <strong>Mode aman aktif</strong>
+      <ul>
+        <li>Hanya membuka preview BRD dari host yang sama.</li>
+        <li>Tidak membaca password, cookie, token, atau clipboard.</li>
+        <li>Tidak mengirim input, memanggil API, atau memindai situs lain.</li>
+        <li>Tidak mengubah akun atau data server. Tes memakai contoh dummy dan membersihkan input setelah selesai.</li>
+        <li>Laporan hanya ditampilkan di halaman ini; tidak diunggah otomatis.</li>
+      </ul>
+    </section>
+
+    <section class="panel connection">
+      <div>
+        <p class="eyebrow">01 / TARGET</p>
+        <h2>Hubungkan preview BRD</h2>
+        <p id="connection-status" class="muted" role="status" aria-live="polite">Belum terhubung. Buka tab preview BRD melalui tombol di bawah.</p>
+      </div>
+      <button id="connect-button" class="primary" type="button">Buka & hubungkan preview</button>
+      <p class="hint">Browser akan membuka tab baru pada host yang sama. Kembali ke tab QA ini setelah preview terbuka.</p>
+    </section>
+
+    <section class="panel tests">
+      <div class="section-head">
+        <div><p class="eyebrow">02 / TEST SUITE</p><h2>Pengujian D1–D5</h2></div>
+        <span id="suite-count" class="count">0 / 6</span>
+      </div>
+      <p class="muted">Tes menjalankan klik sintetis pada elemen preview. Ini memeriksa fungsi DOM/JavaScript, bukan simulasi sentuhan fisik atau seluruh perilaku browser.</p>
+      <div class="actions">
+        <button id="run-all" class="primary" type="button" disabled>Jalankan semua tes</button>
+        <button id="clear-results" class="secondary" type="button">Bersihkan hasil</button>
+      </div>
+      <ol id="test-list" class="test-list" aria-live="polite">
+        <li data-test="structure"><span class="test-name">Struktur halaman & elemen D1–D5</span><span class="state pending">MENUNGGU</span></li>
+        <li data-test="d1-valid"><span class="test-name">D1 — URL valid</span><span class="state pending">MENUNGGU</span></li>
+        <li data-test="d1-invalid"><span class="test-name">D1 — URL tidak valid</span><span class="state pending">MENUNGGU</span></li>
+        <li data-test="d2"><span class="test-name">D2 — Deteksi pola OTP/urgensi</span><span class="state pending">MENUNGGU</span></li>
+        <li data-test="d3"><span class="test-name">D3 — Header email & Received multiline</span><span class="state pending">MENUNGGU</span></li>
+        <li data-test="d4"><span class="test-name">D4 — IOC, defang, dan kandidat hash</span><span class="state pending">MENUNGGU</span></li>
+        <li data-test="d5"><span class="test-name">D5 — QR ke D1, tanpa membuka URL</span><span class="state pending">MENUNGGU</span></li>
+      </ol>
+      <p class="hint">Catatan: jumlah tes mencakup pemeriksaan struktur ditambah enam skenario fungsi. Tes D5 menguji alih input saja; QR Reader gambar tidak membaca kamera atau file uji di sini.</p>
+    </section>
+
+    <section class="panel report">
+      <div class="section-head"><div><p class="eyebrow">03 / REPORT</p><h2>Laporan pengujian</h2></div><span id="report-status" class="muted">Belum ada laporan</span></div>
+      <pre id="report-output" tabindex="0">Laporan akan muncul setelah tes dijalankan.</pre>
+      <button id="copy-report" class="secondary" type="button" disabled>Salin laporan</button>
+    </section>
+
+    <footer>BRD CYBER TEAM · QA INTERNAL · NO EXTERNAL SERVICES</footer>
+  </main>
+</body>
+</html>
