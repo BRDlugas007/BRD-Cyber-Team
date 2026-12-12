@@ -746,6 +746,26 @@
   document.getElementById("ioc-extractor-run").addEventListener("click",extractIocs);
   document.getElementById("ioc-extractor-clear").addEventListener("click",()=>{iocInput.value="";iocOutput.value="";iocStatus.dataset.i18n="iocExtractorIdle";iocStatus.textContent=currentDictionary().iocExtractorIdle;iocInput.focus();});
 
+
+  // Phase D5: explicit QR-to-URL handoff; never navigate to the QR destination.
+  const qrBridgeButton=document.getElementById("qr-reader-analyze-url");
+  function updateQrBridge(){
+    if(!qrBridgeButton)return;
+    const value=qrReaderOutput.value.trim();
+    try{const parsed=new URL(value);qrBridgeButton.disabled=!(parsed.protocol==="http:"||parsed.protocol==="https:");}
+    catch(error){qrBridgeButton.disabled=true;}
+  }
+  if(qrBridgeButton)qrBridgeButton.addEventListener("click",()=>{
+    if(qrBridgeButton.disabled)return;
+    urlInput.value=qrReaderOutput.value.trim();
+    document.getElementById("url-analyzer-tool").scrollIntoView({behavior:"smooth",block:"start"});
+    analyzeBrdUrl();
+    urlInput.focus({preventScroll:true});
+  });
+  qrReaderOutput.addEventListener("input",updateQrBridge);
+  document.getElementById("qr-reader-clear").addEventListener("click",updateQrBridge);
+  const qrRunForBridge=document.getElementById("qr-reader-run");
+  qrRunForBridge.addEventListener("click",()=>window.setTimeout(updateQrBridge,0));
   document.getElementById("language-toggle").addEventListener("click", () => {
     language = language === "id" ? "en" : "id";
     translate();
