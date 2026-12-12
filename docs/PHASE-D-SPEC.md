@@ -1,6 +1,6 @@
 # Fase D — Spesifikasi Teknis dan Validasi
 
-**Status:** spesifikasi sebelum implementasi; belum ada kode D1–D5.  
+**Status:** implementasi D1–D5 tersedia di branch `cloudflare-preview`; pemeriksaan sintaks dan statis awal lulus. QA manual Android/desktop belum dimulai dan tetap menunggu pengujian bersama pemilik proyek.  
 **Target:** Rp0, pemrosesan lokal, HTML/CSS/JavaScript biasa, tanpa API, CDN, backend, atau pengiriman input ke luar perangkat.
 
 ## Prinsip bersama
@@ -139,6 +139,17 @@ Teks yang sudah dibaca oleh QR Reader yang ada.
 - QR berisi `javascript:...` atau `file:...`: tidak diteruskan sebagai URL yang dapat dijalankan.
 - Hasil QR kosong: tombol nonaktif.
 - Menghapus QR Reader membersihkan status integrasi.
+
+## Status implementasi saat ini
+
+- D1: panel Anatomi URL & Ghost-meter tersedia; parsing lokal via `URL`, skor heuristik yang dapat dijelaskan.
+- D2: panel Scam Text Analyzer tersedia; aturan pola ID/EN dengan kutipan frasa yang cocok.
+- D3: panel Email Header Analyzer tersedia; parsing field, unfolding baris terlipat, Received, duplikasi, dan klaim Authentication-Results.
+- D4: panel IOC Extractor & Defang tersedia; kandidat URL/domain/IPv4/hash, deduplikasi, urutan kemunculan, dan output defanged.
+- D5: tombol eksplisit dari QR Reader ke D1 tersedia untuk URL HTTP(S) saja; tidak membuka tautan.
+- UI ID/EN lengkap untuk seluruh key yang dipakai; tidak ditemukan ID HTML duplikat.
+- Pemeriksaan kompilasi sintaks JavaScript untuk `app.js` dan `strings.js` lulus. Pemeriksaan statis awal tidak menemukan primitive jaringan di blok Fase D.
+- Pemeriksaan tersebut bukan pengujian runtime. Jangan tandai QA manual lulus sebelum pengguna menguji satu per satu.
 
 ## Referensi teknis yang menjadi dasar
 
