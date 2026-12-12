@@ -484,8 +484,10 @@
   document.getElementById("cleaner-run").addEventListener("click",async()=>{
     cleanerPreview.hidden=true;cleanerDownload.hidden=true;
     const file=cleanerFile.files&&cleanerFile.files[0];
-    if(!file||file.size===0||file.size>15*1024*1024){cleanerStatus.dataset.i18n="cleanerInvalid";cleanerStatus.textContent=currentDictionary().cleanerInvalid;return;}
-    let sourceUrl="";
+    let sourceUrl="",stage="validate";
+    const showCleanerError=(key)=>{cleanerStatus.dataset.i18n=key;cleanerStatus.textContent=currentDictionary()[key];};
+    if(!file||file.size===0){showCleanerError("cleanerEmpty");return;}
+    if(file.size>15*1024*1024){showCleanerError("cleanerTooLarge");return;}
     try {
       const header=new Uint8Array(await file.slice(0,12).arrayBuffer());
       const isJpeg=header.length>=3&&header[0]===0xff&&header[1]===0xd8&&header[2]===0xff;
@@ -494,13 +496,17 @@
       const mime=isJpeg?"image/jpeg":isPng?"image/png":isWebp?"image/webp":"";
       if(!mime) throw new Error("unsupported-image-signature");
       sourceUrl=URL.createObjectURL(file);
+      stage="decode";
       const img=new Image();
-      await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=sourceUrl;});
+      await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error("image-decode-failed"));img.src=sourceUrl;});
       const width=img.naturalWidth,height=img.naturalHeight;
-      if(!width||!height||width>10000||height>10000||width*height>40000000) throw new Error("image-too-large");
+      if(!width||!height) throw new Error("image-decode-failed");
+      if(width>10000||height>10000||width*height>40000000) throw new Error("image-dimensions-too-large");
+      stage="canvas";
       const canvas=document.createElement("canvas");canvas.width=width;canvas.height=height;
       const ctx=canvas.getContext("2d");if(!ctx) throw new Error("canvas-unavailable");
       ctx.drawImage(img,0,0);
+      stage="export";
       const blob=await new Promise(resolve=>canvas.toBlob(resolve,mime,mime==="image/jpeg"?0.92:undefined));
       if(!blob) throw new Error("encode-failed");
       if(cleanerObjectUrl) URL.revokeObjectURL(cleanerObjectUrl);
@@ -509,7 +515,12 @@
       const actualMime=blob.type||mime;const ext=actualMime==="image/png"?"png":actualMime==="image/webp"?"webp":"jpg";
       cleanerDownload.href=cleanerObjectUrl;cleanerDownload.download=(file.name.replace(/\.[^.]+$/,"")||"image")+"-cleaned."+ext;cleanerDownload.hidden=false;
       cleanerStatus.dataset.i18n="cleanerSuccess";cleanerStatus.textContent=currentDictionary().cleanerSuccess;
-    } catch(error) {cleanerStatus.dataset.i18n="cleanerInvalid";cleanerStatus.textContent=currentDictionary().cleanerInvalid;}
+    } catch(error) {
+      const code=error&&error.message||"unknown";
+      const key=code==="unsupported-image-signature"?"cleanerUnsupported":code==="image-dimensions-too-large"?"cleanerDimensions":code==="canvas-unavailable"?"cleanerCanvas":stage==="decode"?"cleanerDecode":stage==="export"?"cleanerExport":stage==="canvas"?"cleanerCanvas":"cleanerUnknown";
+      showCleanerError(key);
+      console.warn("BRD Metadata Cleaner:",stage,code);
+    }
     finally {if(sourceUrl)URL.revokeObjectURL(sourceUrl);}
   });
   document.getElementById("cleaner-clear").addEventListener("click",()=>{
