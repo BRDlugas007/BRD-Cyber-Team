@@ -475,6 +475,51 @@
     exifFile.value="";exifOutput.value="";exifStatus.dataset.i18n="exifIdle";exifStatus.textContent=currentDictionary().exifIdle;
   });
 
+  function removeWebpIccProfile(buffer) {
+    const bytes=new Uint8Array(buffer);
+    if(bytes.length<20||String.fromCharCode(...bytes.subarray(0,4))!=="RIFF"||String.fromCharCode(...bytes.subarray(8,12))!=="WEBP") return null;
+    const view=new DataView(buffer),chunks=[];
+    let offset=12,removed=false;
+    while(offset+8<=bytes.length){
+      const type=String.fromCharCode(...bytes.subarray(offset,offset+4));
+      const size=view.getUint32(offset+4,true),end=offset+8+size;
+      if(end>bytes.length) return null;
+      if(type==="ICCP"){removed=true;}
+      else {
+        const chunk=bytes.slice(offset,end+(size&1));
+        if(type==="VP8X"&&size>=1) chunk[8]&=~0x20;
+        chunks.push(chunk);
+      }
+      offset=end+(size&1);
+    }
+    if(!removed||offset!==bytes.length) return null;
+    const total=12+chunks.reduce((sum,chunk)=>sum+chunk.length,0);
+    const output=new Uint8Array(total),outView=new DataView(output.buffer);
+    output.set(bytes.subarray(0,12),0);
+    let cursor=12;
+    for(const chunk of chunks){output.set(chunk,cursor);cursor+=chunk.length;}
+    outView.setUint32(4,total-8,true);
+    return new Blob([output],{type:"image/webp"});
+  }
+
+  async function loadCleanerImage(file,sourceUrl,mime) {
+    const decode=async(url)=>{
+      const img=new Image();
+      await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error("image-decode-failed"));img.src=url;});
+      if(!img.naturalWidth||!img.naturalHeight) throw new Error("image-decode-failed");
+      return img;
+    };
+    try { return {image:await decode(sourceUrl),fallbackUrl:""}; }
+    catch(error) {
+      if(mime!=="image/webp") throw error;
+      const normalized=removeWebpIccProfile(await file.arrayBuffer());
+      if(!normalized) throw error;
+      const fallbackUrl=URL.createObjectURL(normalized);
+      try { return {image:await decode(fallbackUrl),fallbackUrl}; }
+      catch(fallbackError){URL.revokeObjectURL(fallbackUrl);throw fallbackError;}
+    }
+  }
+
   const cleanerFile=document.getElementById("cleaner-file"),cleanerPreview=document.getElementById("cleaner-preview");
   const cleanerDownload=document.getElementById("cleaner-download"),cleanerStatus=document.getElementById("cleaner-status");
   let cleanerObjectUrl="";
@@ -497,8 +542,9 @@
       if(!mime) throw new Error("unsupported-image-signature");
       sourceUrl=URL.createObjectURL(file);
       stage="decode";
-      const img=new Image();
-      await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error("image-decode-failed"));img.src=sourceUrl;});
+      const decoded=await loadCleanerImage(file,sourceUrl,mime);
+      const img=decoded.image;
+      const fallbackUrl=decoded.fallbackUrl;
       const width=img.naturalWidth,height=img.naturalHeight;
       if(!width||!height) throw new Error("image-decode-failed");
       if(width>10000||height>10000||width*height>40000000) throw new Error("image-dimensions-too-large");
@@ -521,7 +567,7 @@
       showCleanerError(key);
       console.warn("BRD Metadata Cleaner:",stage,code);
     }
-    finally {if(sourceUrl)URL.revokeObjectURL(sourceUrl);}
+    finally {if(sourceUrl)URL.revokeObjectURL(sourceUrl);if(typeof fallbackUrl!=="undefined"&&fallbackUrl)URL.revokeObjectURL(fallbackUrl);}
   });
   document.getElementById("cleaner-clear").addEventListener("click",()=>{
     cleanerFile.value="";cleanerPreview.removeAttribute("src");cleanerPreview.hidden=true;cleanerDownload.removeAttribute("href");cleanerDownload.hidden=true;
