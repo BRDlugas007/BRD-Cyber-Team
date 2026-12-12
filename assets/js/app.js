@@ -676,8 +676,8 @@
   function analyzeScamText(){
     scamOutput.value="";const raw=scamInput.value,d=currentDictionary();
     if(!raw.trim()||raw.length>20000){scamStatus.dataset.i18n="scamAnalyzerInvalid";scamStatus.textContent=d.scamAnalyzerInvalid;return;}
-    const found=scamRules.filter(rule=>rule.re.test(raw));
-    scamOutput.value=found.length?found.map((rule,i)=>(i+1)+". "+d[rule.key]).join("\n"):"— "+d.scamNoFlags;
+    const found=scamRules.map(rule=>({rule,match:raw.match(rule.re)})).filter(item=>item.match);
+    scamOutput.value=found.length?found.map((item,i)=>(i+1)+". "+d[item.rule.key]+"\n   “"+item.match[0]+"”").join("\n"):"— "+d.scamNoFlags;
     scamOutput.value+="\n\n"+d.scamPatternNote;
     scamStatus.dataset.i18n="scamAnalyzerSuccess";scamStatus.textContent=d.scamAnalyzerSuccess;
   }
@@ -702,7 +702,9 @@
     }
     if(!fields.length){emailStatus.dataset.i18n="emailAnalyzerInvalid";emailStatus.textContent=d.emailAnalyzerInvalid;return;}
     const pick=name=>fields.filter(f=>f.name===name).map(f=>f.value);
-    const linesOut=[d.emailResultHeading,"",d.emailKeyFields];
+    const linesOut=[d.emailResultHeading,"",d.emailAllFields];
+    fields.forEach(field=>linesOut.push(field.display+": "+field.value));
+    linesOut.push("",d.emailKeyFields);
     ["from","sender","reply-to","return-path","date","message-id"].forEach(name=>pick(name).forEach(value=>linesOut.push(name+": "+value)));
     linesOut.push("",d.emailReceived);
     const received=pick("received");linesOut.push(...(received.length?received.map((v,i)=>(i+1)+". "+v):[d.emailNone]));
