@@ -41,15 +41,16 @@ Implementasi C1–C4 tersedia di preview. QA manual pengguna yang dikonfirmasi t
 **Gerbang Fase C:** Implementasi C1–C4 tersedia di preview dan pengguna telah menyatakan C4 berfungsi; C3 juga telah diterima. Fase C ditutup berdasarkan QA dan penerimaan yang dikonfirmasi. GPS C2 belum terkonfirmasi, serta QA desktop/PC dan variasi browser/file yang tidak disebutkan tetap belum diuji.
 
 ## Fase D — Analisis
-- [ ] D1 Anatomi URL dan Ghost-meter.
-- [ ] D2 Scam Text Analyzer.
-- [ ] D3 Email Header Analyzer.
-- [ ] D4 Ekstraktor IOC dan defang.
-- [ ] D5 Integrasi QR Reader ke Anatomi URL.
+Implementasi seluruh D1–D5 telah ditambahkan ke branch `cloudflare-preview`. QA manual belum dimulai.
+- [x] D1 Anatomi URL dan Ghost-meter — parsing URL lokal dan skor perhatian heuristik.
+- [x] D2 Scam Text Analyzer — pencocokan pola lokal, menampilkan alasan dan kutipan.
+- [x] D3 Email Header Analyzer — parsing header, Received, field berulang, dan klaim Authentication-Results; tidak memverifikasi SPF/DKIM/DMARC.
+- [x] D4 Ekstraktor IOC dan defang — kandidat URL/domain/IPv4/hash dengan deduplikasi dan bentuk defanged.
+- [x] D5 Integrasi QR Reader ke Anatomi URL — hanya URL HTTP(S), tindakan eksplisit, tanpa navigasi.
 
-**Urutan kerja yang disepakati pemilik proyek:** validasi spesifikasi dan fungsi D1–D5 terlebih dahulu; implementasikan seluruh D1–D5; setelah semua implementasi tersedia, mulai QA manual satu per satu. Jangan melakukan QA manual di tengah implementasi fase ini. Spesifikasi, batasan, dan test vector ada di `docs/PHASE-D-SPEC.md`. Semua modul harus lokal, tanpa request jaringan, tanpa API/layanan berbayar, dan tanpa library tambahan kecuali ada persetujuan baru.
+**Pemeriksaan statis awal:** sintaks JavaScript `app.js` dan `strings.js` valid; tidak ada key terjemahan ID/EN yang hilang, tidak ada ID HTML duplikat, modul D1–D5 terdeteksi, dan tidak ditemukan primitive jaringan dalam blok kode Fase D.
 
-**Gerbang Fase D:** D1–D5 terimplementasi, lolos pemeriksaan statis, teks ID/EN tersedia, katalog dan STATE diperbarui, serta pengguna dapat memulai QA manual satu per satu. Fase tidak dinyatakan lulus QA sampai tes manual yang dilaporkan pengguna selesai.
+**QA manual:** belum dilakukan. Setelah seluruh implementasi tersedia, uji D1, D2, D3, D4, lalu D5 satu per satu. Jangan mengklaim fungsi runtime lulus sebelum pengujian pengguna. Spesifikasi dan test vector: `docs/PHASE-D-SPEC.md`.
 
 ## Fase E — Edukasi
 - [ ] E1 Kerangka halaman Belajar.
