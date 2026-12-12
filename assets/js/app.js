@@ -589,25 +589,38 @@
   document.getElementById("qr-reader-run").addEventListener("click",async()=>{
     qrReaderOutput.value="";
     const file=qrReaderFile.files&&qrReaderFile.files[0];
-    if(!file||!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>15*1024*1024){qrReaderStatus.dataset.i18n="qrReaderInvalid";qrReaderStatus.textContent=currentDictionary().qrReaderInvalid;return;}
-    let sourceUrl="";
+    if(!file||file.size===0||file.size>15*1024*1024){qrReaderStatus.dataset.i18n="qrReaderInvalid";qrReaderStatus.textContent=currentDictionary().qrReaderInvalid;return;}
+    let canvas=null,decoded=null;
     try {
       if(typeof window.jsQR!=="function") throw new Error("decoder-unavailable");
-      sourceUrl=URL.createObjectURL(file);
-      const img=new Image();
-      await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=sourceUrl;});
-      if(!img.naturalWidth||!img.naturalHeight||img.naturalWidth>10000||img.naturalHeight>10000||img.naturalWidth*img.naturalHeight>40000000)throw new Error("image-too-large");
-      const scale=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));
-      const width=Math.max(1,Math.round(img.naturalWidth*scale)),height=Math.max(1,Math.round(img.naturalHeight*scale));
-      const canvas=document.createElement("canvas");canvas.width=width;canvas.height=height;
+      const header=new Uint8Array(await file.slice(0,12).arrayBuffer());
+      const isJpeg=header.length>=3&&header[0]===0xff&&header[1]===0xd8&&header[2]===0xff;
+      const isPng=header.length>=8&&header[0]===0x89&&header[1]===0x50&&header[2]===0x4e&&header[3]===0x47&&header[4]===0x0d&&header[5]===0x0a&&header[6]===0x1a&&header[7]===0x0a;
+      const isWebp=header.length>=12&&header[0]===0x52&&header[1]===0x49&&header[2]===0x46&&header[3]===0x46&&header[8]===0x57&&header[9]===0x45&&header[10]===0x42&&header[11]===0x50;
+      const mime=isJpeg?"image/jpeg":isPng?"image/png":isWebp?"image/webp":"";
+      if(!mime) throw new Error("unsupported-image-signature");
+      decoded=await loadCleanerImage(file,mime);
+      const img=decoded.image,width0=decoded.width,height0=decoded.height;
+      if(!width0||!height0||width0>10000||height0>10000||width0*height0>40000000)throw new Error("image-too-large");
+      const scale=Math.min(1,1600/Math.max(width0,height0));
+      const width=Math.max(1,Math.round(width0*scale)),height=Math.max(1,Math.round(height0*scale));
+      canvas=document.createElement("canvas");canvas.width=width;canvas.height=height;
       const ctx=canvas.getContext("2d",{willReadFrequently:true});if(!ctx)throw new Error("canvas-unavailable");
       ctx.drawImage(img,0,0,width,height);
+      if(decoded.bitmap){img.close();decoded=null;}
       const imageData=ctx.getImageData(0,0,width,height);
       const result=window.jsQR(imageData.data,width,height,{inversionAttempts:"attemptBoth"});
       if(!result){qrReaderStatus.dataset.i18n="qrReaderNotFound";qrReaderStatus.textContent=currentDictionary().qrReaderNotFound;}
       else {qrReaderOutput.value=result.data;qrReaderStatus.dataset.i18n="qrReaderSuccess";qrReaderStatus.textContent=currentDictionary().qrReaderSuccess;}
-    } catch(error) {qrReaderOutput.value="";qrReaderStatus.dataset.i18n="qrReaderInvalid";qrReaderStatus.textContent=currentDictionary().qrReaderInvalid;}
-    finally {if(sourceUrl)URL.revokeObjectURL(sourceUrl);}
+    } catch(error) {
+      qrReaderOutput.value="";
+      qrReaderStatus.dataset.i18n="qrReaderInvalid";
+      qrReaderStatus.textContent=currentDictionary().qrReaderInvalid;
+      console.warn("BRD QR Reader:",error&&error.message||"unknown");
+    } finally {
+      if(decoded&&decoded.bitmap) decoded.image.close();
+      if(canvas){canvas.width=0;canvas.height=0;}
+    }
   });
   document.getElementById("qr-reader-clear").addEventListener("click",()=>{
     qrReaderFile.value="";qrReaderOutput.value="";qrReaderStatus.dataset.i18n="qrReaderIdle";qrReaderStatus.textContent=currentDictionary().qrReaderIdle;
