@@ -9,7 +9,7 @@
 - Nama Beurit Bodas tidak digunakan pada identitas publik.
 
 ## Fase aktif
-Fase D — Analisis. Belum ada tool Fase D yang mulai diimplementasikan. Langkah berikutnya adalah spesifikasi dan validasi kelayakan D1 Anatomi URL dan Ghost-meter sebelum perubahan kode.
+Fase D — Analisis. Spesifikasi teknis D1–D5 sedang ditetapkan sebelum coding. Keputusan pemilik proyek: implementasikan seluruh D1–D5 terlebih dahulu, lalu QA manual satu per satu. Tidak ada QA manual di tengah implementasi.
 
 ## Selesai
 - [x] Repository `BRDlugas007/BRD-Cyber-Team` dibuat dan tetap private.
@@ -37,13 +37,14 @@ Fase D — Analisis. Belum ada tool Fase D yang mulai diimplementasikan. Langkah
 - [x] Fase C — implementasi C1–C4 tersedia di preview dan QA pengguna yang dikonfirmasi selesai. Pengujian yang tidak disebutkan (termasuk desktop dan GPS C2) tidak dianggap telah dilakukan.
 
 ## Tugas aktif
-Belum ada perubahan kode aktif. Siapkan spesifikasi D1 Anatomi URL dan Ghost-meter, validasi seluruh fungsi dapat berjalan lokal tanpa layanan/API berbayar, lalu minta persetujuan sebelum implementasi.
+Validasi spesifikasi teknis seluruh D1–D5 dan siapkan implementasi batch Fase D. Dokumen acuan: `docs/PHASE-D-SPEC.md`. Belum ada kode D1–D5 yang dibuat. Setelah seluruh tool tersedia dan pemeriksaan statis dilakukan, QA manual dimulai satu per satu.
 
 ## Tugas berikutnya
-1. Riset dan spesifikasi D1: masukan, keluaran, aturan parsing URL, pemeriksaan aman, dan batasan.
-2. Pastikan analisis berjalan lokal di browser dan tidak mengirim URL/data pengguna ke layanan luar.
-3. Setelah spesifikasi tervalidasi, ajukan rencana implementasi maksimal 3 file untuk persetujuan.
-4. Pertahankan repo private, branch `cloudflare-preview`, dan target biaya Rp0. Jangan ubah `main`, menautkan kartu, mengaktifkan trial, atau layanan berbayar.
+1. Implementasikan D1–D5 berdasarkan `docs/PHASE-D-SPEC.md` dalam kelompok perubahan maksimal tiga file.
+2. Pertahankan proses lokal tanpa request jaringan, library tambahan, atau layanan/API berbayar.
+3. Jalankan pemeriksaan statis/sintaks sebelum menandai implementasi tersedia; jangan klaim QA manual.
+4. Setelah semua tool tersedia, lakukan QA manual satu per satu bersama pemilik proyek.
+5. Pertahankan repo private, branch `cloudflare-preview`, dan target biaya Rp0. Jangan ubah `main`, menautkan kartu, mengaktifkan trial, atau layanan berbayar.
 
 ## Rencana masa depan yang baru dicatat
 - BRD Image Intelligence disetujui sebagai arah perencanaan, bukan implementasi.
