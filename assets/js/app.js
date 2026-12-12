@@ -677,7 +677,7 @@
     scamOutput.value="";const raw=scamInput.value,d=currentDictionary();
     if(!raw.trim()||raw.length>20000){scamStatus.dataset.i18n="scamAnalyzerInvalid";scamStatus.textContent=d.scamAnalyzerInvalid;return;}
     const found=scamRules.map(rule=>({rule,match:raw.match(rule.re)})).filter(item=>item.match);
-    scamOutput.value=found.length?found.map((item,i)=>(i+1)+". "+d[item.rule.key]+"\n   “"+item.match[0]+"”").join("\n"):"— "+d.scamNoFlags;
+    scamOutput.value=d.scamSummary+": "+(found.length>=2?d.scamAttentionMore:found.length===1?d.scamAttentionOne:d.scamAttentionNone)+" ("+found.length+")\n\n"+(found.length?found.map((item,i)=>(i+1)+". "+d[item.rule.key]+"\n   “"+item.match[0]+"”").join("\n"):"— "+d.scamNoFlags);
     scamOutput.value+="\n\n"+d.scamPatternNote;
     scamStatus.dataset.i18n="scamAnalyzerSuccess";scamStatus.textContent=d.scamAnalyzerSuccess;
   }
