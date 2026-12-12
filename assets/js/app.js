@@ -725,21 +725,18 @@
   const iocInput=document.getElementById("ioc-extractor-input"),iocOutput=document.getElementById("ioc-extractor-output"),iocStatus=document.getElementById("ioc-extractor-status");
   const openIocTool=document.getElementById("open-ioc-extractor");
   if(openIocTool)openIocTool.addEventListener("click",()=>{document.getElementById("ioc-extractor-tool").scrollIntoView({behavior:"smooth",block:"start"});iocInput.focus({preventScroll:true});});
-  function defangIoc(value){return value.replace(/^https:/i,"hxxps:").replace(/^http:/i,"hxxp:").replace(/\./g,"[.]").replace(/:/g,"[:]");}
+  function defangIoc(value){return value.replace(/^https?:\/\//i,match=>match.toLowerCase().startsWith("https")?"hxxps://":"hxxp://").replace(/\./g,"[.]");}
   function extractIocs(){
     iocOutput.value="";const raw=iocInput.value,d=currentDictionary();
     if(!raw.trim()||raw.length>50000){iocStatus.dataset.i18n="iocExtractorInvalid";iocStatus.textContent=d.iocExtractorInvalid;return;}
     const normalized=raw.replace(/hxxps?/gi,m=>m.toLowerCase()==="hxxps"?"https":"http").replace(/\[\.\]|\(\.\)/g,".").replace(/\[:\]/g,":");
     const found=[],seen=new Map();
-    const add=(type,value)=>{const key=type+"|"+value.toLowerCase();if(seen.has(key)){seen.get(key).count++;return;}const item={type,value,count:1};seen.set(key,item);found.push(item);};
-    const urls=normalized.match(/https?:\/\/[^\s<>"']+/gi)||[];
-    urls.forEach(v=>add("URL",v.replace(/[),.;!?]+$/,"")));
-    const ips=normalized.match(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g)||[];
-    ips.forEach(v=>{if(v.split(".").every(part=>Number(part)<=255))add("IPv4",v);});
-    const hashes=normalized.match(/\b[a-f0-9]{32}(?:[a-f0-9]{8}|[a-f0-9]{32}|[a-f0-9]{96})?\b/gi)||[];
-    hashes.forEach(v=>{const type=({32:"MD5 candidate",40:"SHA-1 candidate",64:"SHA-256 candidate",128:"SHA-512 candidate"})[v.length];if(type)add(type,v);});
-    const domains=normalized.match(/\b(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}\b/gi)||[];
-    domains.forEach(v=>add("Domain candidate",v.toLowerCase()));
+    const add=(type,value,index)=>{const key=type+"|"+value.toLowerCase();if(seen.has(key)){seen.get(key).count++;return;}const item={type,value,count:1,index};seen.set(key,item);found.push(item);};
+    for(const m of normalized.matchAll(/https?:\/\/[^\s<>"']+/gi)){const value=m[0].replace(/[),.;!?]+$/,"");if(value)add("URL",value,m.index);}
+    for(const m of normalized.matchAll(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g)){if(m[0].split(".").every(part=>Number(part)<=255))add("IPv4",m[0],m.index);}
+    for(const m of normalized.matchAll(/\b[a-f0-9]{32}(?:[a-f0-9]{8}|[a-f0-9]{32}|[a-f0-9]{96})?\b/gi)){const type=({32:"MD5 candidate",40:"SHA-1 candidate",64:"SHA-256 candidate",128:"SHA-512 candidate"})[m[0].length];if(type)add(type,m[0],m.index);}
+    for(const m of normalized.matchAll(/\b(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}\b/gi))add("Domain candidate",m[0].toLowerCase(),m.index);
+    found.sort((x,y)=>x.index-y.index);
     iocOutput.value=found.length?found.map((item,i)=>(i+1)+". ["+item.type+"] "+defangIoc(item.value)+(item.count>1?" ("+item.count+" "+d.iocOccurrences+")":"")).join("\n"):d.iocNone;
     iocOutput.value+="\n\n"+d.iocNote;iocStatus.dataset.i18n="iocExtractorSuccess";iocStatus.textContent=d.iocExtractorSuccess;
   }
