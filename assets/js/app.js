@@ -502,21 +502,29 @@
     return new Blob([output],{type:"image/webp"});
   }
 
-  async function loadCleanerImage(file,sourceUrl,mime) {
-    const decode=async(url)=>{
-      const img=new Image();
-      await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error("image-decode-failed"));img.src=url;});
-      if(!img.naturalWidth||!img.naturalHeight) throw new Error("image-decode-failed");
-      return img;
+  async function loadCleanerImage(file,mime) {
+    const decodeBlob=async(blob)=>{
+      if(typeof createImageBitmap==="function"){
+        try{
+          const bitmap=await createImageBitmap(blob);
+          if(bitmap.width&&bitmap.height) return {image:bitmap,width:bitmap.width,height:bitmap.height,bitmap:true};
+          bitmap.close();
+        }catch(error){}
+      }
+      const url=URL.createObjectURL(blob);
+      try{
+        const img=new Image();
+        await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error("image-decode-failed"));img.src=url;});
+        if(!img.naturalWidth||!img.naturalHeight) throw new Error("image-decode-failed");
+        return {image:img,width:img.naturalWidth,height:img.naturalHeight,bitmap:false};
+      }finally{URL.revokeObjectURL(url);}
     };
-    try { return {image:await decode(sourceUrl),fallbackUrl:""}; }
-    catch(error) {
+    try{return await decodeBlob(file);}
+    catch(error){
       if(mime!=="image/webp") throw error;
       const normalized=removeWebpIccProfile(await file.arrayBuffer());
       if(!normalized) throw error;
-      const fallbackUrl=URL.createObjectURL(normalized);
-      try { return {image:await decode(fallbackUrl),fallbackUrl}; }
-      catch(fallbackError){URL.revokeObjectURL(fallbackUrl);throw fallbackError;}
+      return await decodeBlob(normalized);
     }
   }
 
@@ -529,7 +537,7 @@
   document.getElementById("cleaner-run").addEventListener("click",async()=>{
     cleanerPreview.hidden=true;cleanerDownload.hidden=true;
     const file=cleanerFile.files&&cleanerFile.files[0];
-    let sourceUrl="",fallbackUrl="",stage="validate";
+    let stage="validate";
     const showCleanerError=(key)=>{cleanerStatus.dataset.i18n=key;cleanerStatus.textContent=currentDictionary()[key];};
     if(!file||file.size===0){showCleanerError("cleanerEmpty");return;}
     if(file.size>15*1024*1024){showCleanerError("cleanerTooLarge");return;}
@@ -540,18 +548,17 @@
       const isWebp=header.length>=12&&header[0]===0x52&&header[1]===0x49&&header[2]===0x46&&header[3]===0x46&&header[8]===0x57&&header[9]===0x45&&header[10]===0x42&&header[11]===0x50;
       const mime=isJpeg?"image/jpeg":isPng?"image/png":isWebp?"image/webp":"";
       if(!mime) throw new Error("unsupported-image-signature");
-      sourceUrl=URL.createObjectURL(file);
       stage="decode";
-      const decoded=await loadCleanerImage(file,sourceUrl,mime);
+      const decoded=await loadCleanerImage(file,mime);
       const img=decoded.image;
-      fallbackUrl=decoded.fallbackUrl;
-      const width=img.naturalWidth,height=img.naturalHeight;
+      const width=decoded.width,height=decoded.height;
       if(!width||!height) throw new Error("image-decode-failed");
       if(width>10000||height>10000||width*height>40000000) throw new Error("image-dimensions-too-large");
       stage="canvas";
       const canvas=document.createElement("canvas");canvas.width=width;canvas.height=height;
       const ctx=canvas.getContext("2d");if(!ctx) throw new Error("canvas-unavailable");
       ctx.drawImage(img,0,0);
+      if(decoded.bitmap) img.close();
       stage="export";
       const blob=await new Promise(resolve=>canvas.toBlob(resolve,mime,mime==="image/jpeg"?0.92:undefined));
       if(!blob) throw new Error("encode-failed");
@@ -567,7 +574,7 @@
       showCleanerError(key);
       console.warn("BRD Metadata Cleaner:",stage,code);
     }
-    finally {if(sourceUrl)URL.revokeObjectURL(sourceUrl);if(fallbackUrl)URL.revokeObjectURL(fallbackUrl);}
+    finally {}
   });
   document.getElementById("cleaner-clear").addEventListener("click",()=>{
     cleanerFile.value="";cleanerPreview.removeAttribute("src");cleanerPreview.hidden=true;cleanerDownload.removeAttribute("href");cleanerDownload.hidden=true;
