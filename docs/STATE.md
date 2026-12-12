@@ -71,3 +71,10 @@ UI awal A1–A7 telah diperiksa dan disetujui pemilik proyek untuk saat ini. Per
 - Pengguna menguji ulang setelah perbaikan signature detection dan masih menerima pesan gagal generik.
 - Perubahan terbaru memisahkan error validasi, ukuran, signature, decode gambar, pembuatan/penggambaran Canvas, dan ekspor Canvas. Pesan UI menunjukkan tahap gagal; kode teknis dicatat di console browser.
 - Status: menunggu tes ulang Android. Belum menyatakan C3 lulus.
+
+
+### Perbaikan C3 — fallback WebP dengan profil ICC
+- `assets/js/app.js`: jika decode WebP asli gagal, C3 memeriksa struktur RIFF/chunk, membuang chunk ICCP, membersihkan flag ICCP pada VP8X, memperbarui ukuran RIFF, lalu mencoba decode ulang secara lokal.
+- Fallback hanya dijalankan untuk WebP yang memiliki chunk ICCP; JPEG/PNG dan WebP lain tetap melalui jalur awal. URL sementara dilepas setelah pemrosesan.
+- `assets/i18n/strings.js`: pesan gagal decode diperjelas dalam ID/EN.
+- Status: perubahan kode belum diuji pada Android Chrome pengguna. File contoh berhasil didekode secara lokal dengan Pillow; itu bukan pengganti QA browser.
