@@ -24,7 +24,7 @@
       <div class="sidebar-label" data-i18n="workspace">WORKSPACE</div>
       <nav class="side-nav">
         <a href="#home" data-route="home"><span class="nav-icon">⌂</span><span data-i18n="home">Beranda</span></a>
-        <a href="#tools" data-route="tools"><span class="nav-icon">⌘</span><span data-i18n="tools">Tools</span><span class="nav-count">08</span></a>
+        <a href="#tools" data-route="tools"><span class="nav-icon">⌘</span><span data-i18n="tools">Tools</span><span class="nav-count">12</span></a>
         <a href="#learn" data-route="learn"><span class="nav-icon">▤</span><span data-i18n="learn">Belajar</span></a>
         <a href="#analysis" data-route="analysis"><span class="nav-icon">⌁</span><span data-i18n="analysis">Analisis</span></a>
       </nav>
@@ -234,7 +234,7 @@
             <div><span class="quick-meta">BRD-008 / QR READER</span><h2 id="qr-reader-title" data-i18n="qrReaderTitle">QR Reader</h2><p data-i18n="qrReaderIntro">Baca QR Code dari gambar di perangkat tanpa membuka tautan otomatis.</p></div>
             <label for="qr-reader-file" data-i18n="qrReaderFileLabel">Pilih gambar QR</label>
             <input id="qr-reader-file" type="file" accept="image/jpeg,image/png,image/webp" style="display:block;width:100%;padding:10px;border:1px solid #34414b;border-radius:8px;background:#0d131a;color:#e6edf3">
-            <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="button button-primary" type="button" id="qr-reader-run" data-i18n="qrReaderRun">Baca QR</button><button class="lang-toggle" type="button" id="qr-reader-clear" data-i18n="clearTool">Bersihkan</button></div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="button button-primary" type="button" id="qr-reader-run" data-i18n="qrReaderRun">Baca QR</button><button class="lang-toggle" type="button" id="qr-reader-clear" data-i18n="clearTool">Bersihkan</button><button class="button button-primary" type="button" id="qr-reader-analyze-url" disabled data-i18n="qrReaderAnalyzeUrl">Analisis di Anatomi URL</button></div>
             <textarea id="qr-reader-output" rows="5" readonly spellcheck="false" data-i18n-placeholder="qrReaderOutputPlaceholder" placeholder="Isi QR akan muncul di sini..." style="display:block;width:100%;max-width:100%;min-height:120px;padding:12px;border:1px solid #34414b;border-radius:8px;background:#0d131a;color:#3ddc97;font:12px/1.6 ui-monospace,monospace;resize:vertical"></textarea>
             <p id="qr-reader-status" role="status" aria-live="polite" data-i18n="qrReaderIdle">Pilih gambar yang berisi QR Code.</p>
             <p data-i18n="qrReaderWarning">Hasil QR ditampilkan sebagai teks. Jangan buka tautan atau jalankan perintah sebelum memeriksa isinya. Tidak menggunakan kamera.</p>
