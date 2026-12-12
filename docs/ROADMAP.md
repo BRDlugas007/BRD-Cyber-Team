@@ -47,7 +47,9 @@ Implementasi C1–C4 tersedia di preview. QA manual pengguna yang dikonfirmasi t
 - [ ] D4 Ekstraktor IOC dan defang.
 - [ ] D5 Integrasi QR Reader ke Anatomi URL.
 
-**Gerbang Fase D:** Setiap tool harus memiliki spesifikasi input/output, batasan dan contoh uji sebelum coding. Utamakan pemrosesan lokal di browser. Tidak boleh mengirim data pengguna ke layanan luar tanpa persetujuan eksplisit; tidak boleh memakai API/layanan berbayar. Mulai dari D1 dan selesaikan satu modul sebelum pindah.
+**Urutan kerja yang disepakati pemilik proyek:** validasi spesifikasi dan fungsi D1–D5 terlebih dahulu; implementasikan seluruh D1–D5; setelah semua implementasi tersedia, mulai QA manual satu per satu. Jangan melakukan QA manual di tengah implementasi fase ini. Spesifikasi, batasan, dan test vector ada di `docs/PHASE-D-SPEC.md`. Semua modul harus lokal, tanpa request jaringan, tanpa API/layanan berbayar, dan tanpa library tambahan kecuali ada persetujuan baru.
+
+**Gerbang Fase D:** D1–D5 terimplementasi, lolos pemeriksaan statis, teks ID/EN tersedia, katalog dan STATE diperbarui, serta pengguna dapat memulai QA manual satu per satu. Fase tidak dinyatakan lulus QA sampai tes manual yang dilaporkan pengguna selesai.
 
 ## Fase E — Edukasi
 - [ ] E1 Kerangka halaman Belajar.
