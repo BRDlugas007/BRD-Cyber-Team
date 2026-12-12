@@ -78,3 +78,9 @@ UI awal A1–A7 telah diperiksa dan disetujui pemilik proyek untuk saat ini. Per
 - Fallback hanya dijalankan untuk WebP yang memiliki chunk ICCP; JPEG/PNG dan WebP lain tetap melalui jalur awal. URL sementara dilepas setelah pemrosesan.
 - `assets/i18n/strings.js`: pesan gagal decode diperjelas dalam ID/EN.
 - Status: perubahan kode belum diuji pada Android Chrome pengguna. File contoh berhasil didekode secara lokal dengan Pillow; itu bukan pengganti QA browser.
+
+
+### C3 — jalur decode lintas browser
+- `assets/js/app.js`: decode sekarang mencoba `createImageBitmap(file)` lebih dulu, kemudian `Image` sebagai fallback. Untuk WebP dengan ICCP yang gagal, C3 mencoba ulang pada blob WebP yang ICCP-nya dibuang.
+- Objek ImageBitmap ditutup setelah digambar ke Canvas; object URL tidak lagi dipertahankan selama decode.
+- Status: deploy otomatis dipantau; belum dinyatakan lulus QA Android sampai pengguna menguji file yang sama.
