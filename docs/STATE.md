@@ -61,3 +61,8 @@ Lihat `DECISIONS.md`. Jangan mengubah keputusan tanpa persetujuan dan catatan ba
 
 ## Catatan
 UI awal A1–A7 telah diperiksa dan disetujui pemilik proyek untuk saat ini. Persetujuan UI tidak berarti tools sudah aktif atau seluruh matriks browser/perangkat sudah diuji. Fase C masih dalam QA manual pengguna.
+
+### Catatan perbaikan QA C3 — 12 Desember 2026
+- Pengguna melaporkan Metadata Cleaner menolak gambar dengan pesan format/ukuran umum. File gambar yang dikirim melalui chat terdeteksi sebagai WebP walau nama unggahannya berakhiran .jpg; ini tidak membuktikan MIME file asli di galeri.
+- Perbaikan pada `assets/js/app.js`: validasi format C3 kini membaca signature byte JPEG, PNG, atau WebP, bukan hanya mengandalkan `File.type`. Ini menangani kasus MIME kosong/tidak standar dan ekstensi yang tidak sesuai, sambil tetap membatasi ukuran 15 MB.
+- Status: perbaikan sudah di-commit ke `cloudflare-preview`; belum diuji ulang pada HP pengguna dan belum di-deploy diverifikasi. C3 tetap berstatus menunggu QA manual.
