@@ -37,14 +37,13 @@ Fase D — Analisis. Spesifikasi teknis D1–D5 sedang ditetapkan sebelum coding
 - [x] Fase C — implementasi C1–C4 tersedia di preview dan QA pengguna yang dikonfirmasi selesai. Pengujian yang tidak disebutkan (termasuk desktop dan GPS C2) tidak dianggap telah dilakukan.
 
 ## Tugas aktif
-Validasi spesifikasi teknis seluruh D1–D5 dan siapkan implementasi batch Fase D. Dokumen acuan: `docs/PHASE-D-SPEC.md`. Belum ada kode D1–D5 yang dibuat. Setelah seluruh tool tersedia dan pemeriksaan statis dilakukan, QA manual dimulai satu per satu.
+Implementasi D1–D5 telah tersedia. Langkah berikutnya adalah QA manual bersama pemilik proyek satu per satu mulai D1. Jangan mengklaim lulus sebelum hasil uji pengguna dikonfirmasi.
 
 ## Tugas berikutnya
-1. Implementasikan D1–D5 berdasarkan `docs/PHASE-D-SPEC.md` dalam kelompok perubahan maksimal tiga file.
-2. Pertahankan proses lokal tanpa request jaringan, library tambahan, atau layanan/API berbayar.
-3. Jalankan pemeriksaan statis/sintaks sebelum menandai implementasi tersedia; jangan klaim QA manual.
-4. Setelah semua tool tersedia, lakukan QA manual satu per satu bersama pemilik proyek.
-5. Pertahankan repo private, branch `cloudflare-preview`, dan target biaya Rp0. Jangan ubah `main`, menautkan kartu, mengaktifkan trial, atau layanan berbayar.
+1. QA manual D1–D5 satu per satu di Android Chrome, mulai dari D1; catat input dan hasil aktual.
+2. Perbaiki bug yang ditemukan tanpa mengubah scope fase lain.
+3. Uji desktop secara terpisah jika perangkat tersedia; jangan menganggap QA HP mewakili desktop.
+4. Pertahankan repo private, branch `cloudflare-preview`, dan target biaya Rp0. Jangan ubah `main`, menautkan kartu, mengaktifkan trial, atau layanan berbayar.
 
 ## Rencana masa depan yang baru dicatat
 - BRD Image Intelligence disetujui sebagai arah perencanaan, bukan implementasi.
