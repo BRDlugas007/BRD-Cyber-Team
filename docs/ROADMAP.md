@@ -24,21 +24,21 @@ Roadmap mengikuti Dokumen Induk v1.1. Jangan memulai fase berikutnya sebelum ger
 
 ## Fase B — Tools dasar
 Urutan implementasi dan QA B1–B4 telah dijalankan. Pemilik proyek menetapkan B1–B4 dianggap beres (✓) untuk penutupan fase saat ini. Catatan ini merekam keputusan penerimaan pemilik proyek, bukan klaim bahwa semua skenario QA telah dijalankan.
-- [x] B1 Encoder/Decoder — implementasi tersedia; enam tes fungsi manual pada perangkat pengguna lolos (Base64 encode/decode Unicode, URL encode/decode, Base64 invalid, dan pergantian ID/EN). QA desktop/PC tidak dilakukan.
-- [x] B2 JWT Decoder — implementasi tersedia; enam tes manual dikonfirmasi lolos: token tiga bagian valid, format token rusak, pembacaan header/payload tanpa verifikasi tanda tangan, payload bukan JSON, token lima bagian, dan header bukan JSON. Tes ke-7 (payload JSON array) tidak dilakukan. Pengujian di HP; bukan PC.
-- [x] B3 Password Generator — implementasi tersedia di preview; pemilik proyek menerima B3 sebagai beres, tetapi QA manual khusus B3 tidak dicatat.
-- [x] B4 Hash Generator — implementasi tersedia di preview; pemilik proyek menerima B4 sebagai beres, tetapi QA manual khusus B4 tidak dicatat.
+- [x] B1 Encoder/Decoder — implementasi tersedia; enam tes fungsi manual pada perangkat pengguna lolos. QA desktop/PC tidak dilakukan.
+- [x] B2 JWT Decoder — implementasi tersedia; enam tes manual dikonfirmasi lolos. Tes payload JSON array tidak dilakukan; pengujian di HP, bukan PC.
+- [x] B3 Password Generator — implementasi tersedia di preview; diterima pemilik proyek, tetapi QA manual khusus tidak dicatat.
+- [x] B4 Hash Generator — implementasi tersedia di preview; diterima pemilik proyek, tetapi QA manual khusus tidak dicatat.
 
 **Status gerbang:** Fase B ditutup berdasarkan keputusan penerimaan pemilik proyek. Ini tidak mengubah catatan bahwa QA desktop/PC belum dilakukan dan pengujian manual B3–B4 belum tercatat. Kebijakan Privasi dan kewajiban PSE tetap ditinjau sebelum promosi publik luas.
 
 ## Fase C — Gambar dan QR
-Implementasi C1–C4 tersedia di preview. QA manual pengguna diterima untuk sebagian tes C1/C2; tes yang belum dikonfirmasi tetap terbuka.
-- [x] C1 QR Generator — membuat QR dari teks/URL dan mengunduh PNG; library lokal qrcode-generator 2.0.4 (MIT). Pengguna mengirim hasil QR yang terbaca kembali sebagai teks `BRD Cyber Team QR Test 🌏`; verifikasi unduhan file di perangkat belum dipisahkan.
-- [x] C2 EXIF Analyzer — membaca tag EXIF terpilih dari JPEG. Pengguna mengonfirmasi tag Make, Model, DateTime, DateTimeOriginal, DateTimeDigitized, Software, dan Orientation tampil dari foto TECNO; keberadaan GPS pada file uji belum terkonfirmasi.
-- [x] C3 Metadata Cleaner — menggambar ulang JPEG, PNG, dan WebP melalui Canvas; batas file 15 MB; kualitas/format dapat berubah. QA manual pengguna masih menunggu.
-- [x] C4 QR Reader — membaca QR dari file JPEG, PNG, dan WebP melalui jsQR 1.4.0 (Apache-2.0); hanya unggah gambar, tanpa kamera dan tanpa membuka tautan otomatis. QA manual pengguna masih menunggu.
+Implementasi C1–C4 tersedia di preview. QA manual pengguna yang dikonfirmasi telah selesai untuk alur yang dilaporkan; pengujian yang tidak dikonfirmasi tetap tidak boleh diklaim.
+- [x] C1 QR Generator — membuat QR dari teks/URL dan mengunduh PNG; library lokal qrcode-generator 2.0.4 (MIT). Pengguna mengonfirmasi hasil QR dapat dibaca kembali sebagai teks `BRD Cyber Team QR Test 🌏`.
+- [x] C2 EXIF Analyzer — membaca tag EXIF terpilih dari JPEG. Make, Model, DateTime, DateTimeOriginal, DateTimeDigitized, Software, dan Orientation terkonfirmasi tampil. GPS belum terkonfirmasi pada file uji.
+- [x] C3 Metadata Cleaner — menggambar ulang JPEG, PNG, dan WebP melalui Canvas; batas file 15 MB; kualitas/format dapat berubah. Diterima pengguna setelah browser membuat ulang gambar dan menampilkan pratinjau.
+- [x] C4 QR Reader — membaca QR dari file JPEG/PNG/WebP melalui jsQR 1.4.0 (Apache-2.0); unggah file saja, tanpa kamera dan tanpa membuka tautan otomatis. Pengguna mengonfirmasi QA manual: “QR udh ok”.
 
-**Status gerbang:** Implementasi C1–C4 selesai dan ter-deploy ke preview. QA C1/C2 baru mencakup hasil yang dikonfirmasi di atas; C3/C4 masih menunggu. Lanjutkan QA sesuai urutan yang sedang berjalan.
+**Gerbang Fase C:** Implementasi C1–C4 tersedia di preview dan pengguna telah menyatakan C4 berfungsi; C3 juga telah diterima. Fase C ditutup berdasarkan QA dan penerimaan yang dikonfirmasi. GPS C2 belum terkonfirmasi, serta QA desktop/PC dan variasi browser/file yang tidak disebutkan tetap belum diuji.
 
 ## Fase D — Analisis
 - [ ] D1 Anatomi URL dan Ghost-meter.
@@ -46,6 +46,8 @@ Implementasi C1–C4 tersedia di preview. QA manual pengguna diterima untuk seba
 - [ ] D3 Email Header Analyzer.
 - [ ] D4 Ekstraktor IOC dan defang.
 - [ ] D5 Integrasi QR Reader ke Anatomi URL.
+
+**Gerbang Fase D:** Setiap tool harus memiliki spesifikasi input/output, batasan dan contoh uji sebelum coding. Utamakan pemrosesan lokal di browser. Tidak boleh mengirim data pengguna ke layanan luar tanpa persetujuan eksplisit; tidak boleh memakai API/layanan berbayar. Mulai dari D1 dan selesaikan satu modul sebelum pindah.
 
 ## Fase E — Edukasi
 - [ ] E1 Kerangka halaman Belajar.
@@ -70,7 +72,7 @@ Login, komunitas, layanan, panel admin, pembayaran, dan fitur premium. Syarat mu
 - [ ] H6 Reverse-search link builder tanpa upload otomatis; layanan eksternal hanya dibuka atas tindakan eksplisit pengguna setelah peringatan privasi.
 - [ ] H7 Uji Android Chrome pada perangkat target, termasuk gambar besar, banyak gambar, pembatalan, tab latar, dan kondisi memori rendah; desktop diuji terpisah.
 
-**Gerbang Fase H:** tidak dimulai sebelum gerbang Fase C dan prioritas QA yang sedang berjalan diselesaikan. Implementasi wajib local-first, bertahap, konkurensi rendah, dapat dibatalkan, dan tidak mengklaim deteksi RAM bebas secara andal. Jika analisis tertentu terlalu berat di HP atau butuh layanan berbayar, fitur tersebut ditunda atau dijadikan opsional—bukan dipaksakan.
+**Gerbang Fase H:** tidak dimulai sebelum prioritas fase sebelumnya diselesaikan. Implementasi wajib local-first, bertahap, konkurensi rendah, dapat dibatalkan, dan tidak mengklaim deteksi RAM bebas secara andal. Jika analisis tertentu terlalu berat di HP atau butuh layanan berbayar, fitur tersebut ditunda atau dijadikan opsional—bukan dipaksakan.
 
 ## Definisi selesai
 - Tool berjalan untuk input normal, kosong, sangat panjang, dan Unicode sesuai karakteristiknya.
