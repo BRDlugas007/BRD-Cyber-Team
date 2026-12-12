@@ -66,3 +66,8 @@ UI awal A1–A7 telah diperiksa dan disetujui pemilik proyek untuk saat ini. Per
 - Pengguna melaporkan Metadata Cleaner menolak gambar dengan pesan format/ukuran umum. File gambar yang dikirim melalui chat terdeteksi sebagai WebP walau nama unggahannya berakhiran .jpg; ini tidak membuktikan MIME file asli di galeri.
 - Perbaikan pada `assets/js/app.js`: validasi format C3 kini membaca signature byte JPEG, PNG, atau WebP, bukan hanya mengandalkan `File.type`. Ini menangani kasus MIME kosong/tidak standar dan ekstensi yang tidak sesuai, sambil tetap membatasi ukuran 15 MB.
 - Status: perbaikan sudah di-commit ke `cloudflare-preview`; belum diuji ulang pada HP pengguna dan belum di-deploy diverifikasi. C3 tetap berstatus menunggu QA manual.
+
+### Catatan QA C3 — diagnostik kegagalan
+- Pengguna menguji ulang setelah perbaikan signature detection dan masih menerima pesan gagal generik.
+- Perubahan terbaru memisahkan error validasi, ukuran, signature, decode gambar, pembuatan/penggambaran Canvas, dan ekspor Canvas. Pesan UI menunjukkan tahap gagal; kode teknis dicatat di console browser.
+- Status: menunggu tes ulang Android. Belum menyatakan C3 lulus.
