@@ -529,7 +529,7 @@
   document.getElementById("cleaner-run").addEventListener("click",async()=>{
     cleanerPreview.hidden=true;cleanerDownload.hidden=true;
     const file=cleanerFile.files&&cleanerFile.files[0];
-    let sourceUrl="",stage="validate";
+    let sourceUrl="",fallbackUrl="",stage="validate";
     const showCleanerError=(key)=>{cleanerStatus.dataset.i18n=key;cleanerStatus.textContent=currentDictionary()[key];};
     if(!file||file.size===0){showCleanerError("cleanerEmpty");return;}
     if(file.size>15*1024*1024){showCleanerError("cleanerTooLarge");return;}
@@ -544,7 +544,7 @@
       stage="decode";
       const decoded=await loadCleanerImage(file,sourceUrl,mime);
       const img=decoded.image;
-      const fallbackUrl=decoded.fallbackUrl;
+      fallbackUrl=decoded.fallbackUrl;
       const width=img.naturalWidth,height=img.naturalHeight;
       if(!width||!height) throw new Error("image-decode-failed");
       if(width>10000||height>10000||width*height>40000000) throw new Error("image-dimensions-too-large");
@@ -567,7 +567,7 @@
       showCleanerError(key);
       console.warn("BRD Metadata Cleaner:",stage,code);
     }
-    finally {if(sourceUrl)URL.revokeObjectURL(sourceUrl);if(typeof fallbackUrl!=="undefined"&&fallbackUrl)URL.revokeObjectURL(fallbackUrl);}
+    finally {if(sourceUrl)URL.revokeObjectURL(sourceUrl);if(fallbackUrl)URL.revokeObjectURL(fallbackUrl);}
   });
   document.getElementById("cleaner-clear").addEventListener("click",()=>{
     cleanerFile.value="";cleanerPreview.removeAttribute("src");cleanerPreview.hidden=true;cleanerDownload.removeAttribute("href");cleanerDownload.hidden=true;
