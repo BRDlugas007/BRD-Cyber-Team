@@ -9,7 +9,7 @@
 - Nama Beurit Bodas tidak digunakan pada identitas publik.
 
 ## Fase aktif
-Fase C — implementasi C1–C4 tersedia di preview. QA manual dilakukan satu per satu; hasil yang telah dikonfirmasi: C1 QR menghasilkan teks yang dapat dibaca kembali; C2 menampilkan tag EXIF dasar pada foto uji. C2 GPS belum terkonfirmasi. C3 dan C4 masih menunggu QA manual pengguna.
+Fase C — implementasi C1–C4 tersedia di preview. C1/C2 memiliki hasil uji pengguna terbatas; C2 GPS belum terkonfirmasi. C3 Metadata Cleaner diterima pemilik proyek setelah berhasil membuat ulang gambar dan menampilkan pratinjau hasil. C4 QR Reader sedang menunggu QA manual pengguna setelah pengerasan validasi/decode.
 
 ## Selesai
 - [x] Repository `BRDlugas007/BRD-Cyber-Team` dibuat dan tetap private.
@@ -33,12 +33,11 @@ Fase C — implementasi C1–C4 tersedia di preview. QA manual dilakukan satu pe
 - [x] Fase C — C1 QR Generator, C2 EXIF Analyzer, C3 Metadata Cleaner, dan C4 QR Reader telah diimplementasikan pada preview. QR Generator memakai qrcode-generator 2.0.4 (MIT) dan QR Reader memakai jsQR 1.4.0 (Apache-2.0); keduanya disimpan lokal di assets/vendor, bukan CDN. EXIF Analyzer mendukung JPEG dan tag terpilih; Metadata Cleaner mendukung JPEG/PNG/WebP hingga 15 MB; QR Reader membaca file gambar tanpa kamera dan tidak membuka tautan otomatis. Implementasi tersedia; status QA dirinci di bagian fase aktif.
 
 ## Tugas aktif
-Lanjutkan QA manual Fase C pada preview. C1/C2 memiliki bukti uji pengguna terbatas; C3 Metadata Cleaner adalah tes berikutnya sesuai urutan. C4 menyusul.
+QA manual Fase C pada preview. C3 telah diterima pemilik proyek; tugas aktif sekarang C4 QR Reader.
 
 ## Tugas berikutnya
-1. QA manual C3 Metadata Cleaner pada HP.
-2. QA manual C4 QR Reader pada HP.
-3. Catat hasil aktual, termasuk keterbatasan perangkat/browser.
+1. QA manual C4 QR Reader pada Android Chrome.
+2. Catat hasil aktual, termasuk keterbatasan perangkat/browser.
 4. Pertahankan repo private, branch `cloudflare-preview`, dan target biaya Rp0. Jangan ubah `main`, menautkan kartu, mengaktifkan trial, atau layanan berbayar.
 
 ## Rencana masa depan yang baru dicatat
@@ -84,3 +83,9 @@ UI awal A1–A7 telah diperiksa dan disetujui pemilik proyek untuk saat ini. Per
 - `assets/js/app.js`: decode sekarang mencoba `createImageBitmap(file)` lebih dulu, kemudian `Image` sebagai fallback. Untuk WebP dengan ICCP yang gagal, C3 mencoba ulang pada blob WebP yang ICCP-nya dibuang.
 - Objek ImageBitmap ditutup setelah digambar ke Canvas; object URL tidak lagi dipertahankan selama decode.
 - Status: deploy otomatis dipantau; belum dinyatakan lulus QA Android sampai pengguna menguji file yang sama.
+
+
+### Penerimaan C3 dan pengerasan C4 — 12 Desember 2026
+- C3 Metadata Cleaner: pemilik proyek menerima tool sebagai beres setelah browser berhasil membuat ulang gambar dan menampilkan pratinjau hasil. Status penerimaan ini mengikuti keputusan pemilik; pengunduhan dan pemeriksaan metadata hasil secara terpisah tidak diklaim telah diuji.
+- C4 QR Reader: pemeriksaan kode menemukan validasi yang bergantung pada `File.type` dan decode yang hanya memakai `Image`. `assets/js/app.js` diperbarui agar mengenali JPEG/PNG/WebP dari signature byte, menggunakan helper decode yang mencoba `createImageBitmap` dan fallback `Image`/WebP ICC, serta membersihkan bitmap dan canvas setelah proses.
+- Commit kode: `db68e20d61a572ddd2e1b03811d0805c90eb8d59` pada branch `cloudflare-preview`. Deployment dan QA manual Android belum diverifikasi.
