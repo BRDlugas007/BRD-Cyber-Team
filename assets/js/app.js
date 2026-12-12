@@ -626,6 +626,64 @@
     qrReaderFile.value="";qrReaderOutput.value="";qrReaderStatus.dataset.i18n="qrReaderIdle";qrReaderStatus.textContent=currentDictionary().qrReaderIdle;
   });
 
+
+  // Phase D1: URL anatomy and explainable attention indicators.
+  const urlInput=document.getElementById("url-analyzer-input"),urlOutput=document.getElementById("url-analyzer-output"),urlStatus=document.getElementById("url-analyzer-status");
+  const openUrlTool=document.getElementById("open-url-analyzer");
+  if(openUrlTool) openUrlTool.addEventListener("click",()=>{document.getElementById("url-analyzer-tool").scrollIntoView({behavior:"smooth",block:"start"});urlInput.focus({preventScroll:true});});
+  function analyzeBrdUrl(){
+    urlOutput.value="";
+    const raw=urlInput.value.trim(),d=currentDictionary();
+    if(!raw||raw.length>8192){urlStatus.dataset.i18n="urlAnalyzerInvalid";urlStatus.textContent=d.urlAnalyzerInvalid;return;}
+    try{
+      const parsed=new URL(raw);
+      if(!["http:","https:"].includes(parsed.protocol)) throw new Error("unsupported-scheme");
+      const findings=[];let score=0;
+      const add=(points,key)=>{score=Math.min(100,score+points);findings.push("+ "+points+" — "+d[key]);};
+      if(parsed.protocol!=="https:")add(10,"urlFlagHttp");
+      if(parsed.username||parsed.password)add(25,"urlFlagCredentials");
+      if(/^xn--|\.xn--|xn--/i.test(parsed.hostname))add(15,"urlFlagIdn");
+      if(/^\d{1,3}(?:\.\d{1,3}){3}$/.test(parsed.hostname)&&parsed.hostname.split(".").every(x=>Number(x)<=255))add(15,"urlFlagIp");
+      if(parsed.port)add(10,"urlFlagPort");
+      if(["bit.ly","tinyurl.com","t.co","is.gd","cutt.ly","tiny.cc"].includes(parsed.hostname.toLowerCase()))add(10,"urlFlagShortener");
+      const params=Array.from(parsed.searchParams.entries()).map(([k,v])=>"  "+k+" = "+v);
+      const level=score>=70?d.urlLevelVeryHigh:score>=40?d.urlLevelHigh:score>=20?d.urlLevelAttention:d.urlLevelLow;
+      const lines=[d.urlResultHeading, d.urlScore+": "+score+"/100 ("+level+")", "",d.urlParts,
+        "Protocol: "+parsed.protocol,"Hostname: "+parsed.hostname,"Port: "+(parsed.port||d.urlDefaultPort),
+        "Username: "+(parsed.username||"—"),"Password: "+(parsed.password?d.urlPresent:d.urlAbsent),
+        "Path: "+(parsed.pathname||"/"),"Query: "+(params.length?params.length+" "+d.urlParameters:d.urlNoParameters),...params,
+        "Fragment: "+(parsed.hash||"—"),"",d.urlFindings];
+      lines.push(...(findings.length?findings:[d.urlNoFlags]));
+      lines.push("",d.urlHeuristicNote);
+      urlOutput.value=lines.join("\n");urlStatus.dataset.i18n="urlAnalyzerSuccess";urlStatus.textContent=d.urlAnalyzerSuccess;
+    }catch(error){urlStatus.dataset.i18n="urlAnalyzerInvalid";urlStatus.textContent=d.urlAnalyzerInvalid;}
+  }
+  document.getElementById("url-analyzer-run").addEventListener("click",analyzeBrdUrl);
+  document.getElementById("url-analyzer-clear").addEventListener("click",()=>{urlInput.value="";urlOutput.value="";urlStatus.dataset.i18n="urlAnalyzerIdle";urlStatus.textContent=currentDictionary().urlAnalyzerIdle;urlInput.focus();});
+
+  // Phase D2: local pattern-based scam text indicators; no remote lookups.
+  const scamInput=document.getElementById("scam-analyzer-input"),scamOutput=document.getElementById("scam-analyzer-output"),scamStatus=document.getElementById("scam-analyzer-status");
+  const openScamTool=document.getElementById("open-scam-analyzer");
+  if(openScamTool) openScamTool.addEventListener("click",()=>{document.getElementById("scam-analyzer-tool").scrollIntoView({behavior:"smooth",block:"start"});scamInput.focus({preventScroll:true});});
+  const scamRules=[
+    {key:"scamFlagUrgency",re:/\b(sekarang|segera|darurat|terakhir|dibekukan|diblokir|within\s+\d+\s+hours?|immediately|urgent|suspended|blocked|act now|final warning)\b/i},
+    {key:"scamFlagSecret",re:/\b(otp|kode verifikasi|pin|password|kata sandi|passcode|one[- ]time password)\b/i},
+    {key:"scamFlagMoney",re:/\b(transfer|biaya admin|uang muka|kirim uang|pembayaran|rekening|bank transfer|payment|processing fee)\b/i},
+    {key:"scamFlagPrize",re:/\b(menang|pemenang|hadiah|undian|lotre|prize|winner|won|giveaway|claim reward)\b/i},
+    {key:"scamFlagImpersonation",re:/\b(bank|kurir|bea cukai|pajak|polisi|dukcapil|customer service|support|admin resmi|official account)\b/i},
+    {key:"scamFlagLink",re:/https?:\/\/|www\./i}
+  ];
+  function analyzeScamText(){
+    scamOutput.value="";const raw=scamInput.value,d=currentDictionary();
+    if(!raw.trim()||raw.length>20000){scamStatus.dataset.i18n="scamAnalyzerInvalid";scamStatus.textContent=d.scamAnalyzerInvalid;return;}
+    const found=scamRules.filter(rule=>rule.re.test(raw));
+    scamOutput.value=found.length?found.map((rule,i)=>(i+1)+". "+d[rule.key]).join("\n"):"— "+d.scamNoFlags;
+    scamOutput.value+="\n\n"+d.scamPatternNote;
+    scamStatus.dataset.i18n="scamAnalyzerSuccess";scamStatus.textContent=d.scamAnalyzerSuccess;
+  }
+  document.getElementById("scam-analyzer-run").addEventListener("click",analyzeScamText);
+  document.getElementById("scam-analyzer-clear").addEventListener("click",()=>{scamInput.value="";scamOutput.value="";scamStatus.dataset.i18n="scamAnalyzerIdle";scamStatus.textContent=currentDictionary().scamAnalyzerIdle;scamInput.focus();});
+
   document.getElementById("language-toggle").addEventListener("click", () => {
     language = language === "id" ? "en" : "id";
     translate();
