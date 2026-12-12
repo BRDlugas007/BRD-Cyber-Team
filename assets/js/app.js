@@ -484,9 +484,15 @@
   document.getElementById("cleaner-run").addEventListener("click",async()=>{
     cleanerPreview.hidden=true;cleanerDownload.hidden=true;
     const file=cleanerFile.files&&cleanerFile.files[0];
-    if(!file||!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>15*1024*1024){cleanerStatus.dataset.i18n="cleanerInvalid";cleanerStatus.textContent=currentDictionary().cleanerInvalid;return;}
+    if(!file||file.size===0||file.size>15*1024*1024){cleanerStatus.dataset.i18n="cleanerInvalid";cleanerStatus.textContent=currentDictionary().cleanerInvalid;return;}
     let sourceUrl="";
     try {
+      const header=new Uint8Array(await file.slice(0,12).arrayBuffer());
+      const isJpeg=header.length>=3&&header[0]===0xff&&header[1]===0xd8&&header[2]===0xff;
+      const isPng=header.length>=8&&header[0]===0x89&&header[1]===0x50&&header[2]===0x4e&&header[3]===0x47&&header[4]===0x0d&&header[5]===0x0a&&header[6]===0x1a&&header[7]===0x0a;
+      const isWebp=header.length>=12&&header[0]===0x52&&header[1]===0x49&&header[2]===0x46&&header[3]===0x46&&header[8]===0x57&&header[9]===0x45&&header[10]===0x42&&header[11]===0x50;
+      const mime=isJpeg?"image/jpeg":isPng?"image/png":isWebp?"image/webp":"";
+      if(!mime) throw new Error("unsupported-image-signature");
       sourceUrl=URL.createObjectURL(file);
       const img=new Image();
       await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=sourceUrl;});
@@ -495,7 +501,6 @@
       const canvas=document.createElement("canvas");canvas.width=width;canvas.height=height;
       const ctx=canvas.getContext("2d");if(!ctx) throw new Error("canvas-unavailable");
       ctx.drawImage(img,0,0);
-      const mime=file.type==="image/png"?"image/png":file.type==="image/webp"?"image/webp":"image/jpeg";
       const blob=await new Promise(resolve=>canvas.toBlob(resolve,mime,mime==="image/jpeg"?0.92:undefined));
       if(!blob) throw new Error("encode-failed");
       if(cleanerObjectUrl) URL.revokeObjectURL(cleanerObjectUrl);
