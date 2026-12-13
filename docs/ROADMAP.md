@@ -100,3 +100,19 @@ Login, komunitas, layanan, panel admin, pembayaran, dan fitur premium tetap ditu
 - Fungsi, batas, dan peringatan tersedia dalam dua bahasa.
 - Katalog dan STATE diperbarui.
 - Halaman benar di HP/desktop, akses keyboard memadai, dan tidak merusak halaman lain.
+
+
+## Fase I — BRD Digital Footprint Intelligence (riset dan spesifikasi; belum coding)
+- [x] I0 Tetapkan konsep empat identitas: nomor HP, email, username, dan nama/alias.
+- [x] I0 Tetapkan prinsip Rp0 mutlak, local-first, tanpa server/database/login, tanpa auto-upload, dan tanpa enumerasi akun.
+- [x] I0 Validasi awal HIBP, Maigret, Sherlock, WhatsMyName, Google Search, dan Common Crawl; catat batas biaya, lisensi, maintenance, dan runtime.
+- [x] I0 Susun model bukti, confidence, laporan lokal, dan arah UI mobile-first.
+- [ ] I1 Riset lanjutan sumber publik per identitas, lisensi, ketentuan, dan batas akses.
+- [ ] I2 Rancang workspace statis empat identitas, input lokal, ledger bukti manual, dan export lokal.
+- [ ] I3 Validasi direktori tautan profil/sumber publik; seluruh pencarian eksternal harus klik eksplisit dan didahului peringatan data.
+- [ ] I4 Evaluasi Maigret/Sherlock sebagai engine lokal terpisah; jangan embed atau jalankan dari BRD tanpa pembuktian privasi, kompatibilitas perangkat, dan Rp0.
+- [ ] I5 QA Android Chrome dan desktop: false positives, data leakage, storage, report export, reset, dan seluruh cost gate.
+
+**Keputusan awal Fase I:** HIBP breach-search API tidak digunakan karena akses API akun membutuhkan autentikasi dan subscription tier. Pwned Passwords gratis tetapi memeriksa password, bukan riwayat breach email. Maigret dan Sherlock hanya kandidat engine lokal terpisah, bukan integrasi static-site. WhatsMyName upstream diarsipkan pada November 2026 sehingga tidak dipilih sebagai engine utama. Tidak ada kode, integrasi, atau deployment Fase I pada tahap dokumentasi ini.
+
+Dokumen spesifikasi: `docs/DIGITAL-FOOTPRINT-SPEC.md`.
