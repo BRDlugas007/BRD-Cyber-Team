@@ -61,3 +61,31 @@ Preview URL for manual review: https://cloudflare-preview.brd-cyber-team.pages.d
 
 ## Acceptance boundary
 The implementation is suitable for preview review, not yet marked fully QA-closed. No automated scan or identity attribution is provided. A result is reportable only after the user manually reviews the source and records it.
+
+
+## Follow-up: grouped search output (13 December 2026)
+
+- Updated the result-link presentation into separate **web search**, **platform search**, and **official portal** groups.
+- Username platform links render as eight individual cards; the phone/email/name flows render only the applicable groups.
+- Added a clear notice that prepared links are not findings; users must inspect sources and record evidence themselves.
+- Added Indonesian and English translations for all new labels and notices.
+
+### Follow-up checks
+| Check | Result | Notes |
+|---|---|---|
+| JavaScript syntax | PASS | Compiled with the JavaScript parser. |
+| Translation syntax | PASS | Compiled with the JavaScript parser. |
+| Existing helper tests | PASS | 9/9 phone, email, username, name, and query-format cases. |
+| Group rendering logic | PASS | 8/8 mocked-DOM tests, including eight platform links and invalid-input behavior. |
+| HTML duplicate IDs | PASS | None found. |
+| HTML translation coverage | PASS | All HTML-referenced keys exist in Indonesian and English dictionaries. |
+| Mobile link layout | PASS | CSS stacks link cards into one column at the mobile breakpoint. |
+| Network/storage boundary | PASS | No fetch/XHR/WebSocket/sendBeacon or browser persistent storage added. |
+| Live Android/browser QA | PENDING | Browser viewer could not access the preview; actual on-device layout, confirmation, and download interactions remain unverified. |
+
+### Deployment and cost boundary
+- Changes are on `cloudflare-preview` only; `main` was not modified.
+- Preview deployment ID: `fca47223-c4d6-46c0-9252-4e88cbb24864`; final deploy stage: success; `uses_functions: false`.
+- Project deployment history showed 178 preview deployment records at the time of verification; one Pages project was listed in the connected account. This is deployment history, not a complete account billing audit.
+- No paid search API, API key, payment method, Worker, Function, database, or third-party search SDK was added.
+- Automatic full-text identity search remains **not implemented**. The available no-card/free source options checked do not provide a verified, permitted full web-results API suitable for this static site. Common Crawl is an archive/URL index rather than a comprehensive identity search engine; Brave Search API activation requires card details; DuckDuckGo Instant Answer API is not a full search-results API.
