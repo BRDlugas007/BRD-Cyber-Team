@@ -803,16 +803,16 @@
     const phrase=fpExactQuery(checked.value);
     const links=[];
     if(type==="phone"){
-      links.push(["Google exact search",fpSearchUrl(phrase),"Google"]);
+      links.push([d.fpGoogleExact,fpSearchUrl(phrase),"Google"]);
       links.push(["AduanNomor — portal resmi","https://aduannomor.id/","Portal"]);
     }else if(type==="email"){
-      links.push(["Google exact search",fpSearchUrl(phrase),"Google"]);
+      links.push([d.fpGoogleExact,fpSearchUrl(phrase),"Google"]);
       links.push(["HIBP — masukkan email sendiri","https://haveibeenpwned.com/","Portal"]);
     }else if(type==="username"){
-      links.push(["Google exact search",fpSearchUrl(phrase),"Google"]);
-      [["Instagram","instagram.com"],["Facebook","facebook.com"],["TikTok","tiktok.com"],["X","x.com"],["YouTube","youtube.com"],["Reddit","reddit.com"],["GitHub","github.com"],["LinkedIn","linkedin.com"]].forEach(([name,domain])=>links.push(["Search "+name,fpSearchUrl("site:"+domain+" "+phrase),domain]));
+      links.push([d.fpGoogleExact,fpSearchUrl(phrase),"Google"]);
+      [["Instagram","instagram.com"],["Facebook","facebook.com"],["TikTok","tiktok.com"],["X","x.com"],["YouTube","youtube.com"],["Reddit","reddit.com"],["GitHub","github.com"],["LinkedIn","linkedin.com"]].forEach(([name,domain])=>links.push([d.fpSearchPlatform+" "+name,fpSearchUrl("site:"+domain+" "+phrase),domain]));
     }else{
-      links.push(["Google exact search",fpSearchUrl(phrase),"Google"]);
+      links.push([d.fpGoogleExact,fpSearchUrl(phrase),"Google"]);
     }
     links.forEach(([label,url,desc])=>node.links.appendChild(fpCreateLink(label,url,desc)));
     fpSetStatus(node.status,"fpReady");
@@ -840,7 +840,7 @@
     let parsed;
     try{parsed=new URL(rawUrl);}catch(error){fpSetStatus(fpEvidenceStatus,"fpErrUrl");return;}
     if(!title||title.length>160||parsed.protocol!=="https:"||!parsed.hostname||note.length>1200){fpSetStatus(fpEvidenceStatus,"fpErrEvidence");return;}
-    const d=fpDict(),type=fpEvidenceType.value,typeLabels={exact:d.fpMatchExact,context:d.fpMatchContext,possible:d.fpMatchPossible,rejected:d.fpMatchRejected};
+    const d=fpDict(),type=fpEvidenceType.value,typeLabels={exact:d.fpMatchExact,context:d.fpMatchContext,possible:d.fpMatchPossible,rejected:d.fpMatchRejected,notfound:d.fpMatchNotFound};
     fpEvidence.push({title,url:parsed.href,type,typeLabel:typeLabels[type]||type,note,time:fpLocalDate()});
     fpEvidenceTitle.value="";fpEvidenceUrl.value="";fpEvidenceNote.value="";fpRenderEvidence();
   });
