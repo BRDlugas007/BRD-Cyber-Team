@@ -42,8 +42,19 @@ Target pengguna adalah semua kalangan, dari pemula sampai praktisi. Penjelasan d
 
 ## 3. Prinsip dan batasan
 
-### Biaya
-Tidak menggunakan VPS, domain berbayar, API berbayar, atau langganan pada tahap awal. Jika kuota gratis tidak cukup atau ketentuan layanan tidak cocok, fitur ditunda atau dievaluasi. Jangan otomatis berpindah ke layanan berbayar. Jangan menautkan kartu atau mengaktifkan upgrade tanpa persetujuan eksplisit pemilik proyek.
+### Biaya — aturan mutlak Rp0
+Biaya BRD wajib **Rp0**. Aturan ini bukan preferensi dan tidak dapat dilonggarkan oleh asumsi teknis, keterbatasan kuota, atau keputusan otomatis.
+
+Larangan keras:
+- Dilarang memasukkan, meminta, menyimpan, atau mengirim informasi pembayaran/billing apa pun.
+- Dilarang menambahkan atau menautkan kartu, rekening, PayPal, dompet pembayaran, atau metode pembayaran lain ke layanan apa pun.
+- Dilarang membeli, mengaktifkan, mencoba, atau menggunakan layanan, paket, plugin, API, hosting, domain, tool, kredit, atau langganan berbayar.
+- Dilarang mengaktifkan free trial yang meminta metode pembayaran, Workers Paid, fitur pay-as-you-go, metered billing, overage, auto-upgrade, auto-reload, atau top-up.
+- Dilarang menjalankan tindakan yang berpotensi menimbulkan tagihan, meskipun nominalnya kecil atau diklaim akan dibayar belakangan.
+
+Sebelum memakai layanan atau menjalankan tindakan yang dapat memakai kuota, periksa paket, ketentuan harga, batas gratis, dan penggunaan aktual. Jika biaya Rp0 tidak dapat dipastikan, **BERHENTI**: jangan aktifkan, jangan jalankan, jangan commit/deploy bila tindakan itu dapat memicu penggunaan berbayar. Jangan meminta pemilik proyek memasukkan detail pembayaran sebagai jalan keluar.
+
+Jika batas gratis habis, tidak jelas, berubah, atau tidak cukup, hentikan/kurangi pekerjaan atau tunda fitur. Jangan pindah paket, mencari kartu, atau mengaktifkan layanan pengganti berbayar. Target Rp0 berlaku untuk seluruh fase dan seluruh kontributor.
 
 ### Privasi
 Utamakan pemrosesan di perangkat pengguna. Tool lokal tidak boleh mengunggah atau mengirim input ke pihak lain. Versi awal tidak menggunakan login, cookie, analytics, atau skrip pihak ketiga. Fitur eksternal harus menjelaskan data yang dikirim sebelum digunakan. Jangan tampilkan label “Diproses di perangkatmu” jika data sebenarnya keluar dari perangkat.
@@ -158,9 +169,9 @@ Aturan teknis:
 
 ## 8. Hosting dan batas biaya
 
-Rencana hosting: GitHub repository dan Cloudflare Pages dengan subdomain bawaan setelah validasi. Repo ini saat ini dibuat **private** sesuai pengaturan pemilik. Dokumen sumber versi 1.1 menyebut rencana repo publik + Cloudflare Pages; perbedaan visibilitas ini perlu diputuskan sebelum integrasi hosting, karena visibilitas repo dan pilihan hosting harus cocok.
+Hosting yang sedang digunakan: GitHub repository dan Cloudflare Pages dengan subdomain bawaan. Repo ini saat ini **private** sesuai pengaturan pemilik. Penggunaan harus tetap pada paket/fitur gratis yang telah diverifikasi; jangan mengaktifkan Workers Paid, Pages Functions berbayar, atau produk tambahan. Dokumen sumber versi 1.1 menyebut rencana repo publik + Cloudflare Pages; perbedaan visibilitas ini perlu diputuskan sebelum integrasi hosting, karena visibilitas repo dan pilihan hosting harus cocok.
 
-Angka kuota pada versi 1.0 belum diverifikasi ulang untuk versi 1.1. Jangan menjadikannya dasar keputusan tanpa pemeriksaan dokumentasi resmi terbaru. Hindari layanan dengan overage atau auto-upgrade. Jika kuota habis, hentikan/kurangi fitur dan evaluasi; jangan mengaktifkan layanan berbayar otomatis.
+Cloudflare dashboard yang diperiksa pemilik pada 13 Desember 2026 menunjukkan **Workers Free — Active** dan **No payment method on file**. Ini hanya bukti status Workers yang terlihat saat pemeriksaan, bukan bukti bahwa seluruh produk/akun bebas tagihan. Proyek Pages saat ini berupa situs statis tanpa Functions; dokumentasi Cloudflare menyebut aset statis Pages gratis dan batas Free mencakup 500 build per bulan. Setiap perubahan layanan/arsitektur harus diperiksa ulang sebelum dilakukan. Jika pemakaian/batas/biaya tidak jelas atau kuota gratis habis, hentikan pekerjaan dan jangan upgrade, jangan aktifkan overage, dan jangan menambahkan metode pembayaran.
 
 ## 9. Hukum, etika, dan keamanan
 

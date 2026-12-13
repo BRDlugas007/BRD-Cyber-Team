@@ -1,15 +1,25 @@
 # BRD Cyber Team — Roadmap
 
-Roadmap mengikuti Dokumen Induk v1.1. Jangan memulai fase berikutnya sebelum gerbang fase sebelumnya terpenuhi. Semua tahap tunduk pada target biaya Rp0 dan persetujuan pemilik proyek untuk tindakan eksternal.
+Roadmap mengikuti Dokumen Induk v1.1 dan keputusan biaya mutlak D-25. Jangan memulai fase berikutnya sebelum gerbang fase sebelumnya terpenuhi. **Semua tahap wajib Rp0; larangan pembayaran dan layanan berbayar berlaku tanpa pengecualian.**
+
+## Gerbang biaya wajib — berlaku untuk SEMUA fase
+- [ ] Sebelum tindakan eksternal, pastikan paket aktif, harga, batas gratis, dan pemakaian yang relevan.
+- [ ] Jangan memasukkan atau meminta detail pembayaran/billing; jangan menautkan kartu atau metode pembayaran apa pun.
+- [ ] Jangan membeli/mengaktifkan/menggunakan paket atau layanan berbayar, trial berbayar, kredit berbayar, API berbayar, pay-as-you-go, metered billing, overage, auto-upgrade, auto-reload, atau top-up.
+- [ ] Jika biaya Rp0 tidak bisa dipastikan, hentikan tindakan. Jangan commit/deploy jika pemicunya berisiko memakai layanan berbayar.
+- [ ] Jika kuota gratis habis/tidak cukup/tidak jelas, hentikan atau tunda fitur. Jangan mencari jalan pintas berbayar.
+- [ ] Catat pemeriksaan biaya dan tanggalnya sebelum setiap integrasi, perubahan arsitektur, atau deployment yang berpotensi mengubah pemakaian.
+
+**Gerbang gagal = pekerjaan berhenti.** Persetujuan teknis atau keinginan mempercepat pekerjaan tidak membatalkan aturan Rp0.
 
 ## Fase 0 — Persiapan dan pembuktian alur HP
-- [ ] 0.1 Pastikan akun GitHub dan Cloudflare tersedia; jangan tautkan kartu.
+- [ ] 0.1 Pastikan akun GitHub dan Cloudflare berada pada paket gratis; jangan memasukkan detail pembayaran atau menautkan metode pembayaran.
 - [ ] 0.2 Siapkan repo dan dokumentasi setelah persetujuan pemilik proyek. (Repo sudah dibuat; dokumentasi awal sedang ditempatkan.)
-- [ ] 0.3 Hubungkan Cloudflare Pages setelah persetujuan; pastikan tidak ada langkah upgrade/biaya.
+- [ ] 0.3 Gunakan Cloudflare Pages hanya pada konfigurasi statis gratis yang diverifikasi; tolak upgrade, Functions berbayar, dan produk tambahan.
 - [ ] 0.4 Terbitkan halaman Hello sederhana dan cek di HP serta desktop.
 - [ ] 0.5 Uji alur edit dari HP sampai perubahan tayang; catat hambatan.
 
-**Gerbang Fase 0:** halaman Hello tampil di HP dan desktop; alur edit/deploy dari HP terbukti; biaya tetap Rp0; ketentuan layanan relevan diperiksa. Jika tidak lolos, berhenti dan evaluasi alternatif gratis.
+**Gerbang Fase 0:** halaman Hello tampil di HP dan desktop; alur edit/deploy dari HP terbukti; paket dan batas gratis diverifikasi; tidak ada metode pembayaran; biaya tetap Rp0. Jika tidak lolos atau tidak dapat dipastikan, berhenti dan tunda.
 
 ## Fase A — Kerangka UI
 - [x] A1 Buat `base.css` dan `index.html` dasar.
@@ -64,7 +74,7 @@ Implementasi seluruh D1–D5 telah ditambahkan ke branch `cloudflare-preview`. Q
 - [ ] F4 Pilih platform donasi setelah biaya/ketentuan diperiksa.
 
 ## Fase G — Ditunda
-Login, komunitas, layanan, panel admin, pembayaran, dan fitur premium. Syarat mulai: kebutuhan nyata, validasi biaya/hukum/privasi, pemeriksaan hosting komersial, dan persetujuan tertulis pemilik proyek.
+Login, komunitas, layanan, panel admin, pembayaran, dan fitur premium tetap ditunda. Tidak boleh menambahkan payment gateway, metode pembayaran, atau layanan berbayar. Tidak ada fase yang boleh melanggar gerbang biaya mutlak D-25.
 
 ## Fase H — BRD Image Intelligence (rencana, belum diimplementasikan)
 - [ ] H1 Spesifikasi batas file, pixel, jumlah gambar, pembatalan, dan fallback perangkat.
