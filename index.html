@@ -27,6 +27,7 @@
         <a href="#tools" data-route="tools"><span class="nav-icon">⌘</span><span data-i18n="tools">Tools</span><span class="nav-count">12</span></a>
         <a href="#learn" data-route="learn"><span class="nav-icon">▤</span><span data-i18n="learn">Belajar</span></a>
         <a href="#analysis" data-route="analysis"><span class="nav-icon">⌁</span><span data-i18n="analysis">Analisis</span></a>
+        <a href="#footprint" data-route="footprint"><span class="nav-icon">◎</span><span data-i18n="footprintNav">Footprint</span><span class="nav-count">BETA</span></a>
       </nav>
       <div class="sidebar-label second-label" data-i18n="aboutLabel">TENTANG</div>
       <nav class="side-nav">
@@ -311,6 +312,88 @@
           <div class="notice-strip"><span class="notice-icon">i</span><p data-i18n="analysisSoon">Modul analisis belum aktif. Tidak ada pemeriksaan eksternal yang dijalankan dari halaman ini.</p></div>
         </section>
 
+        
+        <style>
+          .fp-shell{display:grid;gap:16px}.fp-intro{padding:22px;border:1px solid #294536;border-radius:10px;background:radial-gradient(ellipse at 90% 0%,#3ddc9712,transparent 55%),#121a20}
+          .fp-intro h2{margin:8px 0;font-size:19px}.fp-intro p{max-width:780px;margin:0;color:#9baab5;font-size:11px;line-height:1.8}
+          .fp-safety{margin-top:13px;padding:10px 12px;border:1px solid #4a3d25;border-radius:7px;background:#211d15;color:#e6c98b;font-size:10px;line-height:1.7}
+          .fp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fp-card{padding:17px;border:1px solid var(--line);border-radius:9px;background:var(--panel);min-width:0}
+          .fp-card h3{margin:0 0 5px;font-size:14px}.fp-card>p{margin:0 0 13px;color:#8e9ca8;font-size:10px;line-height:1.7}
+          .fp-field{display:grid;gap:5px;margin:10px 0}.fp-field label{color:#aab7c1;font-size:9px;font-weight:700;letter-spacing:.04em}
+          .fp-field input,.fp-field textarea,.fp-field select{width:100%;min-width:0;border:1px solid #2b3945;border-radius:6px;background:#0d141b;color:#e6edf3;padding:10px;font:inherit;font-size:11px}
+          .fp-field textarea{min-height:70px;resize:vertical}.fp-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+          .fp-button{min-height:34px;padding:0 12px;border:1px solid #30423a;border-radius:6px;background:#17241e;color:#caffdf;font-size:10px;font-weight:700;cursor:pointer}
+          .fp-button.primary{background:var(--mint);border-color:var(--mint);color:#07130d}.fp-button.secondary{background:#121a22;border-color:#34414b;color:#cbd6df}
+          .fp-button:disabled{opacity:.45;cursor:not-allowed}.fp-status{min-height:18px;margin-top:8px;color:#9eacb7;font-size:9px;line-height:1.6}
+          .fp-links{display:grid;gap:7px;margin-top:10px}.fp-link{display:flex;justify-content:space-between;gap:10px;padding:9px 10px;border:1px solid #27343f;border-radius:6px;color:#bcebd2;font-size:10px;overflow-wrap:anywhere}
+          .fp-link span:last-child{color:#6e8b7d;white-space:nowrap}.fp-evidence{display:grid;gap:8px;margin-top:12px}.fp-evidence-item{padding:11px;border:1px solid #293540;border-radius:7px;background:#0e151c}
+          .fp-evidence-item strong{display:block;font-size:10px}.fp-evidence-item p{margin:5px 0;color:#9aa8b3;font-size:9px;line-height:1.7;overflow-wrap:anywhere}.fp-evidence-item small{color:#71818e;font-size:8px}
+          .fp-source-list{display:flex;flex-wrap:wrap;gap:8px}.fp-source-list a{padding:8px 10px;border:1px solid #2b3945;border-radius:6px;color:#a9c9b8;font-size:9px}
+          .fp-footnote{color:#75838f;font-size:9px;line-height:1.8}.fp-empty{padding:12px;border:1px dashed #34414b;border-radius:7px;color:#75838f;font-size:9px}
+          @media(max-width:760px){.fp-grid{grid-template-columns:1fr}.fp-intro{padding:17px}.fp-card{padding:14px}.fp-link{font-size:9px}}
+          @media(max-width:370px){.fp-button{padding:0 9px;font-size:9px}}
+        </style>
+        <section class="page-view" data-page="footprint">
+          <div class="page-intro"><div class="eyebrow"><span class="eyebrow-line"></span><span>BRD / IDENTITY INTELLIGENCE</span></div><h1 data-i18n-html="fpHeading">Digital <em>Footprint.</em></h1><p data-i18n="fpIntro">Workspace pemeriksaan jejak digital berbasis sumber publik. Hasil hanya dicatat setelah kamu memeriksa sumbernya.</p></div>
+          <div class="fp-shell">
+            <div class="fp-intro">
+              <span class="panel-index">LOCAL-FIRST / NO AUTOMATIC SCAN</span>
+              <h2 data-i18n="fpWorkspaceTitle">Satu ruang. Empat identitas.</h2>
+              <p data-i18n="fpWorkspaceDesc">Masukkan informasi yang kamu miliki hak untuk periksa. BRD memvalidasi format di perangkat dan menyiapkan tautan pencarian; tidak mengirim data saat kamu mengetik.</p>
+              <div class="fp-safety" data-i18n="fpWarning">Privasi: ketika tautan pencarian dibuka, nilai yang kamu masukkan akan dikirim ke penyedia pencarian. Tinjau dan setujui setiap tautan sebelum membukanya.</div>
+            </div>
+            <div class="fp-grid">
+              <article class="fp-card">
+                <h3 data-i18n="fpPhoneTitle">01 / Nomor telepon</h3><p data-i18n="fpPhoneDesc">Normalisasi format sederhana. Tidak mencari pemilik, lokasi, BTS aktif, atau operator saat ini.</p>
+                <div class="fp-field"><label for="fp-phone" data-i18n="fpPhoneLabel">Nomor telepon</label><input id="fp-phone" type="tel" autocomplete="off" inputmode="tel" placeholder="+62 812..."></div>
+                <div class="fp-actions"><button class="fp-button primary" id="fp-phone-prepare" type="button" data-i18n="fpPrepareSearch">Siapkan pencarian</button></div>
+                <div class="fp-status" id="fp-phone-status" aria-live="polite" data-i18n="fpIdle">Belum diperiksa.</div><div class="fp-links" id="fp-phone-links"></div>
+              </article>
+              <article class="fp-card">
+                <h3 data-i18n="fpEmailTitle">02 / Email</h3><p data-i18n="fpEmailDesc">Periksa sintaks lokal dan siapkan pencarian exact-match. BRD tidak memeriksa registrasi akun atau breach secara otomatis.</p>
+                <div class="fp-field"><label for="fp-email" data-i18n="fpEmailLabel">Alamat email</label><input id="fp-email" type="email" autocomplete="off" inputmode="email" placeholder="nama@example.com"></div>
+                <div class="fp-actions"><button class="fp-button primary" id="fp-email-prepare" type="button" data-i18n="fpPrepareSearch">Siapkan pencarian</button></div>
+                <div class="fp-status" id="fp-email-status" aria-live="polite" data-i18n="fpIdle">Belum diperiksa.</div><div class="fp-links" id="fp-email-links"></div>
+              </article>
+              <article class="fp-card">
+                <h3 data-i18n="fpUsernameTitle">03 / Username</h3><p data-i18n="fpUsernameDesc">Pencarian profil publik per platform. Username yang sama tidak membuktikan pemilik yang sama.</p>
+                <div class="fp-field"><label for="fp-username" data-i18n="fpUsernameLabel">Username / handle</label><input id="fp-username" type="text" autocomplete="off" placeholder="@username"></div>
+                <div class="fp-actions"><button class="fp-button primary" id="fp-username-prepare" type="button" data-i18n="fpPrepareSearch">Siapkan pencarian</button></div>
+                <div class="fp-status" id="fp-username-status" aria-live="polite" data-i18n="fpIdle">Belum diperiksa.</div><div class="fp-links" id="fp-username-links"></div>
+              </article>
+              <article class="fp-card">
+                <h3 data-i18n="fpNameTitle">04 / Nama dan alias</h3><p data-i18n="fpNameDesc">Pencarian frasa persis untuk nama atau alias publik. Nama umum berisiko menghasilkan kecocokan keliru.</p>
+                <div class="fp-field"><label for="fp-name" data-i18n="fpNameLabel">Nama / alias</label><input id="fp-name" type="text" autocomplete="off" placeholder="Nama atau alias"></div>
+                <div class="fp-actions"><button class="fp-button primary" id="fp-name-prepare" type="button" data-i18n="fpPrepareSearch">Siapkan pencarian</button></div>
+                <div class="fp-status" id="fp-name-status" aria-live="polite" data-i18n="fpIdle">Belum diperiksa.</div><div class="fp-links" id="fp-name-links"></div>
+              </article>
+            </div>
+            <article class="fp-card">
+              <h3 data-i18n="fpOfficialTitle">Sumber resmi dan pemeriksaan mandiri</h3>
+              <p data-i18n="fpOfficialDesc">Portal akan dibuka tanpa mengirim nilai identitas dari BRD. Masukkan data sendiri di situs tujuan bila kamu memilih melanjutkan.</p>
+              <div class="fp-source-list">
+                <a href="https://aduannomor.id/" target="_blank" rel="noopener noreferrer" data-i18n="fpAduanLink">AduanNomor — cek laporan nomor</a>
+                <a href="https://haveibeenpwned.com/" target="_blank" rel="noopener noreferrer" data-i18n="fpHibpLink">Have I Been Pwned — cek email</a>
+                <a href="https://cekrekening.id/" target="_blank" rel="noopener noreferrer" data-i18n="fpCekLink">CekRekening — cek rekening</a>
+              </div>
+            </article>
+            <article class="fp-card">
+              <h3 data-i18n="fpEvidenceTitle">Evidence ledger</h3>
+              <p data-i18n="fpEvidenceDesc">Catat hanya temuan yang sudah kamu buka dan periksa. Tidak ada hasil otomatis atau klaim kepemilikan.</p>
+              <div class="fp-grid">
+                <div class="fp-field"><label for="fp-evidence-title" data-i18n="fpEvidenceSourceTitle">Judul sumber</label><input id="fp-evidence-title" type="text" autocomplete="off"></div>
+                <div class="fp-field"><label for="fp-evidence-url" data-i18n="fpEvidenceUrl">URL sumber (https)</label><input id="fp-evidence-url" type="url" inputmode="url" autocomplete="off" placeholder="https://..."></div>
+                <div class="fp-field"><label for="fp-evidence-type" data-i18n="fpEvidenceType">Jenis kecocokan</label><select id="fp-evidence-type"><option value="exact" data-i18n="fpMatchExact">Teks persis</option><option value="context" data-i18n="fpMatchContext">Konteks kuat</option><option value="possible" data-i18n="fpMatchPossible">Kemungkinan</option><option value="rejected" data-i18n="fpMatchRejected">Ditolak / bukan kecocokan</option></select></div>
+                <div class="fp-field"><label for="fp-evidence-note" data-i18n="fpEvidenceNote">Konteks / catatan singkat</label><textarea id="fp-evidence-note" maxlength="1200"></textarea></div>
+              </div>
+              <div class="fp-actions"><button class="fp-button primary" id="fp-evidence-add" type="button" data-i18n="fpAddEvidence">Tambah bukti</button><button class="fp-button secondary" id="fp-export" type="button" data-i18n="fpExport">Ekspor laporan lokal</button><button class="fp-button secondary" id="fp-reset" type="button" data-i18n="fpReset">Hapus case</button></div>
+              <div class="fp-status" id="fp-evidence-status" aria-live="polite" data-i18n="fpNoEvidence">Belum ada bukti yang dicatat.</div>
+              <div class="fp-evidence" id="fp-evidence-list"><div class="fp-empty" data-i18n="fpNoEvidence">Belum ada bukti yang dicatat.</div></div>
+            </article>
+            <p class="fp-footnote" data-i18n="fpLimitNote">Batasan: hasil pencarian dipengaruhi indeks penyedia, bukan inventaris seluruh internet. Tidak ditemukan bukan berarti tidak ada. Data case hanya berada di memori halaman dan hilang saat halaman dimuat ulang atau case dihapus.</p>
+          </div>
+        </section>
+
         <section class="page-view" data-page="about">
           <div class="page-intro"><div class="eyebrow"><span class="eyebrow-line"></span><span>BRD / ABOUT</span></div><h1 data-i18n-html="aboutHeading">Kenalan dengan <em>BRD.</em></h1><p data-i18n="aboutIntro">BRD Cyber Team — portal keamanan digital dan bantuan yang dibangun secara bertahap.</p></div>
           <div class="about-layout"><div class="about-main"><h2 data-i18n="whyTitle">Dibuat untuk membantu, bukan menakut-nakuti.</h2><p data-i18n="whyDesc">Keamanan digital sering terasa rumit. BRD ingin menghadirkan alat dan penjelasan yang praktis agar orang dapat memahami risiko dan mengambil langkah perlindungan yang masuk akal.</p><h2 data-i18n="privacyTitle">Privasi sejak awal.</h2><p data-i18n="privacyDesc">Arah teknis versi awal adalah pemrosesan lokal di browser, tanpa akun, tanpa database pengguna, dan tanpa pengiriman input ke server untuk tools lokal. Implementasi setiap tool tetap harus diperiksa sebelum klaim ini berlaku untuk tool tersebut.</p></div><aside class="about-aside"><img src="./assets/img/bodas.svg" alt="Maskot BRD"><span class="quick-meta">BRD / CYBER TEAM</span><strong data-i18n="mascotCaption">Kecil, sigap, dan selalu waspada.</strong><p data-i18n="mascotDesc">Maskot BRD hadir sebagai pendamping visual untuk mengenalkan keamanan digital.</p></aside></div>
@@ -326,6 +409,7 @@
     <a href="#tools" data-route="tools"><span>⌘</span><small data-i18n="tools">Tools</small></a>
     <a href="#learn" data-route="learn"><span>▤</span><small data-i18n="learn">Belajar</small></a>
     <a href="#analysis" data-route="analysis"><span>⌁</span><small data-i18n="analysis">Analisis</small></a>
+    <a href="#footprint" data-route="footprint"><span>◎</span><small data-i18n="footprintNav">Footprint</small></a>
     <a href="#about" data-route="about"><span>◉</span><small data-i18n="more">Lainnya</small></a>
   </nav>
 </body>
