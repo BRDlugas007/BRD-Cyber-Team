@@ -801,20 +801,30 @@
     if(!checked.ok){fpSetStatus(node.status,checked.key);return;}
     node.input.value=checked.value;
     const phrase=fpExactQuery(checked.value);
-    const links=[];
+    const groups=[];
+    const webLinks=[[d.fpGoogleExact,fpSearchUrl(phrase),"Google"]];
     if(type==="phone"){
-      links.push([d.fpGoogleExact,fpSearchUrl(phrase),"Google"]);
-      links.push(["AduanNomor — portal resmi","https://aduannomor.id/","Portal"]);
+      groups.push({title:d.fpSearchGroup,links:webLinks});
+      groups.push({title:d.fpOfficialGroup,links:[["AduanNomor — portal resmi","https://aduannomor.id/","Portal resmi"]]});
     }else if(type==="email"){
-      links.push([d.fpGoogleExact,fpSearchUrl(phrase),"Google"]);
-      links.push(["HIBP — masukkan email sendiri","https://haveibeenpwned.com/","Portal"]);
+      groups.push({title:d.fpSearchGroup,links:webLinks});
+      groups.push({title:d.fpOfficialGroup,links:[["HIBP — masukkan email sendiri","https://haveibeenpwned.com/","Portal resmi"]]});
     }else if(type==="username"){
-      links.push([d.fpGoogleExact,fpSearchUrl(phrase),"Google"]);
-      [["Instagram","instagram.com"],["Facebook","facebook.com"],["TikTok","tiktok.com"],["X","x.com"],["YouTube","youtube.com"],["Reddit","reddit.com"],["GitHub","github.com"],["LinkedIn","linkedin.com"]].forEach(([name,domain])=>links.push([d.fpSearchPlatform+" "+name,fpSearchUrl("site:"+domain+" "+phrase),domain]));
+      groups.push({title:d.fpSearchGroup,links:webLinks});
+      const platformLinks=[];
+      [["Instagram","instagram.com"],["Facebook","facebook.com"],["TikTok","tiktok.com"],["X","x.com"],["YouTube","youtube.com"],["Reddit","reddit.com"],["GitHub","github.com"],["LinkedIn","linkedin.com"]].forEach(([name,domain])=>platformLinks.push([d.fpSearchPlatform+" "+name,fpSearchUrl("site:"+domain+" "+phrase),domain]));
+      groups.push({title:d.fpPlatformGroup,links:platformLinks});
     }else{
-      links.push([d.fpGoogleExact,fpSearchUrl(phrase),"Google"]);
+      groups.push({title:d.fpSearchGroup,links:webLinks});
     }
-    links.forEach(([label,url,desc])=>node.links.appendChild(fpCreateLink(label,url,desc)));
+    groups.forEach(group=>{
+      const section=document.createElement("section");section.className="fp-link-group";
+      const heading=document.createElement("h4");heading.className="fp-link-group-title";heading.textContent=group.title;
+      const grid=document.createElement("div");grid.className="fp-link-grid";
+      group.links.forEach(([label,url,desc])=>grid.appendChild(fpCreateLink(label,url,desc)));
+      section.append(heading,grid);node.links.appendChild(section);
+    });
+    const note=document.createElement("p");note.className="fp-prepared-note";note.textContent=d.fpPreparedNotice;node.links.appendChild(note);
     fpSetStatus(node.status,"fpReady");
   }
   fpTypes.forEach(type=>fpNodes[type].button.addEventListener("click",()=>fpPrepare(type)));
