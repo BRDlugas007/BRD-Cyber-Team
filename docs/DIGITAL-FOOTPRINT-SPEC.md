@@ -1,6 +1,6 @@
 # BRD Digital Footprint Intelligence — Master Specification
 
-**Status:** Research and planning approved; no implementation has started.  
+**Status:** Footprint Workspace v1 implemented on the static preview branch; static QA passed; Android/browser runtime QA remains pending.  
 **Target:** Static, mobile-first BRD module with strict Rp0 operation.  
 **Primary rule:** A result is useful only when its source, method, timestamp, and limitations can be shown.
 
@@ -221,6 +221,26 @@ A source is not approved merely because it has an open-source client or a “fre
 | Maigret/Sherlock separate local evaluation | Research only | Possible future opt-in workflow |
 | WhatsMyName original dataset as active primary engine | Rejected | Original repository archived in Nov 2026 |
 | Paid APIs, data brokers, proxies, hosted engines | Prohibited | Rp0 rule |
+
+## 8A. Implemented Footprint Workspace v1 (13 December 2026)
+
+The first static implementation is now present in index.html, assets/js/app.js, and assets/i18n/strings.js.
+
+Implemented:
+- Dedicated Footprint navigation/page, responsive identity cards and six-item mobile navigation.
+- Four inputs: phone, email, username, and name/aliases.
+- Local-only format normalization and conservative validation; no lookup occurs while typing.
+- User-generated Google exact-match links. Username mode prepares platform-scoped Google searches for Instagram, Facebook, TikTok, X, YouTube, Reddit, GitHub, and LinkedIn.
+- Each search link opens only after a per-link confirmation that explains the entered value is sent to the external search provider.
+- Official portal shortcuts to AduanNomor, Have I Been Pwned, and CekRekening. These shortcuts do not carry the entered identity values and do not auto-submit forms.
+- Manual evidence ledger with HTTPS-only source URL, title, match type, short note, and local timestamp.
+- Local text report export initiated by the user.
+- Case reset clears all inputs, generated links, and evidence from page memory.
+
+Explicit non-capabilities:
+- No universal internet scan, no automatic result retrieval, no account registration enumeration, no breach API, no reverse phone lookup, no owner attribution, no geolocation/BTS tracking, and no scraping.
+- Search result links are search helpers, not evidence. The user must inspect a result and add it manually to the evidence ledger.
+- Case data is not persisted. Reloading the page discards it.
 
 ## 9. Acceptance criteria
 
