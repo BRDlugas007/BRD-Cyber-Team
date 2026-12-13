@@ -112,3 +112,11 @@ Penerimaan pengguna hanya berlaku pada pengujian yang benar-benar dikonfirmasi. 
 - Deployment preview otomatis dari Git push berhasil; latest preview commit fdc2642c59f7ec204acc59af19276857cdc1dcb8, Pages deployment e22f19ba-52a2-4c1f-be0d-a839f9bb4806, Functions disabled, build command empty.
 - Runtime UI QA pada perangkat Android/desktop belum dapat dilakukan dari sesi ini; jangan menyatakan report download atau tampilan nyata sudah lolos perangkat sampai diuji.
 - Production/main tidak disentuh. Cost gate Rp0 tetap; tidak ada layanan/API berbayar yang diaktifkan.
+
+
+## Final preview verification — 2026-12-13
+- Final Footprint UI code commit: f71a04645615854ae62b73e232c8b2628090eb78.
+- Final UI deployment checked: 4a57e5af-a020-449b-8ac7-0479d7b8f266; status success; branch cloudflare-preview; preview alias https://cloudflare-preview.brd-cyber-team.pages.dev.
+- Latest project configuration check: production branch remains main, build command empty, Functions disabled. No production deployment or main-branch change was made.
+- Final static checks include explicit "not found in checked source" evidence state and localized search labels in Indonesian/English.
+- Runtime browser/device checks remain open and are not marked passed.
