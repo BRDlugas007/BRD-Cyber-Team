@@ -97,3 +97,18 @@ Penerimaan pengguna hanya berlaku pada pengujian yang benar-benar dikonfirmasi. 
 - Common Crawl gratis diakses tetapi corpus sangat besar dan index API rate-limited; tidak cocok untuk pemindaian identitas real-time di HP.
 - Keputusan tahap awal: local validation + user-directed search links + rujukan resmi + manual evidence ledger + local report. Tidak ada API, server, scraping, auto-submit, auto-upload, atau persistent storage.
 - Status: riset awal sumber selesai dicatat. Implementasi Footprint Workspace belum dimulai; tidak ada perubahan kode, library, integrasi, atau deployment. Cost gate Rp0 tetap berlaku.
+
+
+## Implementasi Footprint Workspace v1 — 2026-12-13
+- UI Footprint ditambahkan sebagai halaman/navigasi tersendiri dengan dukungan ID/EN dan layout mobile.
+- Empat input identitas tersedia: phone, email, username/handle, name/aliases.
+- Validasi dan normalisasi dilakukan lokal; tidak ada network request saat mengetik atau menyiapkan query.
+- Search links Google exact-match dan platform-scoped dibuat hanya setelah pengguna menekan tombol; setiap tautan meminta konfirmasi sebelum membuka penyedia eksternal.
+- Shortcut resmi AduanNomor, HIBP, dan CekRekening dibuka tanpa mengirim nilai identitas dari BRD dan tanpa auto-submit.
+- Evidence ledger manual menerima HTTPS source URL, judul, match type, catatan, dan timestamp lokal.
+- Export laporan TXT berjalan melalui Blob/object URL setelah klik pengguna. Reset menghapus seluruh case dari memori halaman.
+- Tidak ada API, backend, database, login, analytics, persistent storage, scraping, atau auto-upload.
+- Static QA lulus: JavaScript syntax, translation coverage ID/EN, duplicate HTML IDs, no network calls/persistent storage/dynamic HTML injection in Phase I code, HTTPS-only evidence URLs, and 9 pure helper test cases.
+- Deployment preview otomatis dari Git push berhasil; latest preview commit fdc2642c59f7ec204acc59af19276857cdc1dcb8, Pages deployment e22f19ba-52a2-4c1f-be0d-a839f9bb4806, Functions disabled, build command empty.
+- Runtime UI QA pada perangkat Android/desktop belum dapat dilakukan dari sesi ini; jangan menyatakan report download atau tampilan nyata sudah lolos perangkat sampai diuji.
+- Production/main tidak disentuh. Cost gate Rp0 tetap; tidak ada layanan/API berbayar yang diaktifkan.
