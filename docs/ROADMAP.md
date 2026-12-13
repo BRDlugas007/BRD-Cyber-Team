@@ -65,9 +65,13 @@ Implementasi seluruh D1–D5 tersedia di branch `cloudflare-preview`. QA manual/
 **QA runtime:** belum dapat dinyatakan lulus dari audit kode saja. Jalankan tujuh tes di browser (struktur, D1 valid, D1 invalid, D2, D3, D4, D5). Jangan mengklaim fungsi runtime lulus sebelum hasil browser benar-benar diperoleh. Spesifikasi dan test vector: `docs/PHASE-D-SPEC.md`.
 
 ## Fase E — Edukasi
-- [ ] E1 Kerangka halaman Belajar.
-- [ ] E2 Tutorial per tool dalam dua bahasa.
-- [ ] E3 Panduan keamanan dasar.
+- [x] E1 Kerangka halaman Belajar — halaman Belajar aktif di navigasi yang sudah ada, dengan pengantar, bagian tutorial, bagian panduan keamanan, dan tautan ke katalog/analisis.
+- [x] E2 Tutorial per tool dalam dua bahasa — 13 panduan untuk B1–B4, C1–C4, dan D1–D5 tersedia dalam Bahasa Indonesia dan Inggris. Setiap panduan menjelaskan alur penggunaan dan batas penting tool.
+- [x] E3 Panduan keamanan dasar — enam materi: pengamanan akun, pesan manipulatif, pemeriksaan tautan, keamanan perangkat/jaringan, privasi data/foto, dan langkah awal saat insiden.
+
+**Pemeriksaan statis Fase E:** sintaks JavaScript aplikasi dan terjemahan valid; 268 atribut terjemahan HTML memiliki pasangan ID/EN; tidak ada ID HTML duplikat; 13 tutorial tool dan enam panduan dasar tersedia; tidak ditemukan skrip eksternal. Ini bukan pengujian runtime browser.
+
+**Gerbang Fase E:** implementasi konten selesai. QA tampilan dan navigasi di Android Chrome serta desktop masih perlu dikonfirmasi terpisah. QA runtime Fase D juga tetap pending dan tidak dianggap selesai hanya karena halaman edukasi sudah dibuat.
 
 ## Fase F — Penyempurnaan dan kajian
 - [ ] F1 Pencarian cepat Ctrl+K jika sederhana.
