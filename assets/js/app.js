@@ -839,7 +839,7 @@
     const title=fpEvidenceTitle.value.trim(),rawUrl=fpEvidenceUrl.value.trim(),note=fpEvidenceNote.value.trim();
     let parsed;
     try{parsed=new URL(rawUrl);}catch(error){fpSetStatus(fpEvidenceStatus,"fpErrUrl");return;}
-    if(!title||title.length>160||!["https:","http:"].includes(parsed.protocol)||!parsed.hostname||note.length>1200){fpSetStatus(fpEvidenceStatus,"fpErrEvidence");return;}
+    if(!title||title.length>160||parsed.protocol!=="https:"||!parsed.hostname||note.length>1200){fpSetStatus(fpEvidenceStatus,"fpErrEvidence");return;}
     const d=fpDict(),type=fpEvidenceType.value,typeLabels={exact:d.fpMatchExact,context:d.fpMatchContext,possible:d.fpMatchPossible,rejected:d.fpMatchRejected};
     fpEvidence.push({title,url:parsed.href,type,typeLabel:typeLabels[type]||type,note,time:fpLocalDate()});
     fpEvidenceTitle.value="";fpEvidenceUrl.value="";fpEvidenceNote.value="";fpRenderEvidence();
