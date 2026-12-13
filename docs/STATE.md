@@ -86,3 +86,14 @@ Penerimaan pengguna hanya berlaku pada pengujian yang benar-benar dikonfirmasi. 
 - Dilarang enumerasi akun melalui password-reset/signup, akses database privat, data broker berbayar, bypass platform, dan pelacakan lokasi langsung berdasarkan nomor.
 - Target biaya tetap Rp0 mutlak. Jika biaya, kuota, lisensi, atau perilaku data tidak dapat dipastikan, fitur terkait tidak diaktifkan.
 - Belum ada kode, library, API, perubahan UI, atau deployment Fase I. QA belum dimulai.
+
+
+## Pembaruan riset sumber — 2026-12-13
+- Riset awal empat identitas sudah dicatat dalam docs/FOOTPRINT-SOURCE-RESEARCH.md.
+- Phone: AduanNomor adalah rujukan resmi untuk cek laporan nomor seluler; live flow/API belum terverifikasi. CekRekening hanya untuk rekening/e-wallet/crypto wallet, bukan nomor telepon. Google libphonenumber Apache-2.0 adalah kandidat parsing/validasi offline, tetapi ukuran/runtime JavaScript belum lolos evaluasi; carrier mapping hanya range operator asal, bukan operator saat ini.
+- Email: exact-match public search dapat dibuat sebagai tautan klik pengguna. HIBP account-breach API memerlukan API key dan subscription; Pwned Passwords API gratis tetapi memeriksa password, bukan email. Tidak ada integrasi breach API.
+- Username: Maigret dan Sherlock MIT-licensed CLI Python; keduanya melakukan pemeriksaan ke situs eksternal sehingga tidak ditanam/diaktifkan otomatis dalam static page BRD. Hanya kandidat engine lokal terpisah.
+- Nama: pencarian exact phrase dan domain-filter melalui search links; same-name collisions harus tetap possible/unverified.
+- Common Crawl gratis diakses tetapi corpus sangat besar dan index API rate-limited; tidak cocok untuk pemindaian identitas real-time di HP.
+- Keputusan tahap awal: local validation + user-directed search links + rujukan resmi + manual evidence ledger + local report. Tidak ada API, server, scraping, auto-submit, auto-upload, atau persistent storage.
+- Status: riset awal sumber selesai dicatat. Implementasi Footprint Workspace belum dimulai; tidak ada perubahan kode, library, integrasi, atau deployment. Cost gate Rp0 tetap berlaku.
