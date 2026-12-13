@@ -9,7 +9,7 @@
 - Nama Beurit Bodas tidak digunakan pada identitas publik.
 
 ## Fase aktif
-Fase D — Analisis. Spesifikasi teknis D1–D5 sedang ditetapkan sebelum coding. Keputusan pemilik proyek: implementasikan seluruh D1–D5 terlebih dahulu, lalu QA manual satu per satu. Tidak ada QA manual di tengah implementasi.
+Fase D — Analisis. Implementasi D1–D5 tersedia di preview. QA Engine sementara telah diaudit secara statis untuk penggunaan same-origin dengan data dummy; pengujian runtime browser masih pending. Jalankan tujuh skenario satu per satu dan catat hasil aktual.
 
 ## Selesai
 - [x] Repository `BRDlugas007/BRD-Cyber-Team` dibuat dan tetap private.
@@ -37,10 +37,10 @@ Fase D — Analisis. Spesifikasi teknis D1–D5 sedang ditetapkan sebelum coding
 - [x] Fase C — implementasi C1–C4 tersedia di preview dan QA pengguna yang dikonfirmasi selesai. Pengujian yang tidak disebutkan (termasuk desktop dan GPS C2) tidak dianggap telah dilakukan.
 
 ## Tugas aktif
-Implementasi D1–D5 telah tersedia. Langkah berikutnya adalah QA manual bersama pemilik proyek satu per satu mulai D1. Jangan mengklaim lulus sebelum hasil uji pengguna dikonfirmasi.
+Implementasi D1–D5 tersedia. QA Engine sementara di `/qa/` telah lolos audit statis awal (aset lokal, same-origin, dummy data, tanpa primitive jaringan atau pembacaan clipboard). Belum ada bukti tes runtime browser; jangan klaim lulus sampai tujuh skenario benar-benar dijalankan dan hasilnya dicatat.
 
 ## Tugas berikutnya
-1. QA manual D1–D5 satu per satu di Android Chrome, mulai dari D1; catat input dan hasil aktual.
+1. Buka QA Engine sementara di `https://cloudflare-preview.brd-cyber-team.pages.dev/qa/`, hubungkan tab preview same-origin, lalu jalankan tujuh skenario; gunakan data dummy saja dan catat hasil aktual. Jika pop-up diblokir, izinkan hanya untuk host preview BRD.
 2. Perbaiki bug yang ditemukan tanpa mengubah scope fase lain.
 3. Uji desktop secara terpisah jika perangkat tersedia; jangan menganggap QA HP mewakili desktop.
 4. Pertahankan repo private, branch `cloudflare-preview`, dan target biaya Rp0. Jangan ubah `main`, menautkan kartu, mengaktifkan trial, atau layanan berbayar.

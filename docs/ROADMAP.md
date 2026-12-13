@@ -51,16 +51,18 @@ Implementasi C1–C4 tersedia di preview. QA manual pengguna yang dikonfirmasi t
 **Gerbang Fase C:** Implementasi C1–C4 tersedia di preview dan pengguna telah menyatakan C4 berfungsi; C3 juga telah diterima. Fase C ditutup berdasarkan QA dan penerimaan yang dikonfirmasi. GPS C2 belum terkonfirmasi, serta QA desktop/PC dan variasi browser/file yang tidak disebutkan tetap belum diuji.
 
 ## Fase D — Analisis
-Implementasi seluruh D1–D5 telah ditambahkan ke branch `cloudflare-preview`. QA manual belum dimulai.
+Implementasi seluruh D1–D5 tersedia di branch `cloudflare-preview`. QA manual/runtime masih menunggu pengujian browser.
 - [x] D1 Anatomi URL dan Ghost-meter — parsing URL lokal dan skor perhatian heuristik.
 - [x] D2 Scam Text Analyzer — pencocokan pola lokal, menampilkan alasan dan kutipan.
 - [x] D3 Email Header Analyzer — parsing header, Received, field berulang, dan klaim Authentication-Results; tidak memverifikasi SPF/DKIM/DMARC.
 - [x] D4 Ekstraktor IOC dan defang — kandidat URL/domain/IPv4/hash dengan deduplikasi dan bentuk defanged.
 - [x] D5 Integrasi QR Reader ke Anatomi URL — hanya URL HTTP(S), tindakan eksplisit, tanpa navigasi.
 
-**Pemeriksaan statis awal:** sintaks JavaScript `app.js` dan `strings.js` valid; tidak ada key terjemahan ID/EN yang hilang, tidak ada ID HTML duplikat, modul D1–D5 terdeteksi, dan tidak ditemukan primitive jaringan dalam blok kode Fase D.
+**Pemeriksaan statis awal:** sintaks JavaScript `app.js` dan `strings.js` sebelumnya lulus; audit ulang struktur QA Engine menemukan semua 18 elemen target D1–D5 tersedia, tujuh skenario tes terdaftar, tidak ada aset eksternal, tidak ada primitive jaringan, tidak ada `eval`/form submit/storage, dan tidak ada pembacaan clipboard. QA Engine hanya menulis laporan ke clipboard setelah klik eksplisit. Konfigurasi Pages saat diperiksa: `uses_functions: false`, build command kosong, sehingga QA Engine berupa aset statis tanpa Pages Functions.
 
-**QA manual:** belum dilakukan. Setelah seluruh implementasi tersedia, uji D1, D2, D3, D4, lalu D5 satu per satu. Jangan mengklaim fungsi runtime lulus sebelum pengujian pengguna. Spesifikasi dan test vector: `docs/PHASE-D-SPEC.md`.
+**QA Engine sementara:** halaman `/qa/` hanya untuk pengujian internal preview, tidak ditautkan di navigasi, memakai data dummy dan tab same-origin. Halaman tidak memiliki autentikasi; `noindex` bukan kontrol akses. Jangan masukkan data pribadi/rahasia. Hapus QA Engine setelah hasil QA diterima dan laporan akhir disimpan di luar engine.
+
+**QA runtime:** belum dapat dinyatakan lulus dari audit kode saja. Jalankan tujuh tes di browser (struktur, D1 valid, D1 invalid, D2, D3, D4, D5). Jangan mengklaim fungsi runtime lulus sebelum hasil browser benar-benar diperoleh. Spesifikasi dan test vector: `docs/PHASE-D-SPEC.md`.
 
 ## Fase E — Edukasi
 - [ ] E1 Kerangka halaman Belajar.
