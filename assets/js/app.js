@@ -1,7 +1,7 @@
 (() => {
   "use strict";
-  const pages = ["home", "tools", "learn", "analysis", "about"];
-  const labels = {id:{home:"Beranda",tools:"Tools",learn:"Belajar",analysis:"Analisis",about:"Tentang BRD"},en:{home:"Home",tools:"Tools",learn:"Learn",analysis:"Analysis",about:"About BRD"}};
+  const pages = ["home", "tools", "learn", "analysis", "footprint", "about"];
+  const labels = {id:{home:"Beranda",tools:"Tools",learn:"Belajar",analysis:"Analisis",footprint:"Footprint",about:"Tentang BRD"},en:{home:"Home",tools:"Tools",learn:"Learn",analysis:"Analysis",footprint:"Footprint",about:"About BRD"}};
   let language = "id";
 
   function translate() {
@@ -765,6 +765,104 @@
   document.getElementById("qr-reader-clear").addEventListener("click",updateQrBridge);
   const qrRunForBridge=document.getElementById("qr-reader-run");
   qrRunForBridge.addEventListener("click",()=>window.setTimeout(updateQrBridge,0));
+
+  // Phase I: local-first Digital Footprint Workspace. No network calls are made here.
+  const fpEvidence=[];
+  const fpTypes=["phone","email","username","name"];
+  const fpNodes={};
+  fpTypes.forEach(type=>{fpNodes[type]={input:document.getElementById("fp-"+type),status:document.getElementById("fp-"+type+"-status"),links:document.getElementById("fp-"+type+"-links"),button:document.getElementById("fp-"+type+"-prepare")};});
+  const fpDict=()=>currentDictionary();
+  function fpSetStatus(node,key){const d=fpDict();node.dataset.i18n=key;node.textContent=d&&d[key]?d[key]:key;}
+  function fpNormalize(type,value){
+    const raw=value.trim();
+    if(!raw)return {ok:false,key:"fpErrEmpty"};
+    if(type==="email"){if(raw.length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(raw))return {ok:false,key:"fpErrEmail"};return {ok:true,value:raw.toLowerCase()};}
+    if(type==="phone"){const normalized=raw.replace(/[\s().-]/g,"").replace(/^00/,"+");if(!/^\+?[0-9]{7,15}$/.test(normalized))return {ok:false,key:"fpErrPhone"};return {ok:true,value:normalized};}
+    if(type==="username"){const normalized=raw.replace(/^@/,"");if(!/^[A-Za-z0-9._-]{2,64}$/.test(normalized))return {ok:false,key:"fpErrUsername"};return {ok:true,value:normalized};}
+    if(type==="name"){if(raw.length<2||raw.length>120)return {ok:false,key:"fpErrName"};return {ok:true,value:raw};}
+    return {ok:false,key:"fpErrName"};
+  }
+  function fpExactQuery(value){return '"'+value.replace(/["\r\n]/g," ").trim()+'"';}
+  function fpSearchUrl(query){return "https://www.google.com/search?"+new URLSearchParams({q:query}).toString();}
+  function fpCreateLink(label,url,description){
+    const anchor=document.createElement("a");anchor.className="fp-link";anchor.href=url;anchor.target="_blank";anchor.rel="noopener noreferrer";
+    const left=document.createElement("span");left.textContent=label;
+    const right=document.createElement("span");right.textContent=description||"↗";
+    anchor.append(left,right);
+    anchor.addEventListener("click",event=>{
+      const d=fpDict();const message=(d&&d.fpExternalConfirm?d.fpExternalConfirm:"This search sends your entered value to the external search provider. Continue?")+"\n\n"+label;
+      if(!window.confirm(message)){event.preventDefault();event.stopPropagation();}
+    });
+    return anchor;
+  }
+  function fpPrepare(type){
+    const node=fpNodes[type],d=fpDict();node.links.replaceChildren();
+    const checked=fpNormalize(type,node.input.value);
+    if(!checked.ok){fpSetStatus(node.status,checked.key);return;}
+    node.input.value=checked.value;
+    const phrase=fpExactQuery(checked.value);
+    const links=[];
+    if(type==="phone"){
+      links.push(["Google exact search",fpSearchUrl(phrase),"Google"]);
+      links.push(["AduanNomor — portal resmi","https://aduannomor.id/","Portal"]);
+    }else if(type==="email"){
+      links.push(["Google exact search",fpSearchUrl(phrase),"Google"]);
+      links.push(["HIBP — masukkan email sendiri","https://haveibeenpwned.com/","Portal"]);
+    }else if(type==="username"){
+      links.push(["Google exact search",fpSearchUrl(phrase),"Google"]);
+      [["Instagram","instagram.com"],["Facebook","facebook.com"],["TikTok","tiktok.com"],["X","x.com"],["YouTube","youtube.com"],["Reddit","reddit.com"],["GitHub","github.com"],["LinkedIn","linkedin.com"]].forEach(([name,domain])=>links.push(["Search "+name,fpSearchUrl("site:"+domain+" "+phrase),domain]));
+    }else{
+      links.push(["Google exact search",fpSearchUrl(phrase),"Google"]);
+    }
+    links.forEach(([label,url,desc])=>node.links.appendChild(fpCreateLink(label,url,desc)));
+    fpSetStatus(node.status,"fpReady");
+  }
+  fpTypes.forEach(type=>fpNodes[type].button.addEventListener("click",()=>fpPrepare(type)));
+  const fpEvidenceTitle=document.getElementById("fp-evidence-title"),fpEvidenceUrl=document.getElementById("fp-evidence-url"),fpEvidenceType=document.getElementById("fp-evidence-type"),fpEvidenceNote=document.getElementById("fp-evidence-note");
+  const fpEvidenceList=document.getElementById("fp-evidence-list"),fpEvidenceStatus=document.getElementById("fp-evidence-status");
+  function fpLocalDate(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")+" "+[String(d.getHours()).padStart(2,"0"),String(d.getMinutes()).padStart(2,"0")].join(":");}
+  function fpRenderEvidence(){
+    fpEvidenceList.replaceChildren();const d=fpDict();
+    if(!fpEvidence.length){const empty=document.createElement("div");empty.className="fp-empty";empty.textContent=d.fpNoEvidence;fpEvidenceList.appendChild(empty);fpSetStatus(fpEvidenceStatus,"fpNoEvidence");return;}
+    fpEvidence.forEach((item,index)=>{
+      const card=document.createElement("div");card.className="fp-evidence-item";
+      const title=document.createElement("strong");title.textContent=(index+1)+". "+item.title;
+      const meta=document.createElement("small");meta.textContent=item.typeLabel+" · "+item.time;
+      const link=document.createElement("p");link.textContent=item.url;
+      const note=document.createElement("p");note.textContent=item.note||"—";
+      card.append(title,meta,link,note);fpEvidenceList.appendChild(card);
+    });
+    fpSetStatus(fpEvidenceStatus,"fpEvidenceCount");
+    fpEvidenceStatus.textContent=d.fpEvidenceCount+" "+fpEvidence.length;
+  }
+  document.getElementById("fp-evidence-add").addEventListener("click",()=>{
+    const title=fpEvidenceTitle.value.trim(),rawUrl=fpEvidenceUrl.value.trim(),note=fpEvidenceNote.value.trim();
+    let parsed;
+    try{parsed=new URL(rawUrl);}catch(error){fpSetStatus(fpEvidenceStatus,"fpErrUrl");return;}
+    if(!title||title.length>160||!["https:","http:"].includes(parsed.protocol)||!parsed.hostname||note.length>1200){fpSetStatus(fpEvidenceStatus,"fpErrEvidence");return;}
+    const d=fpDict(),type=fpEvidenceType.value,typeLabels={exact:d.fpMatchExact,context:d.fpMatchContext,possible:d.fpMatchPossible,rejected:d.fpMatchRejected};
+    fpEvidence.push({title,url:parsed.href,type,typeLabel:typeLabels[type]||type,note,time:fpLocalDate()});
+    fpEvidenceTitle.value="";fpEvidenceUrl.value="";fpEvidenceNote.value="";fpRenderEvidence();
+  });
+  function fpReport(){
+    const d=fpDict(),lines=[ "BRD DIGITAL FOOTPRINT INTELLIGENCE", "Generated locally: "+fpLocalDate(), "", "IMPORTANT: This report contains user-entered personal data. Store and share it carefully.", "", "IDENTITY INPUTS" ];
+    fpTypes.forEach(type=>{const label=d["fp"+type.charAt(0).toUpperCase()+type.slice(1)+"Title"];lines.push(label+": "+fpNodes[type].input.value.trim());});
+    lines.push("","EVIDENCE ("+fpEvidence.length+")");
+    fpEvidence.forEach((item,index)=>lines.push("",(index+1)+". "+item.title,"URL: "+item.url,"Match: "+item.typeLabel,"Checked: "+item.time,"Notes: "+item.note));
+    lines.push("","No automatic internet scan was performed. Search results are not exhaustive; matches do not prove identity or account ownership.");
+    return lines.join("\n");
+  }
+  document.getElementById("fp-export").addEventListener("click",()=>{
+    const blob=new Blob([fpReport()],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),anchor=document.createElement("a");
+    anchor.href=url;anchor.download="brd-footprint-report.txt";document.body.appendChild(anchor);anchor.click();anchor.remove();URL.revokeObjectURL(url);
+    fpSetStatus(fpEvidenceStatus,"fpExported");
+  });
+  document.getElementById("fp-reset").addEventListener("click",()=>{
+    if(!window.confirm(fpDict().fpResetConfirm))return;
+    fpTypes.forEach(type=>{fpNodes[type].input.value="";fpNodes[type].links.replaceChildren();fpSetStatus(fpNodes[type].status,"fpIdle");});
+    fpEvidence.length=0;fpEvidenceTitle.value="";fpEvidenceUrl.value="";fpEvidenceNote.value="";fpRenderEvidence();
+  });
+
   document.getElementById("language-toggle").addEventListener("click", () => {
     language = language === "id" ? "en" : "id";
     translate();
