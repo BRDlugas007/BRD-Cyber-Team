@@ -72,3 +72,17 @@ Penerimaan pengguna hanya berlaku pada pengujian yang benar-benar dikonfirmasi. 
 - C4 diperkeras agar validasi format memakai signature byte, decode mencoba `createImageBitmap` dan fallback `Image`/WebP ICC, serta bitmap/canvas dibersihkan setelah proses.
 - Commit kode C4: `db68e20d61a572ddd2e1b03811d0805c90eb8d59` pada branch `cloudflare-preview`.
 - Pengguna kini mengonfirmasi QR Reader berfungsi (“QR udh ok”); C4 ditandai lulus QA manual pengguna. Cakupan uji yang lebih luas tidak diasumsikan.
+
+
+## Rencana baru — BRD Digital Footprint Intelligence
+- Arah produk disetujui untuk dirancang sebagai satu workspace empat identitas: nomor HP, email, username, dan nama/alias.
+- Dokumen spesifikasi: `docs/DIGITAL-FOOTPRINT-SPEC.md`.
+- Branch kerja: `cloudflare-preview` saja.
+- Status: riset awal dan dokumentasi selesai dicatat; implementasi belum dimulai.
+- Model awal: static/local-first, tanpa backend, database, login, analytics, atau penyimpanan persisten. Empat input diproses dalam satu case; bukti dimasukkan/diperiksa secara manual melalui sumber publik.
+- Semua pencarian eksternal harus merupakan tindakan eksplisit pengguna dengan peringatan data. Tidak ada auto-submit, auto-upload, atau request otomatis.
+- HIBP account-breach API tidak digunakan karena API akun memerlukan autentikasi dan subscription; Pwned Passwords gratis bukan pemeriksa riwayat breach email.
+- Maigret dan Sherlock dicatat sebagai kandidat CLI lokal terpisah, bukan integrasi langsung ke static page. WhatsMyName upstream telah diarsipkan pada 9 November 2026 dan tidak dipilih sebagai engine aktif.
+- Dilarang enumerasi akun melalui password-reset/signup, akses database privat, data broker berbayar, bypass platform, dan pelacakan lokasi langsung berdasarkan nomor.
+- Target biaya tetap Rp0 mutlak. Jika biaya, kuota, lisensi, atau perilaku data tidak dapat dipastikan, fitur terkait tidak diaktifkan.
+- Belum ada kode, library, API, perubahan UI, atau deployment Fase I. QA belum dimulai.
