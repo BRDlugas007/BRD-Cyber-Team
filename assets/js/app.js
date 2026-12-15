@@ -833,17 +833,23 @@
   function fpLocalDate(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")+" "+[String(d.getHours()).padStart(2,"0"),String(d.getMinutes()).padStart(2,"0")].join(":");}
   function fpRenderEvidence(){
     fpEvidenceList.replaceChildren();const d=fpDict();
-    if(!fpEvidence.length){const empty=document.createElement("div");empty.className="fp-empty";empty.textContent=d.fpNoEvidence;fpEvidenceList.appendChild(empty);fpSetStatus(fpEvidenceStatus,"fpNoEvidence");return;}
+    const total=fpEvidence.length,matched=fpEvidence.filter(item=>item.type==="exact"||item.type==="context").length,possible=fpEvidence.filter(item=>item.type==="possible").length;
+    document.getElementById("fp-stat-total").textContent=String(total);
+    document.getElementById("fp-stat-match").textContent=String(matched);
+    document.getElementById("fp-stat-possible").textContent=String(possible);
+    if(!total){const empty=document.createElement("div");empty.className="fp-empty";empty.textContent=d.fpNoEvidence;fpEvidenceList.appendChild(empty);fpSetStatus(fpEvidenceStatus,"fpNoEvidence");return;}
     fpEvidence.forEach((item,index)=>{
-      const card=document.createElement("div");card.className="fp-evidence-item";
+      const card=document.createElement("article");card.className="fp-evidence-item";
+      const top=document.createElement("div");top.className="fp-evidence-top";
       const title=document.createElement("strong");title.textContent=(index+1)+". "+item.title;
-      const meta=document.createElement("small");meta.textContent=item.typeLabel+" · "+item.time;
-      const link=document.createElement("p");link.textContent=item.url;
-      const note=document.createElement("p");note.textContent=item.note||"—";
-      card.append(title,meta,link,note);fpEvidenceList.appendChild(card);
+      const badge=document.createElement("span");badge.className="fp-result-badge"+(item.type==="possible"?" possible":item.type==="rejected"?" rejected":item.type==="notfound"?" notfound":"");badge.textContent=item.typeLabel;
+      const link=document.createElement("a");link.href=item.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent=item.url;
+      const meta=document.createElement("small");meta.textContent=item.time;
+      top.append(title,badge);card.append(top,link,meta);
+      if(item.note){const note=document.createElement("p");note.textContent=item.note;card.appendChild(note);}
+      fpEvidenceList.appendChild(card);
     });
-    fpSetStatus(fpEvidenceStatus,"fpEvidenceCount");
-    fpEvidenceStatus.textContent=d.fpEvidenceCount+" "+fpEvidence.length;
+    fpEvidenceStatus.textContent=d.fpEvidenceCount+" "+total;
   }
   document.getElementById("fp-evidence-add").addEventListener("click",()=>{
     const title=fpEvidenceTitle.value.trim(),rawUrl=fpEvidenceUrl.value.trim(),note=fpEvidenceNote.value.trim();
