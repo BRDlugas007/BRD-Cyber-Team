@@ -155,3 +155,10 @@ QA: `docs/FOOTPRINT-WORKSPACE-QA.md`.
 
 ## Catatan urutan kerja — 24 Desember 2026
 Fase I adalah workstream terpisah yang sudah memiliki Workspace v1; posisinya di bawah Fase H pada dokumen ini tidak berarti implementasinya menunggu Fase H. Fase F dan H tetap backlog. Fokus aktif adalah menuntaskan audit dan perbaikan pada fitur yang sudah ada, kemudian menyelesaikan QA yang memang masih terbuka. Fitur baru tidak dimulai sebelum pekerjaan ini ditutup.
+
+
+## Companion Android — BRD Wireless Auditor
+- [x] Fondasi proyek APK native terpisah dan layar discovery Wi-Fi awal dibuat di `mobile/wireless-auditor/`.
+- [ ] Build APK dan uji fisik belum dilakukan; ikuti `docs/WIRELESS-AUDITOR-ROADMAP.md`.
+- [ ] Integrasi web melalui JSON lokal belum dimulai.
+- [ ] Tidak ada backend atau layanan berbayar; semua tahap tunduk pada gerbang Rp0.
