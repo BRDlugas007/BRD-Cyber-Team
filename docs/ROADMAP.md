@@ -135,6 +135,8 @@ QA: `docs/FOOTPRINT-WORKSPACE-QA.md`.
 - [x] Sinkronkan ringkasan STATE dengan fase yang sudah diimplementasikan serta item QA/riset yang masih terbuka.
 - [x] Periksa struktur HTML: 149 ID unik, tidak ada ID duplikat, 277 referensi terjemahan memiliki key ID/EN, dan tidak ada script/style eksternal.
 - [x] Periksa aplikasi utama untuk primitive jaringan umum; tidak ditemukan fetch/XHR/WebSocket/sendBeacon/EventSource di app.js.
+- [x] Perbaiki konflik CSP: pindahkan inline style Footprint dan 54 atribut style HTML ke stylesheet lokal agar sesuai dengan `style-src 'self'`.
+- [x] Verifikasi ulang: 0 inline style block, 0 inline style attribute, 0 inline script.
 - [x] Periksa seluruh tautan relatif Markdown pada dokumen repository; tidak ditemukan target lokal yang hilang.
 - [ ] Audit lanjutan detail implementasi HTML/CSS/JS, keamanan setiap alur input, dan kesesuaian seluruh klaim fitur terhadap kode.
 - [ ] Periksa spesifikasi/QA untuk duplikasi, konflik keputusan, tautan eksternal usang, dan status checklist yang tidak sinkron.
