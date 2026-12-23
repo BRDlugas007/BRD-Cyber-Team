@@ -120,3 +120,10 @@ Login, komunitas, layanan, panel admin, pembayaran, dan fitur premium tetap ditu
 Dokumen spesifikasi: `docs/DIGITAL-FOOTPRINT-SPEC.md`.
 Riset sumber: `docs/FOOTPRINT-SOURCE-RESEARCH.md`.
 QA: `docs/FOOTPRINT-WORKSPACE-QA.md`.
+
+
+## Perbaikan bug katalog tools — 2026-12-24
+- [x] Perbaiki heading Tools yang menampilkan tag `<em>` sebagai teks literal dengan atribut terjemahan HTML yang sudah tersedia.
+- [x] Perbaiki routing lima anchor kategori agar tidak dialihkan ke Beranda; kategori aktif disinkronkan dengan hash dan halaman menggulir ke grup yang dipilih.
+- [ ] Verifikasi runtime di Android Chrome: buka setiap kategori, pastikan halaman tetap Tools, posisi scroll benar, dan heading tampil terformat pada ID/EN.
+- [ ] Konfirmasi deployment preview otomatis dari branch `cloudflare-preview` sebelum menyatakan perbaikan tayang.
