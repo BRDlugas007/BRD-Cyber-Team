@@ -165,11 +165,11 @@ Aturan teknis:
 - Hash menggunakan Web Crypto.
 - Acak untuk keamanan memakai `crypto.getRandomValues`; `Math.random` dilarang untuk kebutuhan keamanan.
 - Library pihak ketiga harus diajukan (nama, versi, lisensi, ukuran, alasan), disetujui, lalu disimpan versi tetap di `/vendor`; tanpa CDN. Pengecualian yang disetujui untuk Fase C: qrcode-generator 2.0.4 (MIT) dan jsQR 1.4.0 (Apache-2.0), keduanya disimpan lokal di `assets/vendor` dengan teks lisensi.
-- CSP dan cara pemasangannya di Cloudflare Pages perlu dikaji sebelum peluncuran.
+- CSP diterapkan melalui file `_headers` untuk static Pages. Style dan script inline tidak digunakan; `img-src` mengizinkan `blob:` hanya untuk pratinjau lokal berbasis object URL. Setiap perubahan CSP wajib diperiksa terhadap kebutuhan fitur dan prinsip least privilege.
 
 ## 8. Hosting dan batas biaya
 
-Hosting preview yang digunakan: GitHub repository private dan Cloudflare Pages dengan subdomain bawaan. Branch kerja adalah `cloudflare-preview`; branch produksi/default `main` tidak boleh diubah tanpa persetujuan eksplisit. Penggunaan harus tetap pada paket/fitur gratis yang telah diverifikasi; jangan mengaktifkan Workers Paid, Pages Functions berbayar, atau produk tambahan. Dokumen sumber versi 1.1 menyebut rencana repo publik + Cloudflare Pages; perbedaan visibilitas ini perlu diputuskan sebelum integrasi hosting, karena visibilitas repo dan pilihan hosting harus cocok.
+Hosting preview yang digunakan: GitHub repository **private** dan Cloudflare Pages dengan subdomain bawaan. Branch kerja adalah `cloudflare-preview`; branch default/produksi `main` tidak boleh diubah tanpa persetujuan eksplisit. Keputusan D-26 menetapkan repo tetap private; catatan lama pada D-03 tentang rencana repo publik adalah historis dan tidak lagi menunggu keputusan. Penggunaan tetap wajib Rp0; jangan mengaktifkan Workers Paid, Pages Functions berbayar, atau produk tambahan. Status paket dan pemakaian akun harus diverifikasi sebelum tindakan yang dapat mengubah biaya/kuota.
 
 Cloudflare dashboard yang diperiksa pemilik pada 13 Desember 2026 menunjukkan **Workers Free — Active** dan **No payment method on file**. Ini hanya bukti status Workers yang terlihat saat pemeriksaan, bukan bukti bahwa seluruh produk/akun bebas tagihan. Proyek Pages saat ini berupa situs statis tanpa Functions; dokumentasi Cloudflare menyebut aset statis Pages gratis dan batas Free mencakup 500 build per bulan. Setiap perubahan layanan/arsitektur harus diperiksa ulang sebelum dilakukan. Jika pemakaian/batas/biaya tidak jelas atau kuota gratis habis, hentikan pekerjaan dan jangan upgrade, jangan aktifkan overage, dan jangan menambahkan metode pembayaran.
 
@@ -249,3 +249,10 @@ Bagian ini membedakan rancangan dokumen induk dari kondisi repository saat ini. 
 - Perbaikan heading dan routing kategori katalog Tools tanggal 24 Desember 2026 telah diperiksa pemilik proyek.
 - Target biaya Rp0 mutlak dan larangan billing/pembayaran pada D-25 mengesampingkan setiap teks lama yang tampak memberi izin menggunakan layanan berbayar.
 - Branch `main` tidak termasuk target audit/perubahan ini. Perubahan hanya dilakukan pada `cloudflare-preview`.
+
+
+## 15. Koreksi konsistensi dokumentasi — 24 Desember 2026
+- Keputusan D-26 menutup ketidakjelasan visibilitas repository: repo tetap private, branch kerja `cloudflare-preview`, dan `main` tidak disentuh tanpa izin.
+- Fase I Footprint adalah workstream yang sudah diimplementasikan; bagian riset awal yang menyatakan “belum dimulai” adalah snapshot historis.
+- Aturan keamanan mengizinkan `innerHTML` hanya untuk markup statis tepercaya dari kamus ID/EN melalui `data-i18n-html`. Data pengguna dan sumber eksternal tetap wajib dirender sebagai teks.
+- CSP aktual dicatat di `_headers`; detail status perbaikan mengikuti `docs/STATE.md` dan `docs/ROADMAP.md`.
