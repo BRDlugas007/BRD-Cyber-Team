@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="BRD WIRELESS AUDITOR"
+            android:textColor="#14243A"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Android Wi-Fi Discovery • Local scan"
+            android:textColor="#53657A"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/scanStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:background="#EEF3F8"
+            android:padding="14dp"
+            android:text="Siap. Berikan izin yang diperlukan, lalu mulai scan."
+            android:textColor="#14243A"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/scanButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:minHeight="48dp"
+            android:text="Pindai Wi-Fi" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:text="HASIL ACCESS POINT"
+            android:textColor="#14243A"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/scanResults"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="#F5F7FA"
+            android:fontFamily="monospace"
+            android:padding="14dp"
+            android:text="Belum ada hasil scan."
+            android:textColor="#24364B"
+            android:textIsSelectable="true"
+            android:textSize="12sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="Catatan: hasil bergantung pada izin, pengaturan lokasi, chipset, driver, dan pembatasan scan Android. Informasi keamanan adalah kemampuan yang diiklankan access point, bukan bukti bahwa jaringan aman."
+            android:textColor="#65758A"
+            android:textSize="12sp" />
+    </LinearLayout>
+</ScrollView>
