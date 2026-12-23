@@ -16,6 +16,9 @@ Membangun companion APK Android terpisah untuk mengumpulkan bukti teknis Wi-Fi y
 - SSID (jika disiarkan), BSSID, frekuensi, channel turunan, RSSI, channel width, dan capabilities string.
 - Status izin, Wi-Fi, layanan lokasi, permintaan scan, dan hasil pembaruan scan.
 - Penolakan scan/throttling harus ditampilkan sebagai kegagalan; hasil lama tidak boleh dilabeli sebagai scan baru.
+- Ekspor JSON memakai Android document picker setelah konfirmasi; tidak meminta izin penyimpanan luas dan tidak mengirim data ke server.
+- Skema awal: `brd-wireless-scan` v1, status `android_scan_results_updated`, timestamp, model perangkat, API Android, dan daftar SSID/BSSID/capabilities/frekuensi/channel/RSSI/channel width/timestamp scan.
+- Android dapat mengirim broadcast pembaruan scan dari proses scan sistem/aplikasi lain; status paket menyatakan hasil diperbarui oleh Android, bukan mengklaim eksklusivitas pemicu scan.
 - Tidak ada pengiriman jaringan, backend, analytics, akun, atau penyimpanan jarak jauh.
 
 ## Batas interpretasi
