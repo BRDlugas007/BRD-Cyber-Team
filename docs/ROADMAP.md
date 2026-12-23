@@ -137,6 +137,7 @@ QA: `docs/FOOTPRINT-WORKSPACE-QA.md`.
 - [x] Periksa aplikasi utama untuk primitive jaringan umum; tidak ditemukan fetch/XHR/WebSocket/sendBeacon/EventSource di app.js.
 - [x] Perbaiki konflik CSP: pindahkan inline style Footprint dan 54 atribut style HTML ke stylesheet lokal agar sesuai dengan `style-src 'self'`.
 - [x] Verifikasi ulang: 0 inline style block, 0 inline style attribute, 0 inline script.
+- [x] Sesuaikan `img-src` CSP untuk Blob URL yang dipakai pratinjau gambar lokal Metadata Cleaner; tidak membuka koneksi jaringan tambahan.
 - [x] Periksa seluruh tautan relatif Markdown pada dokumen repository; tidak ditemukan target lokal yang hilang.
 - [ ] Audit lanjutan detail implementasi HTML/CSS/JS, keamanan setiap alur input, dan kesesuaian seluruh klaim fitur terhadap kode.
 - [ ] Periksa spesifikasi/QA untuk duplikasi, konflik keputusan, tautan eksternal usang, dan status checklist yang tidak sinkron.
