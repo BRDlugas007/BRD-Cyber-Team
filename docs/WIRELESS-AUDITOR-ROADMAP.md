@@ -6,6 +6,7 @@ Semua pekerjaan tetap wajib Rp0. Jika build, distribusi, API, atau infrastruktur
 - [x] Struktur Gradle native Android terpisah.
 - [x] Manifest izin Wi-Fi dan layar discovery awal.
 - [x] Implementasi pembacaan ScanResult dengan penanganan izin dan scan gagal.
+- [x] Ekspor JSON lokal melalui Android document picker, dengan konfirmasi sebelum mengekspor SSID/BSSID sekitar.
 - [ ] Build APK debug.
 - [ ] Uji fisik pada TECNO KJ5n.
 - [ ] Audit permission UX dan kompatibilitas Android.
