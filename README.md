@@ -1,51 +1,85 @@
 # BRD Cyber Team
 
-Portal keamanan digital dan bantuan yang dikembangkan bertahap: tools, edukasi, dan analisis indikasi ancaman dengan prinsip privasi dan kejujuran hasil.
+Portal keamanan digital berbasis web: tools lokal, edukasi, analisis indikasi ancaman, dan workspace digital footprint.
 
-**Motto:** STAY ALERT. STAY GHOSTED.  
-**Identitas:** Tim keamanan digital Indonesia — Keamanan Digital & Bantuan.  \n**Author / Pendiri:** `lugaz_cyber_brd007`
+**Author / Pendiri:** `lugaz_cyber_brd007`  
+**Repository:** private — `BRDlugas007/BRD-Cyber-Team`  
+**Branch kerja:** `cloudflare-preview`  
+**Target biaya:** **Rp0 mutlak**
 
-> **Status:** Fondasi antarmuka Fase A dan halaman informasi sudah diimplementasikan di repository. Pemeriksaan statis selesai; preview publik dan QA perangkat nyata belum dilakukan.
+## Status saat ini
 
-## Fondasi website saat ini
+- Fase A — fondasi UI: selesai.
+- Fase B — tools dasar B1–B4: implementasi tersedia dan diterima pemilik proyek; cakupan QA tiap tool tercatat di roadmap.
+- Fase C — QR dan gambar/metadata C1–C4: implementasi tersedia; QA yang dikonfirmasi dicatat di roadmap.
+- Fase D — analisis D1–D5: implementasi tersedia; QA Engine statis tersedia. Jangan menyamakan audit statis dengan hasil uji runtime.
+- Fase E — Belajar: 13 tutorial tools dan enam panduan keamanan ID/EN tersedia.
+- Fase I — Digital Footprint Workspace v1: empat input identitas, pencarian eksternal yang dipicu pengguna, ledger bukti manual, dan laporan TXT lokal tersedia. Bukan mesin pencarian otomatis.
+- Perbaikan katalog Tools 24 Desember 2026: heading dan navigasi kategori sudah diperbaiki; pemilik proyek telah memeriksa hasilnya.
 
-- Home, katalog Tools dengan filter kategori aktif, Belajar, Analisis, Tentang BRD, Kebijakan Privasi, Kontak, dan Dukung BRD.
-- Navigasi sidebar desktop dan tab bar bawah untuk layar ponsel.
-- Bahasa Indonesia dan Inggris.
-- Identitas visual maskot hantu BRD menggunakan aset SVG lokal.
-- Tampilan responsif, fokus keyboard, target sentuh, dan dukungan reduced motion.
-- Tidak ada framework, build step, npm, backend, database, login, cookie, analytics, font/CDN, gambar eksternal, atau API.
-- Halaman 404 statis dan header keamanan dasar disediakan melalui `404.html` dan `_headers` untuk Cloudflare Pages.
+Status rinci dan batas QA ada di [STATE](docs/STATE.md), [Roadmap](docs/ROADMAP.md), dan dokumen QA terkait.
 
-## Prinsip utama
+## Struktur repository
 
-- Target biaya awal: **Rp0**. Tidak ada VPS, domain berbayar, API berbayar, langganan, kartu pembayaran, atau upgrade otomatis.
-- Tools dan konten publik direncanakan tanpa login.
-- Utamakan pemrosesan langsung di perangkat pengguna; jangan mengirim input tool lokal ke pihak lain.
-- Hasil analisis adalah **indikasi, bukan kepastian**.
-- Sedikit fitur yang selesai dan teruji lebih penting daripada banyak fitur pajangan.
-- Semua penggunaan tools keamanan harus sah dan berizin.
+```text
+/
+├── index.html
+├── 404.html
+├── _headers
+├── assets/
+│   ├── css/base.css
+│   ├── i18n/strings.js
+│   ├── img/bodas.svg
+│   ├── js/app.js
+│   └── vendor/
+│       ├── jsQR-1.4.0.js
+│       ├── qrcode-generator-2.0.4.js
+│       └── THIRD_PARTY_NOTICES.md
+├── qa/
+│   ├── index.html
+│   ├── qa.css
+│   └── qa.js
+└── docs/
+    ├── PROJECT.md
+    ├── ROADMAP.md
+    ├── RULES.md
+    ├── STATE.md
+    ├── DECISIONS.md
+    ├── PHASE-D-SPEC.md
+    ├── DIGITAL-FOOTPRINT-SPEC.md
+    ├── FOOTPRINT-SOURCE-RESEARCH.md
+    ├── FOOTPRINT-WORKSPACE-QA.md
+    └── archive/README.md
+```
 
-## Teknologi
+## Teknologi dan privasi
 
-HTML, CSS, dan JavaScript biasa. Tidak ada framework atau proses build. Hosting yang direncanakan adalah Cloudflare Pages dengan subdomain bawaan, tetapi integrasi dan publikasi menunggu keputusan visibilitas repository serta persetujuan pemilik. Repository saat ini tetap **private**.
+- HTML, CSS, dan JavaScript biasa; tanpa framework atau build step.
+- Tidak ada backend, database, login, analytics, atau API aplikasi pada implementasi statis saat ini.
+- Library QR disimpan lokal dan lisensinya dicatat di `assets/vendor/THIRD_PARTY_NOTICES.md`.
+- Pemrosesan tool lokal tidak boleh mengirim input ke pihak lain tanpa tindakan dan peringatan yang jelas.
+- Tautan pencarian Footprint membuka penyedia eksternal hanya setelah tindakan pengguna; penyedia menerima query yang dipilih pengguna.
+- Hasil analisis adalah indikasi, bukan kepastian.
 
-## Tahapan
+## Aturan biaya dan kontribusi
 
-1. Fase 0: validasi alur kerja HP, akun, hosting, biaya, dan ketentuan.
-2. Fase A: fondasi UI responsif — implementasi awal sudah masuk repo; pengujian perangkat dan preview hosting masih tertunda.
-3. Fase B: Encoder/Decoder, JWT Decoder, Password Generator, Hash.
-4. Fase C: QR dan tools gambar/metadata.
-5. Fase D: tools analisis indikasi ancaman.
-6. Fase E: edukasi.
-7. Community, Services, Members, akun, admin, pembayaran, dan premium ditunda.
+Biaya proyek wajib **Rp0**. Dilarang menambahkan metode pembayaran, billing, layanan berbayar, API berbayar, trial berbayar, overage, auto-upgrade, atau top-up. Jika biaya/kuota tidak dapat dipastikan, hentikan pekerjaan terkait.
 
-## Dokumentasi
+- Kerjakan hanya di branch `cloudflare-preview`; jangan ubah `main` tanpa persetujuan eksplisit.
+- Ikuti [Aturan Pengerjaan](docs/RULES.md).
+- Catat perubahan status di [STATE](docs/STATE.md) dan checklist di [Roadmap](docs/ROADMAP.md).
+- Jangan klaim QA perangkat/browser atau kemampuan yang belum benar-benar diperiksa.
 
-- [Dokumen proyek](docs/PROJECT.md)
+## Dokumentasi utama
+
+- [Dokumen Induk Proyek](docs/PROJECT.md)
 - [Roadmap](docs/ROADMAP.md)
-- [Aturan pengerjaan](docs/RULES.md)
 - [Status proyek](docs/STATE.md)
-- [Log keputusan](docs/DECISIONS.md)
+- [Aturan Pengerjaan](docs/RULES.md)
+- [Log Keputusan](docs/DECISIONS.md)
+- [Spesifikasi Fase D](docs/PHASE-D-SPEC.md)
+- [Spesifikasi Digital Footprint](docs/DIGITAL-FOOTPRINT-SPEC.md)
+- [Riset sumber Footprint](docs/FOOTPRINT-SOURCE-RESEARCH.md)
+- [Catatan QA Footprint](docs/FOOTPRINT-WORKSPACE-QA.md)
 
-Dokumen induk kerja saat ini: **v1.1 — 11 Desember 2026**. Versi 1.0 tetap menjadi arsip dan tidak boleh ditimpa.
+**Catatan:** deployment preview yang berhasil tidak otomatis membuktikan semua fitur lolos QA. Repository ini tetap private dan branch produksi `main` tidak termasuk dalam pekerjaan preview.
