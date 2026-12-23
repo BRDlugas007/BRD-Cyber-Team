@@ -152,3 +152,16 @@ Penerimaan pengguna hanya berlaku pada pengujian yang benar-benar dikonfirmasi. 
 - Tautan eksternal Footprint dibatasi ke URL pencarian yang dibangun lokal atau shortcut resmi yang ditetapkan di kode; tautan pencarian meminta konfirmasi, menggunakan `noopener noreferrer`, dan bukti manual hanya menerima skema HTTPS.
 - Pemeriksaan ini adalah review source statis, bukan eksekusi seluruh test vector atau QA runtime browser. Item QA runtime tetap terbuka.
 - Tree repository pada pemeriksaan terakhir berisi 24 file; 12 file Markdown diperiksa dan tidak ada tautan relatif lokal yang rusak.
+
+
+## BRD Wireless Auditor — 24 Desember 2026
+- [x] Fondasi proyek Android native terpisah di `mobile/wireless-auditor/`.
+- [x] Konfigurasi Gradle: AGP 9.5.0, Gradle 9.6.0 (dibutuhkan saat build), JDK 17, compile/target SDK 37, min SDK 26.
+- [x] Manifest permission dan layar discovery awal menggunakan Android `WifiManager` / `ScanResult`.
+- [x] Penanganan izin, Wi-Fi mati, layanan lokasi mati, scan ditolak, dan hasil scan yang tidak diperbarui.
+- [ ] APK belum dibangun; lingkungan kerja saat ini tidak menyediakan Gradle maupun Android SDK.
+- [ ] Belum ada uji runtime/perangkat pada TECNO KJ5n.
+- [ ] Ekspor/impor JSON, findings engine, laporan, dan retest belum diimplementasikan.
+- [ ] Monitor mode/raw frame tidak termasuk kemampuan fondasi ini dan tidak dijanjikan.
+
+Dokumen acuan: `docs/WIRELESS-AUDITOR-SPEC.md`, `docs/WIRELESS-AUDITOR-ROADMAP.md`, dan `mobile/wireless-auditor/README.md`. Tidak ada layanan berbayar atau backend baru yang ditambahkan.
