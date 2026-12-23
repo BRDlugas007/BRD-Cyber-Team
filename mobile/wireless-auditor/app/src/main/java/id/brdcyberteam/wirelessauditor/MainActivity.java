@@ -92,6 +92,10 @@ public final class MainActivity extends Activity {
     }
 
     private void beginScan() {
+        latestResults.clear();
+        latestScanTimestamp = 0L;
+        exportButton.setEnabled(false);
+
         if (!hasRequiredPermissions()) {
             requestWifiPermissions();
             return;
@@ -219,8 +223,8 @@ public final class MainActivity extends Activity {
                         .append("\n\n");
             }
 
-            statusView.setText("Scan nyata selesai • " + sorted.size()
-                    + " access point diterima Android.");
+            statusView.setText("Android menyediakan hasil scan yang diperbarui • "
+                    + sorted.size() + " access point.");
             resultsView.setText(output.toString());
         } catch (SecurityException exception) {
             statusView.setText(
@@ -267,7 +271,7 @@ public final class MainActivity extends Activity {
             JSONObject document = new JSONObject();
             document.put("schema", "brd-wireless-scan");
             document.put("schemaVersion", 1);
-            document.put("captureStatus", "fresh");
+            document.put("captureStatus", "android_scan_results_updated");
             document.put("capturedAtEpochMs", latestScanTimestamp);
             document.put("deviceManufacturer", Build.MANUFACTURER);
             document.put("deviceModel", Build.MODEL);
@@ -283,6 +287,7 @@ public final class MainActivity extends Activity {
                 point.put("channel", channelFor(result.frequency));
                 point.put("rssiDbm", result.level);
                 point.put("channelWidth", result.channelWidth);
+                point.put("seenTimestampUs", result.timestamp);
                 point.put("centerFrequency0Mhz", result.centerFreq0);
                 point.put("centerFrequency1Mhz", result.centerFreq1);
                 accessPoints.put(point);
