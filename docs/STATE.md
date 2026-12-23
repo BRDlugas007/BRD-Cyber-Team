@@ -135,3 +135,4 @@ Penerimaan pengguna hanya berlaku pada pengujian yang benar-benar dikonfirmasi. 
 - Tidak ada perubahan ke `main`, tidak ada library/runtime berbayar, dan tidak ada perubahan arsitektur/deployment yang disengaja dalam audit ini.
 - Pemeriksaan sumber kode penuh dan uji browser lintas perangkat bukan bagian dari klaim audit dokumentasi ini; setiap hasil QA harus tetap dicatat sesuai pengujian nyata.
 - Perbaikan CSP/style dicatat pada commit HTML `e744b137bf4e8d2cbad4ed8387420daacd8751a4` dan CSS `ae6d9361ea995bda612348c6efa0c1ba2b6b5ef7`.
+- Menemukan dan memperbaiki izin CSP untuk pratinjau gambar berbasis Blob URL: `img-src` kini mengizinkan `blob:` selain `self` dan `data:`, sesuai penggunaan object URL lokal pada Metadata Cleaner. Perubahan header: `d5a2b2910d2f365623ba038487b0b1f9c04b7676`.
