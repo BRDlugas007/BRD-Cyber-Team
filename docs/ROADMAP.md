@@ -125,5 +125,16 @@ QA: `docs/FOOTPRINT-WORKSPACE-QA.md`.
 ## Perbaikan bug katalog tools — 2026-12-24
 - [x] Perbaiki heading Tools yang menampilkan tag `<em>` sebagai teks literal dengan atribut terjemahan HTML yang sudah tersedia.
 - [x] Perbaiki routing lima anchor kategori agar tidak dialihkan ke Beranda; kategori aktif disinkronkan dengan hash dan halaman menggulir ke grup yang dipilih.
-- [ ] Verifikasi runtime di Android Chrome: buka setiap kategori, pastikan halaman tetap Tools, posisi scroll benar, dan heading tampil terformat pada ID/EN.
-- [ ] Konfirmasi deployment preview otomatis dari branch `cloudflare-preview` sebelum menyatakan perbaikan tayang.
+- [x] Pemilik proyek memeriksa hasil perbaikan pada web: heading tampil terformat dan navigasi kategori berfungsi.
+- [x] Perubahan kode dan dokumentasi tercatat pada branch `cloudflare-preview`; deployment preview untuk perubahan heading tercatat sukses. Pemeriksaan deployment untuk seluruh commit audit tetap mengikuti status aktual masing-masing.
+
+
+## Audit dan perapihan repository — 2026-12-24
+- [x] Periksa metadata repo, branch kerja, dan tree repository.
+- [x] Perbarui README agar mencerminkan fitur yang benar-benar tersedia, struktur folder, batas privasi, dan aturan kontribusi.
+- [x] Sinkronkan ringkasan STATE dengan fase yang sudah diimplementasikan serta item QA/riset yang masih terbuka.
+- [ ] Audit lanjutan seluruh implementasi HTML/CSS/JS dan konsistensi setiap klaim fitur terhadap kode.
+- [ ] Periksa seluruh dokumentasi spesifikasi/QA untuk duplikasi, konflik keputusan, tautan usang, dan status checklist yang tidak sinkron.
+- [ ] Verifikasi hasil akhir perubahan di branch preview; jangan mengubah `main`.
+
+**Batas audit:** checklist ini tidak menandai QA runtime D1–D5, Footprint, desktop, atau browser lain sebagai lulus tanpa catatan pengujian masing-masing.
