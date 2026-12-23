@@ -70,18 +70,18 @@ Penerimaan pengguna hanya berlaku pada pengujian yang benar-benar dikonfirmasi. 
 - Pengguna kini mengonfirmasi QR Reader berfungsi (“QR udh ok”); C4 ditandai lulus QA manual pengguna. Cakupan uji yang lebih luas tidak diasumsikan.
 
 
-## Rencana baru — BRD Digital Footprint Intelligence
+## Riwayat rencana awal — BRD Digital Footprint Intelligence (snapshot 13 Desember 2026; telah digantikan bagian implementasi di bawah)
 - Arah produk disetujui untuk dirancang sebagai satu workspace empat identitas: nomor HP, email, username, dan nama/alias.
 - Dokumen spesifikasi: `docs/DIGITAL-FOOTPRINT-SPEC.md`.
 - Branch kerja: `cloudflare-preview` saja.
-- Status: riset awal dan dokumentasi selesai dicatat; implementasi belum dimulai.
+- Status pada tanggal catatan ini: riset awal dan dokumentasi selesai; implementasi belum dimulai. Status terkini dicatat pada bagian “Implementasi Footprint Workspace v1” di bawah.
 - Model awal: static/local-first, tanpa backend, database, login, analytics, atau penyimpanan persisten. Empat input diproses dalam satu case; bukti dimasukkan/diperiksa secara manual melalui sumber publik.
 - Semua pencarian eksternal harus merupakan tindakan eksplisit pengguna dengan peringatan data. Tidak ada auto-submit, auto-upload, atau request otomatis.
 - HIBP account-breach API tidak digunakan karena API akun memerlukan autentikasi dan subscription; Pwned Passwords gratis bukan pemeriksa riwayat breach email.
 - Maigret dan Sherlock dicatat sebagai kandidat CLI lokal terpisah, bukan integrasi langsung ke static page. WhatsMyName upstream telah diarsipkan pada 9 November 2026 dan tidak dipilih sebagai engine aktif.
 - Dilarang enumerasi akun melalui password-reset/signup, akses database privat, data broker berbayar, bypass platform, dan pelacakan lokasi langsung berdasarkan nomor.
 - Target biaya tetap Rp0 mutlak. Jika biaya, kuota, lisensi, atau perilaku data tidak dapat dipastikan, fitur terkait tidak diaktifkan.
-- Belum ada kode, library, API, perubahan UI, atau deployment Fase I. QA belum dimulai.
+- Pada snapshot rencana awal ini belum ada kode, library, API, perubahan UI, atau deployment Fase I. Catatan tersebut bersifat historis dan tidak menggambarkan status terkini.
 
 
 ## Pembaruan riset sumber — 2026-12-13
@@ -92,7 +92,7 @@ Penerimaan pengguna hanya berlaku pada pengujian yang benar-benar dikonfirmasi. 
 - Nama: pencarian exact phrase dan domain-filter melalui search links; same-name collisions harus tetap possible/unverified.
 - Common Crawl gratis diakses tetapi corpus sangat besar dan index API rate-limited; tidak cocok untuk pemindaian identitas real-time di HP.
 - Keputusan tahap awal: local validation + user-directed search links + rujukan resmi + manual evidence ledger + local report. Tidak ada API, server, scraping, auto-submit, auto-upload, atau persistent storage.
-- Status: riset awal sumber selesai dicatat. Implementasi Footprint Workspace belum dimulai; tidak ada perubahan kode, library, integrasi, atau deployment. Cost gate Rp0 tetap berlaku.
+- Status pada 13 Desember 2026: riset awal sumber selesai dan implementasi Footprint Workspace belum dimulai. Ini adalah snapshot historis sebelum bagian implementasi di bawah; bukan status terkini. Cost gate Rp0 tetap berlaku.
 
 
 ## Implementasi Footprint Workspace v1 — 2026-12-13
@@ -125,7 +125,7 @@ Penerimaan pengguna hanya berlaku pada pengujian yang benar-benar dikonfirmasi. 
 
 
 ## Audit repository dan sinkronisasi dokumentasi — 2026-12-24
-- Repository diperiksa pada branch `cloudflare-preview`; HEAD saat audit: `78551f72f4f7278eb6d56d66a861dad5c2c4141f`.
+- Repository diperiksa pada branch `cloudflare-preview`; HEAD saat pencatatan awal audit: `78551f72f4f7278eb6d56d66a861dad5c2c4141f`. Perubahan audit lanjutan dicatat setelah commit tersebut.
 - Struktur yang terverifikasi: root berisi halaman statis, aset aplikasi, library vendor lokal, QA Engine, dan dokumentasi. Tidak ditemukan direktori build output atau dependency manager dalam tree branch yang diperiksa.
 - Pemeriksaan statis HTML: 149 ID unik, tidak ada ID duplikat; 277 referensi terjemahan HTML memiliki key pada kamus ID dan EN; tidak ditemukan script/style eksternal.
 - Pemeriksaan statis aplikasi: tidak ditemukan primitive jaringan `fetch`, `XMLHttpRequest`, `WebSocket`, `sendBeacon`, atau `EventSource` pada `assets/js/app.js`.
@@ -136,3 +136,9 @@ Penerimaan pengguna hanya berlaku pada pengujian yang benar-benar dikonfirmasi. 
 - Pemeriksaan sumber kode penuh dan uji browser lintas perangkat bukan bagian dari klaim audit dokumentasi ini; setiap hasil QA harus tetap dicatat sesuai pengujian nyata.
 - Perbaikan CSP/style dicatat pada commit HTML `e744b137bf4e8d2cbad4ed8387420daacd8751a4` dan CSS `ae6d9361ea995bda612348c6efa0c1ba2b6b5ef7`.
 - Menemukan dan memperbaiki izin CSP untuk pratinjau gambar berbasis Blob URL: `img-src` kini mengizinkan `blob:` selain `self` dan `data:`, sesuai penggunaan object URL lokal pada Metadata Cleaner. Perubahan header: `d5a2b2910d2f365623ba038487b0b1f9c04b7676`.
+
+
+## Sinkronisasi catatan historis — 2026-12-24
+- Bagian “Rencana baru” dan “Pembaruan riset sumber” Footprint adalah snapshot sebelum implementasi 13 Desember 2026; status aktualnya ada di bagian implementasi Footprint Workspace v1.
+- Fase I merupakan workstream terpisah dan sudah memiliki implementasi v1; QA runtime serta beberapa item riset tetap terbuka.
+- Roadmap kini menandai Fase F/H sebagai backlog, bukan tugas aktif. Fokus aktif tetap audit dan perbaikan fitur yang sudah tersedia.
