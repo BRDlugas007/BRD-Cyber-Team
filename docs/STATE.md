@@ -120,3 +120,9 @@ Penerimaan pengguna hanya berlaku pada pengujian yang benar-benar dikonfirmasi. 
 - Latest project configuration check: production branch remains main, build command empty, Functions disabled. No production deployment or main-branch change was made.
 - Final static checks include explicit "not found in checked source" evidence state and localized search labels in Indonesian/English.
 - Runtime browser/device checks remain open and are not marked passed.
+
+
+## Perbaikan bug katalog tools — 2026-12-24
+- Memperbaiki heading halaman Tools agar markup penekanan `<em>` dirender melalui `data-i18n-html`, bukan ditampilkan sebagai teks literal.
+- Memperbaiki router hash untuk lima kategori tools: klik kategori kini tetap berada di halaman Tools dan menggulir ke grup kategori yang dipilih.
+- Status: perubahan kode dicatat; runtime QA browser dan hasil deployment perlu diverifikasi terpisah.
