@@ -129,7 +129,9 @@ Penerimaan pengguna hanya berlaku pada pengujian yang benar-benar dikonfirmasi. 
 - Struktur yang terverifikasi: root berisi halaman statis, aset aplikasi, library vendor lokal, QA Engine, dan dokumentasi. Tidak ditemukan direktori build output atau dependency manager dalam tree branch yang diperiksa.
 - Pemeriksaan statis HTML: 149 ID unik, tidak ada ID duplikat; 277 referensi terjemahan HTML memiliki key pada kamus ID dan EN; tidak ditemukan script/style eksternal.
 - Pemeriksaan statis aplikasi: tidak ditemukan primitive jaringan `fetch`, `XMLHttpRequest`, `WebSocket`, `sendBeacon`, atau `EventSource` pada `assets/js/app.js`.
+- Menemukan dan memperbaiki konflik CSP: inline `<style>` Footprint dan 54 atribut `style=` pada HTML sebelumnya diblokir oleh `style-src 'self'`. Semua style dipindahkan ke `assets/css/base.css`; verifikasi ulang menunjukkan 0 blok style inline, 0 atribut style inline, dan 0 inline script.
 - README diperbarui agar menggambarkan fitur dan struktur aktual, bukan hanya fondasi Fase A.
 - Status Fase A–I dan QA yang masih terbuka dipisahkan; penerimaan pengguna tidak diperluas menjadi klaim pengujian desktop atau seluruh browser.
 - Tidak ada perubahan ke `main`, tidak ada library/runtime berbayar, dan tidak ada perubahan arsitektur/deployment yang disengaja dalam audit ini.
 - Pemeriksaan sumber kode penuh dan uji browser lintas perangkat bukan bagian dari klaim audit dokumentasi ini; setiap hasil QA harus tetap dicatat sesuai pengujian nyata.
+- Perbaikan CSP/style dicatat pada commit HTML `e744b137bf4e8d2cbad4ed8387420daacd8751a4` dan CSS `ae6d9361ea995bda612348c6efa0c1ba2b6b5ef7`.
