@@ -2,6 +2,7 @@ package id.brdcyberteam.wirelessauditor;
 
 import android.Manifest;
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
@@ -12,6 +13,12 @@ import android.net.wifi.ScanResult;
 import android.net.wifi.WifiManager;
 import android.os.Build;
 import android.os.Bundle;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -24,11 +31,15 @@ import java.util.Locale;
 
 public final class MainActivity extends Activity {
     private static final int REQUEST_WIFI_PERMISSIONS = 4101;
+    private static final int REQUEST_CREATE_JSON = 4102;
 
     private WifiManager wifiManager;
     private TextView statusView;
     private TextView resultsView;
     private Button scanButton;
+    private Button exportButton;
+    private List<ScanResult> latestResults = new ArrayList<>();
+    private long latestScanTimestamp;
     private boolean receiverRegistered;
 
     private final BroadcastReceiver scanReceiver = new BroadcastReceiver() {
@@ -61,6 +72,8 @@ public final class MainActivity extends Activity {
         statusView = findViewById(R.id.scanStatus);
         resultsView = findViewById(R.id.scanResults);
         scanButton = findViewById(R.id.scanButton);
+        exportButton = findViewById(R.id.exportButton);
+        exportButton.setEnabled(false);
         wifiManager = (WifiManager) getApplicationContext()
                 .getSystemService(Context.WIFI_SERVICE);
 
@@ -75,6 +88,7 @@ public final class MainActivity extends Activity {
         receiverRegistered = true;
 
         scanButton.setOnClickListener(view -> beginScan());
+        exportButton.setOnClickListener(view -> confirmExport());
     }
 
     private void beginScan() {
@@ -178,6 +192,9 @@ public final class MainActivity extends Activity {
             }
 
             List<ScanResult> sorted = new ArrayList<>(scanResults);
+            latestResults = new ArrayList<>(sorted);
+            latestScanTimestamp = System.currentTimeMillis();
+            exportButton.setEnabled(true);
             Collections.sort(sorted, Comparator.comparingInt(
                     (ScanResult result) -> result.level).reversed());
 
@@ -211,6 +228,79 @@ public final class MainActivity extends Activity {
             resultsView.setText("");
         } finally {
             scanButton.setEnabled(true);
+        }
+    }
+
+    private void confirmExport() {
+        if (latestResults.isEmpty() || latestScanTimestamp == 0L) {
+            statusView.setText("Belum ada hasil scan baru untuk diekspor.");
+            return;
+        }
+
+        new AlertDialog.Builder(this)
+                .setTitle("Ekspor bukti Wi-Fi?")
+                .setMessage("File JSON berisi SSID, BSSID, frekuensi, sinyal, dan informasi keamanan access point yang terlihat. Simpan dan bagikan hanya jika Anda berwenang.")
+                .setNegativeButton("Batal", (dialog, which) -> dialog.dismiss())
+                .setPositiveButton("Lanjut", (dialog, which) -> createJsonDocument())
+                .show();
+    }
+
+    private void createJsonDocument() {
+        Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        intent.setType("application/json");
+        intent.putExtra(Intent.EXTRA_TITLE,
+                "brd-wireless-scan-" + latestScanTimestamp + ".json");
+        startActivityForResult(intent, REQUEST_CREATE_JSON);
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if (requestCode != REQUEST_CREATE_JSON || resultCode != RESULT_OK
+                || data == null || data.getData() == null) {
+            return;
+        }
+
+        try {
+            JSONObject document = new JSONObject();
+            document.put("schema", "brd-wireless-scan");
+            document.put("schemaVersion", 1);
+            document.put("captureStatus", "fresh");
+            document.put("capturedAtEpochMs", latestScanTimestamp);
+            document.put("deviceManufacturer", Build.MANUFACTURER);
+            document.put("deviceModel", Build.MODEL);
+            document.put("androidApi", Build.VERSION.SDK_INT);
+
+            JSONArray accessPoints = new JSONArray();
+            for (ScanResult result : latestResults) {
+                JSONObject point = new JSONObject();
+                point.put("ssid", result.SSID == null ? "" : result.SSID);
+                point.put("bssid", result.BSSID == null ? "" : result.BSSID);
+                point.put("capabilities", result.capabilities == null ? "" : result.capabilities);
+                point.put("frequencyMhz", result.frequency);
+                point.put("channel", channelFor(result.frequency));
+                point.put("rssiDbm", result.level);
+                point.put("channelWidth", result.channelWidth);
+                point.put("centerFrequency0Mhz", result.centerFreq0);
+                point.put("centerFrequency1Mhz", result.centerFreq1);
+                accessPoints.put(point);
+            }
+            document.put("accessPoints", accessPoints);
+
+            try (OutputStream output = getContentResolver()
+                    .openOutputStream(data.getData())) {
+                if (output == null) {
+                    throw new IllegalStateException("Output stream unavailable");
+                }
+                output.write(document.toString(2).getBytes(StandardCharsets.UTF_8));
+                output.flush();
+            }
+
+            statusView.setText("JSON lokal berhasil disimpan. Tidak ada data yang dikirim ke server.");
+        } catch (Exception exception) {
+            statusView.setText("Ekspor JSON gagal. Coba pilih lokasi penyimpanan lain.");
         }
     }
 
