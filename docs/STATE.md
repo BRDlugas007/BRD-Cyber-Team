@@ -165,3 +165,10 @@ Penerimaan pengguna hanya berlaku pada pengujian yang benar-benar dikonfirmasi. 
 - [ ] Monitor mode/raw frame tidak termasuk kemampuan fondasi ini dan tidak dijanjikan.
 
 Dokumen acuan: `docs/WIRELESS-AUDITOR-SPEC.md`, `docs/WIRELESS-AUDITOR-ROADMAP.md`, dan `mobile/wireless-auditor/README.md`. Tidak ada layanan berbayar atau backend baru yang ditambahkan.
+
+
+### Update Wireless Auditor — 24 Desember 2026
+- [x] Ekspor bukti JSON lokal melalui Android document picker setelah konfirmasi privasi.
+- [x] Paket mencatat schema/version, waktu, sumber hasil scan Android, identitas model perangkat/API, serta metadata access point.
+- [x] Saat scan baru dimulai, hasil lama dihapus dari antrean ekspor; broadcast yang tidak menandakan hasil baru tidak diekspor.
+- [ ] Build APK dan uji fisik tetap belum dilakukan.
