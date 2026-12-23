@@ -89,3 +89,13 @@ The implementation is suitable for preview review, not yet marked fully QA-close
 - Project deployment history showed 178 preview deployment records at the time of verification; one Pages project was listed in the connected account. This is deployment history, not a complete account billing audit.
 - No paid search API, API key, payment method, Worker, Function, database, or third-party search SDK was added.
 - Automatic full-text identity search remains **not implemented**. The available no-card/free source options checked do not provide a verified, permitted full web-results API suitable for this static site. Common Crawl is an archive/URL index rather than a comprehensive identity search engine; Brave Search API activation requires card details; DuckDuckGo Instant Answer API is not a full search-results API.
+
+
+## Follow-up: CSP and stylesheet compatibility audit — 24 December 2026
+
+- The main page previously contained one inline `<style>` block and 54 inline `style=` attributes. These were incompatible with the site's `style-src 'self'` policy.
+- The Footprint style block and all 54 inline style attributes were moved into `assets/css/base.css` as local stylesheet rules/classes.
+- The Metadata Cleaner and QR Reader use Blob object URLs for local image decoding/previews. The CSP `img-src` directive was updated to allow `blob:` in addition to `'self'` and `data:`; no network connection permission was added.
+- Re-fetch/static verification on the preview branch: 0 inline style blocks, 0 inline style attributes, 0 inline scripts; local stylesheet reference present; Blob preview source and CSP allowance both present.
+- This is a source/configuration audit only. It does not claim that the new CSS appearance, image preview, QR decode, or download behavior was retested in Android Chrome after these CSP changes.
+- The repository-wide HTML audit also found 149 unique IDs, no duplicate IDs, and 277 HTML translation references with keys in both language dictionaries at the time of the audit.
