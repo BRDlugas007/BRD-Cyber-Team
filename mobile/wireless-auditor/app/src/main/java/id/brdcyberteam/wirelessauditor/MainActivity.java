@@ -247,6 +247,7 @@ public final class MainActivity extends Activity {
             case ScanResult.CHANNEL_WIDTH_40MHZ: return "40 MHz";
             case ScanResult.CHANNEL_WIDTH_80MHZ: return "80 MHz";
             case ScanResult.CHANNEL_WIDTH_160MHZ: return "160 MHz";
+            case ScanResult.CHANNEL_WIDTH_320MHZ: return "320 MHz";
             case ScanResult.CHANNEL_WIDTH_80MHZ_PLUS_MHZ: return "80+80 MHz";
             default: return "Tidak diketahui";
         }
