@@ -30,7 +30,7 @@ Roadmap mengikuti Dokumen Induk v1.1 dan keputusan biaya mutlak D-25. Jangan mem
 - [x] A6 Halaman 404 dan kondisi kosong.
 - [x] A7 Review UI oleh pemilik proyek: versi preview terakhir sudah diperiksa dan disetujui untuk saat ini. QA lintas browser/perangkat yang tidak secara khusus dikonfirmasi tetap dicatat sebagai belum terverifikasi.
 
-**Gerbang Fase A:** UI preview sudah diperiksa dan disetujui pemilik proyek untuk saat ini. Implementasi A1–A6 tersedia; tools masih placeholder dan bukan bagian dari UI yang dinyatakan berfungsi. Pemeriksaan teknis lintas browser/perangkat yang belum dilakukan tidak boleh diklaim.
+**Gerbang Fase A:** UI preview sudah diperiksa dan disetujui pemilik proyek. Katalog kini berisi tools aktif dari Fase B, C, dan D; pernyataan lama bahwa seluruh tools masih placeholder sudah tidak berlaku. QA lintas browser/perangkat yang belum dilakukan tetap tidak boleh diklaim.
 
 ## Fase B — Tools dasar
 Urutan implementasi dan QA B1–B4 telah dijalankan. Pemilik proyek menetapkan B1–B4 dianggap beres (✓) untuk penutupan fase saat ini. Catatan ini merekam keputusan penerimaan pemilik proyek, bukan klaim bahwa semua skenario QA telah dijalankan.
@@ -73,11 +73,13 @@ Implementasi seluruh D1–D5 tersedia di branch `cloudflare-preview`. QA manual/
 
 **Gerbang Fase E:** implementasi konten selesai. QA tampilan dan navigasi di Android Chrome serta desktop masih perlu dikonfirmasi terpisah. QA runtime Fase D juga tetap pending dan tidak dianggap selesai hanya karena halaman edukasi sudah dibuat.
 
-## Fase F — Penyempurnaan dan kajian
+## Fase F — Backlog penyempurnaan (belum dimulai; bukan penghalang audit)
 - [ ] F1 Pencarian cepat Ctrl+K jika sederhana.
 - [ ] F2 PWA/offline hanya jika terbukti sederhana dan tidak menambah risiko/biaya.
 - [ ] F3 DNS Lookup setelah kuota, CORS, privasi, dan ketentuan penyedia diverifikasi.
-- [ ] F4 Pilih platform donasi setelah biaya/ketentuan diperiksa.
+- [ ] F4 Kajian platform donasi; tidak boleh mengaktifkan kanal atau pembayaran tanpa keputusan baru dan tetap tunduk pada D-25.
+
+Item F1–F4 sengaja ditunda. Jangan mulai sebelum audit dan perbaikan proyek yang sedang berjalan ditutup.
 
 ## Fase G — Ditunda
 Login, komunitas, layanan, panel admin, pembayaran, dan fitur premium tetap ditunda. Tidak boleh menambahkan payment gateway, metode pembayaran, atau layanan berbayar. Tidak ada fase yang boleh melanggar gerbang biaya mutlak D-25.
@@ -91,7 +93,7 @@ Login, komunitas, layanan, panel admin, pembayaran, dan fitur premium tetap ditu
 - [ ] H6 Reverse-search link builder tanpa upload otomatis; layanan eksternal hanya dibuka atas tindakan eksplisit pengguna setelah peringatan privasi.
 - [ ] H7 Uji Android Chrome pada perangkat target, termasuk gambar besar, banyak gambar, pembatalan, tab latar, dan kondisi memori rendah; desktop diuji terpisah.
 
-**Gerbang Fase H:** tidak dimulai sebelum prioritas fase sebelumnya diselesaikan. Implementasi wajib local-first, bertahap, konkurensi rendah, dapat dibatalkan, dan tidak mengklaim deteksi RAM bebas secara andal. Jika analisis tertentu terlalu berat di HP atau butuh layanan berbayar, fitur tersebut ditunda atau dijadikan opsional—bukan dipaksakan.
+**Gerbang Fase H:** tetap ditunda sampai prioritas audit, perbaikan, dan QA modul yang sudah diimplementasikan selesai. Implementasi wajib local-first, bertahap, konkurensi rendah, dapat dibatalkan, dan tidak mengklaim deteksi RAM bebas secara andal. Jika analisis tertentu terlalu berat di HP atau butuh layanan berbayar, fitur tersebut ditunda atau dijadikan opsional—bukan dipaksakan.
 
 ## Definisi selesai
 - Tool berjalan untuk input normal, kosong, sangat panjang, dan Unicode sesuai karakteristiknya.
@@ -102,7 +104,7 @@ Login, komunitas, layanan, panel admin, pembayaran, dan fitur premium tetap ditu
 - Halaman benar di HP/desktop, akses keyboard memadai, dan tidak merusak halaman lain.
 
 
-## Fase I — BRD Digital Footprint Intelligence (Workspace v1 implemented; runtime QA pending)
+## Fase I — BRD Digital Footprint Intelligence (Workspace v1 implemented; runtime QA pending; workstream terpisah)
 - [x] I0 Tetapkan konsep empat identitas: nomor HP, email, username, dan nama/alias.
 - [x] I0 Tetapkan prinsip Rp0 mutlak, local-first, tanpa server/database/login, tanpa auto-upload, dan tanpa enumerasi akun.
 - [x] I0 Validasi awal HIBP, Maigret, Sherlock, WhatsMyName, Google Search, dan Common Crawl; catat batas biaya, lisensi, maintenance, dan runtime.
@@ -139,8 +141,13 @@ QA: `docs/FOOTPRINT-WORKSPACE-QA.md`.
 - [x] Verifikasi ulang: 0 inline style block, 0 inline style attribute, 0 inline script.
 - [x] Sesuaikan `img-src` CSP untuk Blob URL yang dipakai pratinjau gambar lokal Metadata Cleaner; tidak membuka koneksi jaringan tambahan.
 - [x] Periksa seluruh tautan relatif Markdown pada dokumen repository; tidak ditemukan target lokal yang hilang.
-- [ ] Audit lanjutan detail implementasi HTML/CSS/JS, keamanan setiap alur input, dan kesesuaian seluruh klaim fitur terhadap kode.
-- [ ] Periksa spesifikasi/QA untuk duplikasi, konflik keputusan, tautan eksternal usang, dan status checklist yang tidak sinkron.
-- [ ] Verifikasi hasil akhir perubahan di branch preview; jangan mengubah `main`.
+- [ ] Selesaikan audit detail seluruh modul JavaScript: batas input, parser, penanganan error, pelepasan resource, dan aksesibilitas status.
+- [ ] Cocokkan setiap klaim fungsi/batas tool di UI dan tutorial ID/EN dengan implementasi aktual.
+- [ ] Rapikan riwayat dokumen lama yang bertentangan dengan implementasi terbaru tanpa menghapus catatan historis.
+- [ ] Verifikasi ulang seluruh file dan deployment preview setelah audit; jangan mengubah `main`.
 
 **Batas audit:** checklist ini tidak menandai QA runtime D1–D5, Footprint, desktop, atau browser lain sebagai lulus tanpa catatan pengujian masing-masing.
+
+
+## Catatan urutan kerja — 24 Desember 2026
+Fase I adalah workstream terpisah yang sudah memiliki Workspace v1; posisinya di bawah Fase H pada dokumen ini tidak berarti implementasinya menunggu Fase H. Fase F dan H tetap backlog. Fokus aktif adalah menuntaskan audit dan perbaikan pada fitur yang sudah ada, kemudian menyelesaikan QA yang memang masih terbuka. Fitur baru tidak dimulai sebelum pekerjaan ini ditutup.
