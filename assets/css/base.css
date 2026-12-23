@@ -153,3 +153,25 @@ h2{margin:7px 0 0;font-size:22px;line-height:1.25;letter-spacing:-.035em}
           @media(max-width:760px){.mobile-nav{grid-template-columns:repeat(6,1fr)}}
           @media(max-width:760px){.fp-grid{grid-template-columns:1fr}.fp-intro{padding:17px}.fp-card{padding:14px}.fp-link-grid{grid-template-columns:1fr}.fp-link{font-size:10px}}
           @media(max-width:370px){.fp-button{padding:0 9px;font-size:9px}}
+
+
+/* Tool controls: external stylesheet required by the site's style-src 'self' policy. */
+.tool-panel{margin-top:16px;align-items:stretch;gap:12px}
+.tool-filter-row{flex-wrap:wrap}
+.tool-actions{display:flex;flex-wrap:wrap;gap:8px}
+.tool-options-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.tool-field{display:block;width:100%;max-width:100%;padding:12px;border:1px solid #34414b;border-radius:8px;background:#0d131a;color:#e6edf3;font:12px/1.6 ui-monospace,monospace}
+.tool-field--input{resize:vertical}
+.tool-field--output{resize:vertical;color:#3ddc97}
+.tool-field--76{min-height:76px;font-size:14px}
+.tool-field--88{min-height:88px}
+.tool-field--100{min-height:100px}
+.tool-field--110{min-height:110px}
+.tool-field--120{min-height:120px}
+.tool-field--130{min-height:130px}
+.tool-field--180{min-height:180px}
+.tool-field--number{max-width:180px;font-size:14px}
+.tool-field--select{max-width:240px;font-size:14px}
+.tool-field--file{padding:10px;font:inherit}
+.tool-preview{width:min(100%,320px);height:auto;align-self:center;background:#fff;padding:12px;border-radius:8px}
+.tool-image-preview{max-width:100%;max-height:320px;object-fit:contain;align-self:center;border:1px solid #34414b;border-radius:8px}
