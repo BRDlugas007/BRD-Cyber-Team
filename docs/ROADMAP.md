@@ -141,10 +141,14 @@ QA: `docs/FOOTPRINT-WORKSPACE-QA.md`.
 - [x] Verifikasi ulang: 0 inline style block, 0 inline style attribute, 0 inline script.
 - [x] Sesuaikan `img-src` CSP untuk Blob URL yang dipakai pratinjau gambar lokal Metadata Cleaner; tidak membuka koneksi jaringan tambahan.
 - [x] Periksa seluruh tautan relatif Markdown pada dokumen repository; tidak ditemukan target lokal yang hilang.
-- [ ] Selesaikan audit detail seluruh modul JavaScript: batas input, parser, penanganan error, pelepasan resource, dan aksesibilitas status.
-- [ ] Cocokkan setiap klaim fungsi/batas tool di UI dan tutorial ID/EN dengan implementasi aktual.
-- [ ] Rapikan riwayat dokumen lama yang bertentangan dengan implementasi terbaru tanpa menghapus catatan historis.
-- [ ] Verifikasi ulang seluruh file dan deployment preview setelah audit; jangan mengubah `main`.
+- [x] Periksa referensi DOM JavaScript: 114 ID unik yang dirujuk tersedia di HTML; tidak ada referensi hilang.
+- [x] Audit pola source untuk eval/kode dinamis, primitive jaringan, storage persisten, dan Math.random; tidak ditemukan.
+- [x] Periksa alur input dan output D1–D4 serta Footprint: batas input, output teks, validasi HTTPS evidence, dan konfirmasi pencarian eksternal.
+- [x] Rapikan konflik catatan historis Footprint, hosting private, CSP, dan aturan penggunaan innerHTML tepercaya tanpa menghapus riwayat.
+- [x] Periksa 12 dokumen Markdown dan tautan relatif lokal; tidak ditemukan tautan rusak.
+- [ ] Audit lanjutan detail pelepasan resource, seluruh test vector, aksesibilitas status, dan QA runtime di Android Chrome/desktop.
+- [ ] Cocokkan seluruh tutorial dan label UI ID/EN dengan implementasi aktual secara menyeluruh.
+- [ ] Verifikasi tampilan dan fungsi setelah perubahan CSP/style pada browser target serta konfirmasi deployment preview; jangan mengubah `main`.
 
 **Batas audit:** checklist ini tidak menandai QA runtime D1–D5, Footprint, desktop, atau browser lain sebagai lulus tanpa catatan pengujian masing-masing.
 
