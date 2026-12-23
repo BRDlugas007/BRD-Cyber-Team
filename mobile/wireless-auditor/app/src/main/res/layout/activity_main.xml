@@ -45,6 +45,15 @@
             android:minHeight="48dp"
             android:text="Pindai Wi-Fi" />
 
+        <Button
+            android:id="@+id/exportButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:minHeight="48dp"
+            android:text="Ekspor bukti JSON lokal"
+            android:enabled="false" />
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
