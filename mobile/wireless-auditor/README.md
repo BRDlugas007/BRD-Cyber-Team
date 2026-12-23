@@ -7,7 +7,8 @@ Aplikasi native Android yang berdiri terpisah dari website BRD Cyber Team. Sourc
 - Layar discovery Wi-Fi native tersedia.
 - Pemindaian memakai Android `WifiManager` dan hasil `ScanResult`.
 - APK belum dibangun atau diuji pada perangkat fisik.
-- Integrasi ekspor/impor JSON ke web belum dibuat.
+- Ekspor JSON lokal dengan konfirmasi privasi sudah tersedia.
+- Import JSON di web belum dibuat.
 
 ## Build lokal
 Buka folder `mobile/wireless-auditor` menggunakan Android Studio yang kompatibel dengan Android Gradle Plugin 9.5.0. Gunakan Gradle 9.6.0 dan JDK 17. Android SDK Platform 37 diperlukan oleh konfigurasi saat ini.
