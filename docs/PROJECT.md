@@ -2,7 +2,7 @@
 
 **Versi kerja:** 1.1  
 **Tanggal dokumen sumber:** 11 Desember 2026  
-**Status:** UI Fase A (A1–A7) tersedia di branch `cloudflare-preview`, sudah di-deploy ke Cloudflare Pages preview, diperiksa dan disetujui pemilik proyek untuk saat ini. QA formal lintas perangkat/browser belum seluruhnya diverifikasi.  
+**Status:** Dokumen induk v1.1 tetap menjadi dasar keputusan. Implementasi aktual telah berkembang hingga Fase E dan Fase I Footprint Workspace v1 pada branch `cloudflare-preview`. Rincian status implementasi dan QA terbaru mengikuti `docs/STATE.md` serta `docs/ROADMAP.md`.  
 **Nama:** BRD Cyber Team (BRD = Beurit Bodas)  
 **Maskot:** Bodas, hantu putih yang baik hati dengan desain orisinal.
 
@@ -131,11 +131,11 @@ Pembeda yang direncanakan:
 
 Semua pembeda harus dibuktikan melalui implementasi dan pengujian sebelum diklaim aktif.
 
-## 7. Arsitektur teknis rencana
+## 7. Arsitektur teknis rencana dan implementasi aktual
 
 Stack awal: HTML, CSS, JavaScript biasa. Tidak ada framework, build step, npm, TypeScript, backend, database, login, cookie, analytics, skrip iklan, API berbayar, CDN font/ikon, atau gambar eksternal.
 
-Struktur awal yang direncanakan:
+Struktur awal pada dokumen v1.1 adalah rancangan. Struktur aktual repository saat ini lebih sederhana dan menggunakan satu aplikasi statis utama; daftar aktual ada di `README.md`. Jangan membuat folder `tools/<nama>` atau `pages/` hanya untuk mencocokkan rancangan lama.
 
 ```text
 /
@@ -169,7 +169,7 @@ Aturan teknis:
 
 ## 8. Hosting dan batas biaya
 
-Hosting yang sedang digunakan: GitHub repository dan Cloudflare Pages dengan subdomain bawaan. Repo ini saat ini **private** sesuai pengaturan pemilik. Penggunaan harus tetap pada paket/fitur gratis yang telah diverifikasi; jangan mengaktifkan Workers Paid, Pages Functions berbayar, atau produk tambahan. Dokumen sumber versi 1.1 menyebut rencana repo publik + Cloudflare Pages; perbedaan visibilitas ini perlu diputuskan sebelum integrasi hosting, karena visibilitas repo dan pilihan hosting harus cocok.
+Hosting preview yang digunakan: GitHub repository private dan Cloudflare Pages dengan subdomain bawaan. Branch kerja adalah `cloudflare-preview`; branch produksi/default `main` tidak boleh diubah tanpa persetujuan eksplisit. Penggunaan harus tetap pada paket/fitur gratis yang telah diverifikasi; jangan mengaktifkan Workers Paid, Pages Functions berbayar, atau produk tambahan. Dokumen sumber versi 1.1 menyebut rencana repo publik + Cloudflare Pages; perbedaan visibilitas ini perlu diputuskan sebelum integrasi hosting, karena visibilitas repo dan pilihan hosting harus cocok.
 
 Cloudflare dashboard yang diperiksa pemilik pada 13 Desember 2026 menunjukkan **Workers Free — Active** dan **No payment method on file**. Ini hanya bukti status Workers yang terlihat saat pemeriksaan, bukan bukti bahwa seluruh produk/akun bebas tagihan. Proyek Pages saat ini berupa situs statis tanpa Functions; dokumentasi Cloudflare menyebut aset statis Pages gratis dan batas Free mencakup 500 build per bulan. Setiap perubahan layanan/arsitektur harus diperiksa ulang sebelum dilakukan. Jika pemakaian/batas/biaya tidak jelas atau kuota gratis habis, hentikan pekerjaan dan jangan upgrade, jangan aktifkan overage, dan jangan menambahkan metode pembayaran.
 
@@ -235,3 +235,17 @@ Daftar berikut dipertahankan sebagai titik awal, bukan bukti bahwa informasi tel
 - Informasi PSE yang dicantumkan sumber: https://www.antaranews.com/berita/5745187/kemkomdigi-minta-25-pse-penuhi-kewajiban-pendaftaran
 
 **Catatan:** verifikasi ulang sumber resmi dan catat tanggal pemeriksaan sebelum keputusan teknis, hukum, atau biaya dibuat.
+
+
+## 14. Catatan implementasi aktual — 24 Desember 2026
+
+Bagian ini membedakan rancangan dokumen induk dari kondisi repository saat ini. Untuk status per item, lihat `docs/STATE.md` dan `docs/ROADMAP.md`.
+
+- Aplikasi utama berada di `index.html`, dengan CSS di `assets/css/base.css`, logika di `assets/js/app.js`, dan teks ID/EN di `assets/i18n/strings.js`.
+- Library QR yang digunakan disimpan lokal di `assets/vendor/`; rincian lisensi ada di `assets/vendor/THIRD_PARTY_NOTICES.md`.
+- QA Engine internal ada di `qa/`. Halaman ini memakai data dummy, tidak memiliki autentikasi, dan `noindex` bukan mekanisme kontrol akses. Jangan masukkan data pribadi/rahasia.
+- Tools B1–B4, C1–C4, D1–D5, halaman Belajar, dan Footprint Workspace v1 sudah memiliki implementasi di aplikasi. Batas kemampuan masing-masing tetap mengikuti UI dan spesifikasi; keberadaan implementasi tidak berarti seluruh kombinasi input/perangkat sudah diuji.
+- Footprint Workspace v1 menyediakan validasi lokal, tautan pencarian yang dibuka atas tindakan pengguna, pencatatan bukti manual, dan laporan TXT lokal. Fitur ini tidak melakukan pencarian otomatis atau atribusi identitas.
+- Perbaikan heading dan routing kategori katalog Tools tanggal 24 Desember 2026 telah diperiksa pemilik proyek.
+- Target biaya Rp0 mutlak dan larangan billing/pembayaran pada D-25 mengesampingkan setiap teks lama yang tampak memberi izin menggunakan layanan berbayar.
+- Branch `main` tidak termasuk target audit/perubahan ini. Perubahan hanya dilakukan pada `cloudflare-preview`.
