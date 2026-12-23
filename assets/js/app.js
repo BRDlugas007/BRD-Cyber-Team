@@ -1,6 +1,7 @@
 (() => {
   "use strict";
   const pages = ["home", "tools", "learn", "analysis", "footprint", "about"];
+  const toolCategories = ["encoding-token", "password-crypto", "qr-intelligence", "image-privacy", "threat-analysis"];
   const labels = {id:{home:"Beranda",tools:"Tools",learn:"Belajar",analysis:"Analisis",footprint:"Footprint",about:"Tentang BRD"},en:{home:"Home",tools:"Tools",learn:"Learn",analysis:"Analysis",footprint:"Footprint",about:"About BRD"}};
   let language = "id";
 
@@ -27,7 +28,8 @@
 
   function updateRoute() {
     const requested = location.hash.replace(/^#/, "").toLowerCase();
-    const page = pages.includes(requested) ? requested : "home";
+    const isToolCategory = toolCategories.includes(requested);
+    const page = pages.includes(requested) ? requested : (isToolCategory ? "tools" : "home");
     document.querySelectorAll("[data-page]").forEach((section) => {
       const active = section.dataset.page === page;
       section.classList.toggle("active", active);
@@ -42,8 +44,22 @@
     const title = document.getElementById("current-section");
     if (title) title.textContent = labels[language][page];
     document.title = labels[language][page] + " — BRD Cyber Team";
+    const categoryLinks = document.querySelectorAll(".category-nav .category-link");
+    categoryLinks.forEach((link) => {
+      const target = link.getAttribute("href").replace(/^#/, "").toLowerCase();
+      const active = isToolCategory ? target === requested : page === "tools" && target === toolCategories[0];
+      link.classList.toggle("active", active);
+      if (active) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
     if (document.getElementById("main")) document.getElementById("main").scrollTop = 0;
-    window.scrollTo({top:0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    if (isToolCategory) {
+      const target = document.getElementById(requested);
+      if (target) target.scrollIntoView({behavior, block:"start"});
+    } else {
+      window.scrollTo({top:0, behavior});
+    }
   }
 
   const encoderInput = document.getElementById("encoder-input");
