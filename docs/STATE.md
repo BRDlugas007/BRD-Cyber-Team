@@ -142,3 +142,13 @@ Penerimaan pengguna hanya berlaku pada pengujian yang benar-benar dikonfirmasi. 
 - Bagian “Rencana baru” dan “Pembaruan riset sumber” Footprint adalah snapshot sebelum implementasi 13 Desember 2026; status aktualnya ada di bagian implementasi Footprint Workspace v1.
 - Fase I merupakan workstream terpisah dan sudah memiliki implementasi v1; QA runtime serta beberapa item riset tetap terbuka.
 - Roadmap kini menandai Fase F/H sebagai backlog, bukan tugas aktif. Fokus aktif tetap audit dan perbaikan fitur yang sudah tersedia.
+
+
+## Pemeriksaan lanjutan source code dan konsistensi — 2026-12-24
+- Semua 114 ID unik yang dirujuk melalui `getElementById` pada `assets/js/app.js` ditemukan di `index.html`; tidak ada referensi DOM yang hilang.
+- Pemeriksaan ulang seluruh referensi terjemahan HTML: tidak ada key yang hilang di kamus ID atau EN.
+- Pemeriksaan pola statis `assets/js/app.js`: tidak ditemukan `eval`, `new Function`, primitive jaringan, browser persistent storage, atau `Math.random`.
+- Satu penggunaan `innerHTML` hanya untuk markup tepercaya dari kamus terjemahan internal pada elemen `data-i18n-html`; data pengguna dan bukti Footprint dirender dengan `textContent`/DOM nodes.
+- Tautan eksternal Footprint dibatasi ke URL pencarian yang dibangun lokal atau shortcut resmi yang ditetapkan di kode; tautan pencarian meminta konfirmasi, menggunakan `noopener noreferrer`, dan bukti manual hanya menerima skema HTTPS.
+- Pemeriksaan ini adalah review source statis, bukan eksekusi seluruh test vector atau QA runtime browser. Item QA runtime tetap terbuka.
+- Tree repository pada pemeriksaan terakhir berisi 24 file; 12 file Markdown diperiksa dan tidak ada tautan relatif lokal yang rusak.
