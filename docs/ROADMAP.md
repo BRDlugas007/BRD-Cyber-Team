@@ -133,8 +133,11 @@ QA: `docs/FOOTPRINT-WORKSPACE-QA.md`.
 - [x] Periksa metadata repo, branch kerja, dan tree repository.
 - [x] Perbarui README agar mencerminkan fitur yang benar-benar tersedia, struktur folder, batas privasi, dan aturan kontribusi.
 - [x] Sinkronkan ringkasan STATE dengan fase yang sudah diimplementasikan serta item QA/riset yang masih terbuka.
-- [ ] Audit lanjutan seluruh implementasi HTML/CSS/JS dan konsistensi setiap klaim fitur terhadap kode.
-- [ ] Periksa seluruh dokumentasi spesifikasi/QA untuk duplikasi, konflik keputusan, tautan usang, dan status checklist yang tidak sinkron.
+- [x] Periksa struktur HTML: 149 ID unik, tidak ada ID duplikat, 277 referensi terjemahan memiliki key ID/EN, dan tidak ada script/style eksternal.
+- [x] Periksa aplikasi utama untuk primitive jaringan umum; tidak ditemukan fetch/XHR/WebSocket/sendBeacon/EventSource di app.js.
+- [x] Periksa seluruh tautan relatif Markdown pada dokumen repository; tidak ditemukan target lokal yang hilang.
+- [ ] Audit lanjutan detail implementasi HTML/CSS/JS, keamanan setiap alur input, dan kesesuaian seluruh klaim fitur terhadap kode.
+- [ ] Periksa spesifikasi/QA untuk duplikasi, konflik keputusan, tautan eksternal usang, dan status checklist yang tidak sinkron.
 - [ ] Verifikasi hasil akhir perubahan di branch preview; jangan mengubah `main`.
 
 **Batas audit:** checklist ini tidak menandai QA runtime D1–D5, Footprint, desktop, atau browser lain sebagai lulus tanpa catatan pengujian masing-masing.
