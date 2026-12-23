@@ -83,3 +83,7 @@ Biaya proyek wajib **Rp0**. Dilarang menambahkan metode pembayaran, billing, lay
 - [Catatan QA Footprint](docs/FOOTPRINT-WORKSPACE-QA.md)
 
 **Catatan:** deployment preview yang berhasil tidak otomatis membuktikan semua fitur lolos QA. Repository ini tetap private dan branch produksi `main` tidak termasuk dalam pekerjaan preview.
+
+## Companion Android
+
+Proyek APK native terpisah berada di `mobile/wireless-auditor/`. Tahap awal Wireless Auditor mengumpulkan metadata access point melalui API Android; belum ada APK terbangun atau uji perangkat. Spesifikasi dan tahapan: [Wireless Auditor Spec](docs/WIRELESS-AUDITOR-SPEC.md) dan [Roadmap](docs/WIRELESS-AUDITOR-ROADMAP.md).
