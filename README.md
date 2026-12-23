@@ -87,3 +87,5 @@ Biaya proyek wajib **Rp0**. Dilarang menambahkan metode pembayaran, billing, lay
 ## Companion Android
 
 Proyek APK native terpisah berada di `mobile/wireless-auditor/`. Tahap awal Wireless Auditor mengumpulkan metadata access point melalui API Android; belum ada APK terbangun atau uji perangkat. Spesifikasi dan tahapan: [Wireless Auditor Spec](docs/WIRELESS-AUDITOR-SPEC.md) dan [Roadmap](docs/WIRELESS-AUDITOR-ROADMAP.md).
+
+Status tambahan Wireless Auditor: discovery Android dan ekspor JSON lokal dengan konfirmasi privasi sudah ditulis; build APK, uji perangkat, dan importer web masih terbuka.
