@@ -127,6 +127,8 @@ Penerimaan pengguna hanya berlaku pada pengujian yang benar-benar dikonfirmasi. 
 ## Audit repository dan sinkronisasi dokumentasi — 2026-12-24
 - Repository diperiksa pada branch `cloudflare-preview`; HEAD saat audit: `78551f72f4f7278eb6d56d66a861dad5c2c4141f`.
 - Struktur yang terverifikasi: root berisi halaman statis, aset aplikasi, library vendor lokal, QA Engine, dan dokumentasi. Tidak ditemukan direktori build output atau dependency manager dalam tree branch yang diperiksa.
+- Pemeriksaan statis HTML: 149 ID unik, tidak ada ID duplikat; 277 referensi terjemahan HTML memiliki key pada kamus ID dan EN; tidak ditemukan script/style eksternal.
+- Pemeriksaan statis aplikasi: tidak ditemukan primitive jaringan `fetch`, `XMLHttpRequest`, `WebSocket`, `sendBeacon`, atau `EventSource` pada `assets/js/app.js`.
 - README diperbarui agar menggambarkan fitur dan struktur aktual, bukan hanya fondasi Fase A.
 - Status Fase A–I dan QA yang masih terbuka dipisahkan; penerimaan pengguna tidak diperluas menjadi klaim pengujian desktop atau seluruh browser.
 - Tidak ada perubahan ke `main`, tidak ada library/runtime berbayar, dan tidak ada perubahan arsitektur/deployment yang disengaja dalam audit ini.
