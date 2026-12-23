@@ -17,7 +17,7 @@ Aturan ini berasal dari Dokumen Induk v1.1 dan berlaku untuk kontribusi manusia 
 4. Jangan ubah file, nama fungsi, atau struktur lain yang tidak diminta.
 5. Jangan mengarang API, fitur browser, atau library. Jika belum yakin, tulis belum bisa dipastikan dan jelaskan cara memeriksanya.
 6. Jangan klaim sudah menguji kode/perangkat jika belum dijalankan. Berikan checklist uji manual Android Chrome dan desktop.
-7. Input pengguna tidak tepercaya: gunakan `textContent`, bukan `innerHTML`. Jangan mengirim data keluar atau menyimpan data selain yang telah disetujui.
+7. Input pengguna tidak tepercaya: render dengan `textContent`/node teks, bukan `innerHTML`. Pengecualian terbatas hanya untuk fragmen markup statis dari kamus terjemahan internal melalui `data-i18n-html`; jangan pernah memasukkan input, hasil parsing, atau konten eksternal ke jalur HTML tersebut. Jangan mengirim data keluar atau menyimpan data selain yang telah disetujui.
 8. Semua teks tampilan hanya di `/assets/i18n/strings.js` (ID dan EN).
 9. Ikuti palet dan gaya Dokumen Induk. Jangan menambah warna tanpa keputusan baru.
 10. Responsif: tab bar HP, sidebar pada 768px ke atas; gunakan CSS untuk layout responsif.
