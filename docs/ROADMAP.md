@@ -201,7 +201,8 @@ Detail: `docs/SOCMINT-MASTER-SPEC.md`. Wi-Fi bukan prioritas fase aktif.
 - [x] Integrasi parent entity pada Evidence Ledger yang sudah ada; tidak membuat daftar bukti kedua.
 - [x] Export JSON dan perluasan export TXT untuk entitas serta relasi.
 - [x] Reset case menghapus entitas, relasi, dan bukti dari memori.
-- [ ] Static QA penuh, uji fungsional, Android Chrome, dan desktop.
+- [x] Static QA dasar: syntax empat file JavaScript, ID HTML unik, translation coverage ID/EN, urutan script, dan integrasi selector/export diperiksa.
+- [ ] Uji fungsional, Android Chrome, dan desktop.
 - [ ] Confidence numerik dan verifikasi manual dengan audit log.
 
 Status: implementasi awal; belum dinyatakan final sampai QA dilakukan.
