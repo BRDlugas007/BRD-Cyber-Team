@@ -4,7 +4,7 @@
 **Tanggal dokumen sumber:** 11 Desember 2026  
 **Status:** Dokumen induk v1.1 tetap menjadi dasar keputusan. Implementasi aktual telah berkembang hingga Fase E dan Fase I Footprint Workspace v1 pada branch `cloudflare-preview`. Rincian status implementasi dan QA terbaru mengikuti `docs/STATE.md` serta `docs/ROADMAP.md`.  
 **Nama:** BRD Cyber Team (BRD = Beurit Bodas)  
-**Maskot:** Bodas, hantu putih yang baik hati dengan desain orisinal.
+**Identitas visual:** logo BRD Cyber Team dari aset PNG yang diunggah pengguna; maskot Bodas tidak digunakan.
 
 ## 0. Tata kelola dokumen
 
