@@ -183,3 +183,13 @@ Catatan: implementasi A8 selesai di branch `cloudflare-preview`. QA statis akhir
 - [ ] P5 Upgrade URL, IOC, email, dan scam tools menjadi evidence-driven workflows.
 
 Gerbang: tool tidak boleh disebut scanner/pentest aktif jika hanya parsing, heuristik, atau link pencarian. Setiap modul wajib memiliki bukti run, log tersanitasi, test case, laporan, rekomendasi, dan retest. Detail: docs/PENTEST-TOOLS-MASTER-SPEC.md.
+
+## Fokus baru — SOCMINT TikTok, Instagram, Facebook
+- [ ] S0 Case & Evidence Engine: target, scope, source URL, timestamp, findings, confidence, sanitized log, local report, reset.
+- [ ] S1 TikTok Public Content Analyzer: profil publik, video publik, caption, hashtag, tautan, indikator scam/impersonation.
+- [ ] S2 Instagram Public Footprint Analyzer: profil/post/Reel publik, bio/link, hashtag, mention, indikator.
+- [ ] S3 Facebook Public Page/Post Analyzer: halaman, post, grup/event publik yang dapat diakses secara sah.
+- [ ] S4 Cross-platform correlation berbasis bukti eksplisit, bukan kemiripan nama saja.
+- [ ] S5 Snapshot comparison untuk perubahan yang benar-benar dapat diambil secara sah.
+- [ ] S6 Security Awareness Lab lokal dengan akun dummy; bukan credential harvesting.
+Detail: `docs/SOCMINT-MASTER-SPEC.md`. Wi-Fi bukan prioritas fase aktif.
