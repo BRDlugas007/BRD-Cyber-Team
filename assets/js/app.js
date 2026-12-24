@@ -911,9 +911,19 @@
     relations.forEach(relation=>{const a=fpIdentity.getEntity(relation.sourceId),b=fpIdentity.getEntity(relation.targetId);if(!a||!b)return;const row=document.createElement("p");row.textContent=a.type+": "+a.value+" ↔ "+b.type+": "+b.value+(relation.note?" — "+relation.note:"");fpRelationList.appendChild(row);});
   }
   document.getElementById("fp-build-entities").addEventListener("click",()=>{
-    fpIdentity.clear();fpRelations.clear();
-    fpTypes.forEach(type=>{const value=fpNodes[type].input.value.trim();if(value){const checked=fpNormalize(type,value);if(checked.ok)fpIdentity.addFootprint(type,checked.value);}});
-    fpEvidence.forEach(item=>{item.entityId=null;});fpRenderEntities();fpRenderEvidence();
+    let added=0,existing=0,invalid=0;
+    fpTypes.forEach(type=>{
+      const value=fpNodes[type].input.value.trim();
+      if(!value)return;
+      const checked=fpNormalize(type,value);
+      if(!checked.ok){invalid++;return;}
+      const result=fpIdentity.addFootprint(type,checked.value);
+      if(result.created)added++;else existing++;
+    });
+    fpRenderEntities();
+    fpRenderEvidence();
+    const d=fpDict();
+    fpSetStatus(fpEvidenceStatus,(d.fpEntityBuildDone||"Entities updated")+": "+added+" "+(d.fpEntityAdded||"added")+", "+existing+" "+(d.fpEntityExisting||"already existed")+(invalid?" · "+invalid+" "+(d.fpEntityInvalid||"invalid skipped"):""));
   });
   document.getElementById("fp-link-entities").addEventListener("click",()=>{
     try{fpRelations.createRelation(fpRelationSource.value,fpRelationTarget.value,document.getElementById("fp-relation-note").value);document.getElementById("fp-relation-note").value="";fpRenderEntities();}
