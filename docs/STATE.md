@@ -198,3 +198,10 @@ Dokumen acuan: `docs/WIRELESS-AUDITOR-SPEC.md`, `docs/WIRELESS-AUDITOR-ROADMAP.m
 - [x] Web app manifest ditambahkan dengan nama BRD Cyber Team dan ikon SVG lokal.
 - [x] Tidak menggunakan kandidat gambar mask yang sebelumnya dibatalkan; tidak menghapus aset unggahan.
 - [ ] Pemeriksaan tampilan visual runtime pada Android/desktop masih menunggu QA perangkat.
+
+
+## Audit akhir A8 — 2026-12-24
+- [x] Verifikasi statis akhir 11/11: metadata brand, manifest JSON, favicon/aset lokal, Open Graph, filter kategori, run-panel, palet, tidak ada inline style/script, CSP lokal, dan catatan A8d.
+- [x] Katalog berisi 12 kartu tools dan 6 rute halaman.
+- [ ] QA visual/runtime Android dan desktop belum dijalankan. Koneksi browser pengguna tidak tersedia pada sesi ini; tidak menyatakan QA perangkat lulus.
+- [x] Semua perubahan tetap pada `cloudflare-preview`; `main` tidak disentuh.
