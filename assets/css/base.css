@@ -202,3 +202,12 @@ h2{margin:7px 0 0;font-size:22px;line-height:1.25;letter-spacing:-.035em}
 .run-panel-result strong{font-size:11px;color:var(--text)}
 .run-panel-result p{margin:4px 0 0;color:var(--muted);font-size:10px;line-height:1.65}
 @media(max-width:760px){.run-panel{padding:15px}.run-panel-body{grid-template-columns:1fr}.run-panel-head h2{font-size:17px}}
+
+
+/* A8c category filtering states. */
+.tool-group[hidden]{display:none!important}
+.category-nav .category-link{display:inline-flex;align-items:center;justify-content:center;padding:7px 10px;border:1px solid transparent;border-radius:6px;color:var(--muted);font:9px ui-monospace,monospace;text-decoration:none;white-space:nowrap}
+.category-nav .category-link:hover{border-color:var(--line);color:var(--text)}
+.category-nav .category-link.active{border-color:var(--line);background:var(--panel);color:var(--mint)}
+.category-nav{flex-wrap:wrap}
+@media(max-width:760px){.category-nav{overflow-x:auto;flex-wrap:nowrap;padding-bottom:10px}.category-nav .category-link{flex:none}}
