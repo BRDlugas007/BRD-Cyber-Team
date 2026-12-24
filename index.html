@@ -86,15 +86,16 @@
         <section class="page-view" data-page="tools">
           <div class="page-intro"><div class="eyebrow"><span class="eyebrow-line"></span><span>BRD / TOOLKIT</span></div><h1 data-i18n-html="toolsHeading">Tools <em>digital.</em></h1><p data-i18n="toolsIntro">Utilitas yang dirancang untuk membantu pekerjaan digital. Katalog ini menampilkan rencana fitur secara transparan.</p></div>
           <nav class="category-nav" aria-label="Kategori tools">
-            <a class="category-link active" href="#encoding-token" data-i18n="catEncoding">Encoding & Token</a>
+            <a class="category-link active" href="#tools" data-i18n="catAll">Semua</a>
+            <a class="category-link" href="#encoding-token" data-i18n="catEncoding">Encoding & Token</a>
             <a class="category-link" href="#password-crypto" data-i18n="catCrypto">Password & Cryptography</a>
             <a class="category-link" href="#qr-intelligence" data-i18n="catQr">QR Intelligence</a>
             <a class="category-link" href="#image-privacy" data-i18n="catImage">Image & Privacy</a>
             <a class="category-link" href="#threat-analysis" data-i18n="catThreat">Threat Analysis</a>
-            <span class="catalog-count">12 TOOLS · 5 CATEGORIES</span>
+            <span class="catalog-count" id="catalog-count" aria-live="polite">12 TOOLS · 5 CATEGORIES</span>
           </nav>
           <section class="tool-group" id="encoding-token" aria-labelledby="encoding-token-title">
-            <div class="tool-group-heading"><div><span class="tool-group-index">01 / CATEGORY</span><h2 id="encoding-token-title" data-i18n="catEncoding">Encoding & Token</h2><p data-i18n="catEncodingDesc"></p></div><span class="tool-group-count">02 TOOLS</span></div>
+            <div class="tool-group-heading"><div><span class="tool-group-index">01 / CATEGORY</span><h2 id="encoding-token-title" data-i18n="catEncoding">Encoding & Token</h2><p data-i18n="catEncodingDesc"></p></div><span class="tool-group-count" data-group-count></span></div>
             <div class="tool-grid">
               <article class="tool-card"><div class="tool-top"><span class="tool-symbol mint">↔</span><span class="tool-id">BRD-001</span></div><span class="tool-category">ENCODE / DECODE</span><h3>Base64 & URL Encoder</h3><p data-i18n="base64Desc">Encode dan decode teks, termasuk karakter Unicode.</p><span class="tool-status"><i></i><span data-i18n="testing">Uji coba</span></span><button class="button button-primary" type="button" id="open-encoder-tool" aria-controls="encoder-tool" data-i18n="openTool">Buka tool</button></article>
               <article class="tool-card"><div class="tool-top"><span class="tool-symbol purple">{ }</span><span class="tool-id">BRD-002</span></div><span class="tool-category">TOKEN INSPECTOR</span><h3>JWT Decoder</h3><p data-i18n="jwtDesc">Baca header dan payload JWT tanpa memverifikasi tanda tangan.</p><span class="tool-status"><i></i><span data-i18n="testing">Uji coba</span></span><button class="button button-primary" type="button" id="open-jwt-tool" aria-controls="jwt-tool" data-i18n="openTool">Buka tool</button></article>
@@ -122,7 +123,7 @@
             </div>
           </section>
           <section class="tool-group" id="threat-analysis" aria-labelledby="threat-analysis-title">
-            <div class="tool-group-heading"><div><span class="tool-group-index">05 / CATEGORY</span><h2 id="threat-analysis-title" data-i18n="catThreat">Threat Analysis</h2><p data-i18n="catThreatDesc"></p></div><span class="tool-group-count">04 TOOLS</span></div>
+            <div class="tool-group-heading"><div><span class="tool-group-index">05 / CATEGORY</span><h2 id="threat-analysis-title" data-i18n="catThreat">Threat Analysis</h2><p data-i18n="catThreatDesc"></p></div><span class="tool-group-count" data-group-count></span></div>
             <div class="tool-grid">
               <article class="tool-card"><div class="tool-top"><span class="tool-symbol mint">⌁</span><span class="tool-id">BRD-009</span></div><span class="tool-category">URL / ANALYSIS</span><h3 data-i18n="urlAnalyzerTitle">Anatomi URL & Ghost-meter</h3><p data-i18n="urlAnalyzerDesc">Urai struktur URL dan indikator perhatian secara lokal.</p><span class="tool-status"><i></i><span data-i18n="testing">Uji coba</span></span><button class="button button-primary" type="button" id="open-url-analyzer" data-i18n="openTool">Buka tool</button></article>
               <article class="tool-card"><div class="tool-top"><span class="tool-symbol amber">⌕</span><span class="tool-id">BRD-010</span></div><span class="tool-category">TEXT / ANALYSIS</span><h3 data-i18n="scamAnalyzerTitle">Scam Text Analyzer</h3><p data-i18n="scamAnalyzerDesc">Cari pola pesan yang patut diperiksa lebih lanjut.</p><span class="tool-status"><i></i><span data-i18n="testing">Uji coba</span></span><button class="button button-primary" type="button" id="open-scam-analyzer" data-i18n="openTool">Buka tool</button></article>
