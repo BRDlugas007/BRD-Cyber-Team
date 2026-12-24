@@ -220,3 +220,12 @@ Dokumen acuan: `docs/WIRELESS-AUDITOR-SPEC.md`, `docs/WIRELESS-AUDITOR-ROADMAP.m
 - [x] Spesifikasi SOCMINT dibuat: public profile/content, evidence ledger, analisis lokal, cross-platform correlation berbasis bukti, report dan batas platform.
 - [ ] Collector otomatis/live belum tersedia dan tidak boleh diklaim sudah berjalan. API/platform access dan kuota harus diverifikasi sebelum integrasi.
 - [ ] Implementasi berikutnya dimulai dari S0 Case & Evidence Engine, lalu TikTok, Instagram, Facebook.
+
+
+## Identity Analyzer & Evidence Relations — Tahap 2 (implementasi awal)
+- Modul lokal `modules/identity.js` mengelola footprint dan entitas dengan deduplikasi berdasarkan pasangan tipe + nilai ternormalisasi.
+- Identitas lintas tipe tidak digabung otomatis; relasi lintas entitas hanya dibuat melalui tindakan eksplisit pengguna. Kesamaan nama/username/email bukan bukti kepemilikan.
+- `modules/evidence-relations.js` menyimpan relasi manual di memori halaman. Evidence Ledger tetap satu-satunya daftar bukti; setiap bukti dapat ditautkan ke satu entitas induk.
+- Export TXT mencakup entitas/relasi; export JSON mencakup input, entitas, relasi, dan evidence. Reset membersihkan semuanya.
+- Confidence numerik dan status verifikasi belum diimplementasikan; tidak ada skor otomatis atau klaim verified.
+- Static QA dan runtime QA harus dicatat terpisah sebelum tahap dinyatakan selesai.
