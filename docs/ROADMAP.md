@@ -162,3 +162,13 @@ Fase I adalah workstream terpisah yang sudah memiliki Workspace v1; posisinya di
 - [ ] Build APK dan uji fisik belum dilakukan; ikuti `docs/WIRELESS-AUDITOR-ROADMAP.md`.
 - [ ] Integrasi web melalui JSON lokal belum dimulai.
 - [ ] Tidak ada backend atau layanan berbayar; semua tahap tunduk pada gerbang Rp0.
+
+
+## A8 — Penyegaran antarmuka BRD
+- [x] A8a — Fondasi visual: palet, tipografi, dan aturan motion.
+- [x] A8b — Komponen preview run-panel statis.
+- [x] A8c — Filter kategori dan penghitung katalog.
+- [x] A8d — Identitas BRD, metadata, favicon, dan manifest lokal.
+- [ ] QA visual/runtime akhir pada Android dan desktop.
+
+Catatan: implementasi A8 selesai di branch `cloudflare-preview`. QA statis akhir 11/11 lolos; QA visual/runtime belum dapat dilakukan dari sesi ini karena browser pengguna tidak tersedia. Branch `main` dan production tidak disentuh.
