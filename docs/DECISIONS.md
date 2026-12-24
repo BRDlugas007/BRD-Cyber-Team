@@ -42,3 +42,9 @@ Log ini merangkum keputusan terkunci Dokumen Induk v1.1. Perubahan harus dicatat
 
 
 - **D-26 — Batas branch dan status repository (2026-12-24):** Repository `BRDlugas007/BRD-Cyber-Team` tetap private. Pekerjaan dan perbaikan preview hanya dilakukan pada branch `cloudflare-preview`; branch `main` adalah branch default/produksi dan tidak boleh diubah tanpa persetujuan eksplisit pemilik proyek. Rencana repo publik pada D-03 adalah catatan historis dan tidak mengubah status private saat ini. Setiap deployment tetap tunduk pada gerbang biaya mutlak D-25.
+
+
+## D-27 — A8a visual foundation
+- BRD visual palette is restricted to: background #0A0E0C, card #0F1512, line #1D2A23, text #D7E4DC, muted #7F9488, green #4ADE80, amber #FFB020, and danger #FF5C6C.
+- Typography uses device/system fonts; headings and interface labels use ui-monospace. No external fonts, icon packs, or image dependencies are introduced.
+- Motion and detailed logo placement remain separate A8 tasks; this decision does not authorize replacing existing artwork with the uploaded mask images.
