@@ -172,3 +172,11 @@ Dokumen acuan: `docs/WIRELESS-AUDITOR-SPEC.md`, `docs/WIRELESS-AUDITOR-ROADMAP.m
 - [x] Paket mencatat schema/version, waktu, sumber hasil scan Android, identitas model perangkat/API, serta metadata access point.
 - [x] Saat scan baru dimulai, hasil lama dihapus dari antrean ekspor; broadcast yang tidak menandakan hasil baru tidak diekspor.
 - [ ] Build APK dan uji fisik tetap belum dilakukan.
+
+
+## A8b — Run-panel preview component — 2026-12-24
+- [x] Menambahkan komponen preview run-panel pada halaman Analisis: status siap, area input contoh, area eksekusi, dan area output.
+- [x] Teks komponen tersedia dalam bahasa Indonesia dan Inggris.
+- [x] Komponen bersifat visual/statis; tidak menjalankan analisis, tidak menerima input, dan tidak mengirim data.
+- [x] Styling mengikuti palet A8a dan responsif untuk layar kecil.
+- [ ] QA visual runtime pada Android/desktop belum dilakukan.
