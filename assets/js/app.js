@@ -796,7 +796,7 @@
   qrRunForBridge.addEventListener("click",()=>window.setTimeout(updateQrBridge,0));
 
   // Phase I: local-first Digital Footprint Workspace. No network calls are made here.
-  const fpEvidence=[];
+  const fpEvidence=[];\n  const fpIdentity=window.IdentityAnalyzer;\n  const fpRelations=window.EvidenceRelations;
   const fpTypes=["phone","email","username","name"];
   const fpNodes={};
   fpTypes.forEach(type=>{fpNodes[type]={input:document.getElementById("fp-"+type),status:document.getElementById("fp-"+type+"-status"),links:document.getElementById("fp-"+type+"-links"),button:document.getElementById("fp-"+type+"-prepare")};});
@@ -858,7 +858,7 @@
   }
   fpTypes.forEach(type=>fpNodes[type].button.addEventListener("click",()=>fpPrepare(type)));
   const fpEvidenceTitle=document.getElementById("fp-evidence-title"),fpEvidenceUrl=document.getElementById("fp-evidence-url"),fpEvidenceType=document.getElementById("fp-evidence-type"),fpEvidenceNote=document.getElementById("fp-evidence-note");
-  const fpEvidenceList=document.getElementById("fp-evidence-list"),fpEvidenceStatus=document.getElementById("fp-evidence-status");
+  const fpEvidenceList=document.getElementById("fp-evidence-list"),fpEvidenceStatus=document.getElementById("fp-evidence-status");\n  const fpEntityList=document.getElementById("fp-entity-list"),fpRelationList=document.getElementById("fp-relation-list");\n  const fpEvidenceEntity=document.getElementById("fp-evidence-entity"),fpRelationSource=document.getElementById("fp-relation-source"),fpRelationTarget=document.getElementById("fp-relation-target");
   function fpLocalDate(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")+" "+[String(d.getHours()).padStart(2,"0"),String(d.getMinutes()).padStart(2,"0")].join(":");}
   function fpRenderEvidence(){
     fpEvidenceList.replaceChildren();const d=fpDict();
