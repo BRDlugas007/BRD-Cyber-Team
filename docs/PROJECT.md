@@ -256,3 +256,7 @@ Bagian ini membedakan rancangan dokumen induk dari kondisi repository saat ini. 
 - Fase I Footprint adalah workstream yang sudah diimplementasikan; bagian riset awal yang menyatakan “belum dimulai” adalah snapshot historis.
 - Aturan keamanan mengizinkan `innerHTML` hanya untuk markup statis tepercaya dari kamus ID/EN melalui `data-i18n-html`. Data pengguna dan sumber eksternal tetap wajib dirender sebagai teks.
 - CSP aktual dicatat di `_headers`; detail status perbaikan mengikuti `docs/STATE.md` dan `docs/ROADMAP.md`.
+
+
+## Arah Pentest Tools — spesifikasi terbaru
+BRD mengutamakan pemeriksaan teknis nyata, bukti, log tersanitasi, laporan, rekomendasi, dan retest. Website statis tidak boleh berpura-pura memiliki kemampuan native scanning. Lihat docs/PENTEST-TOOLS-MASTER-SPEC.md. Pengujian hanya pada aset milik pengguna/yang diotorisasi; biaya tetap Rp0.
