@@ -206,3 +206,12 @@ Detail: `docs/SOCMINT-MASTER-SPEC.md`. Wi-Fi bukan prioritas fase aktif.
 - [ ] Confidence numerik dan verifikasi manual dengan audit log.
 
 Status: implementasi awal; belum dinyatakan final sampai QA dilakukan.
+
+
+## Perbaikan audit Tahap 2 — 2026-12-25
+- [x] Escape `\\n` literal pada HTML head diperbaiki menjadi newline aktual; urutan modul tetap sebelum `app.js`.
+- [x] Tombol bangun entitas kini melakukan upsert/deduplikasi tanpa menghapus entitas dan relasi yang sudah ada.
+- [x] Evidence `entityId` dipertahankan saat entitas dibangun ulang; tidak lagi dilepas otomatis.
+- [x] Hasil penambahan entitas ditampilkan di status Evidence Ledger.
+- [x] Verifikasi statis ulang: sintaks empat file JS valid, tidak ada ID HTML duplikat, script order benar, dan tidak ada escape newline literal di `index.html`.
+- [ ] Runtime QA Android/desktop dan pengujian alur lengkap tetap menunggu pengujian perangkat.
