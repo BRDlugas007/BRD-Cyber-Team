@@ -231,3 +231,12 @@ Dokumen acuan: `docs/WIRELESS-AUDITOR-SPEC.md`, `docs/WIRELESS-AUDITOR-ROADMAP.m
 - Static QA dan runtime QA harus dicatat terpisah sebelum tahap dinyatakan selesai.
 
 - Static QA Tahap 2 (2026-12-24): sintaks `app.js`, `strings.js`, `identity.js`, dan `evidence-relations.js` valid; ID HTML tidak duplikat; seluruh key `data-i18n` memiliki pasangan kamus; script lokal dimuat dalam urutan modul → app; tidak ada script/link eksternal baru. Ini bukan runtime QA.
+
+
+## Perbaikan audit Tahap 2 — 2026-12-25
+- [x] Escape `\\n` literal pada HTML head diperbaiki menjadi newline aktual; urutan modul tetap sebelum `app.js`.
+- [x] Tombol bangun entitas kini melakukan upsert/deduplikasi tanpa menghapus entitas dan relasi yang sudah ada.
+- [x] Evidence `entityId` dipertahankan saat entitas dibangun ulang; tidak lagi dilepas otomatis.
+- [x] Hasil penambahan entitas ditampilkan di status Evidence Ledger.
+- [x] Verifikasi statis ulang: sintaks empat file JS valid, tidak ada ID HTML duplikat, script order benar, dan tidak ada escape newline literal di `index.html`.
+- [ ] Runtime QA Android/desktop dan pengujian alur lengkap tetap menunggu pengujian perangkat.
