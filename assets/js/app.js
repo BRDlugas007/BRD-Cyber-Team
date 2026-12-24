@@ -875,7 +875,7 @@
       const link=document.createElement("a");link.href=item.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent=item.url;
       const meta=document.createElement("small");meta.textContent=item.time;
       top.append(title,badge);card.append(top,link,meta);
-      if(item.note){const note=document.createElement("p");note.textContent=item.note;card.appendChild(note);}
+      if(item.entityId){const entity=fpIdentity.getEntity(item.entityId);if(entity){const parent=document.createElement("small");parent.textContent=(d.fpEvidenceEntity||"Entity")+": "+entity.type+" — "+entity.value;card.appendChild(parent);}}\n      if(item.note){const note=document.createElement("p");note.textContent=item.note;card.appendChild(note);}
       fpEvidenceList.appendChild(card);
     });
     fpEvidenceStatus.textContent=d.fpEvidenceCount+" "+total;
@@ -886,7 +886,7 @@
     try{parsed=new URL(rawUrl);}catch(error){fpSetStatus(fpEvidenceStatus,"fpErrUrl");return;}
     if(!title||title.length>160||parsed.protocol!=="https:"||!parsed.hostname||note.length>1200){fpSetStatus(fpEvidenceStatus,"fpErrEvidence");return;}
     const d=fpDict(),type=fpEvidenceType.value,typeLabels={exact:d.fpMatchExact,context:d.fpMatchContext,possible:d.fpMatchPossible,rejected:d.fpMatchRejected,notfound:d.fpMatchNotFound};
-    fpEvidence.push({title,url:parsed.href,type,typeLabel:typeLabels[type]||type,note,time:fpLocalDate()});
+    fpEvidence.push({id:"evidence-"+(fpEvidence.length+1),title,url:parsed.href,type,typeLabel:typeLabels[type]||type,note,time:fpLocalDate(),entityId:fpEvidenceEntity.value||null,verified:false,verificationLog:[]});
     fpEvidenceTitle.value="";fpEvidenceUrl.value="";fpEvidenceNote.value="";fpRenderEvidence();
   });
 
