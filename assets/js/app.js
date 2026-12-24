@@ -860,7 +860,8 @@
   }
   fpTypes.forEach(type=>fpNodes[type].button.addEventListener("click",()=>fpPrepare(type)));
   const fpEvidenceTitle=document.getElementById("fp-evidence-title"),fpEvidenceUrl=document.getElementById("fp-evidence-url"),fpEvidenceType=document.getElementById("fp-evidence-type"),fpEvidenceNote=document.getElementById("fp-evidence-note");
-  const fpEvidenceList=document.getElementById("fp-evidence-list"),fpEvidenceStatus=document.getElementById("fp-evidence-status");\n  const fpEntityList=document.getElementById("fp-entity-list"),fpRelationList=document.getElementById("fp-relation-list");
+  const fpEvidenceList=document.getElementById("fp-evidence-list"),fpEvidenceStatus=document.getElementById("fp-evidence-status");
+  const fpEntityList=document.getElementById("fp-entity-list"),fpRelationList=document.getElementById("fp-relation-list");
   const fpEvidenceEntity=document.getElementById("fp-evidence-entity"),fpRelationSource=document.getElementById("fp-relation-source"),fpRelationTarget=document.getElementById("fp-relation-target");
   function fpLocalDate(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")+" "+[String(d.getHours()).padStart(2,"0"),String(d.getMinutes()).padStart(2,"0")].join(":");}
   function fpRenderEvidence(){
