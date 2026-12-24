@@ -1,0 +1,8 @@
+/* BRD Footprint identity/evidence additions */
+.fp-entity-tools{margin:14px 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.fp-entity-list,.fp-relation-list{display:grid;gap:7px;margin-top:10px}
+.fp-entity-item{display:flex;justify-content:space-between;gap:12px;padding:9px 11px;border:1px solid var(--line);border-radius:6px;color:var(--text);overflow-wrap:anywhere}
+.fp-entity-item strong{color:var(--mint);font:700 10px ui-monospace,monospace}
+.fp-relation-list p{margin:0;padding:8px 10px;border-left:2px solid var(--mint);background:#0A0E0C;color:var(--muted);font-size:11px;overflow-wrap:anywhere}
+.fp-entity-tools select,.fp-entity-tools input{width:100%;min-height:38px;padding:8px;border:1px solid var(--line);border-radius:6px;background:#0A0E0C;color:var(--text)}
+.fp-entity-tools .fp-actions{margin-top:10px}
