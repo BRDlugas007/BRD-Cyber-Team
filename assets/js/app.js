@@ -889,12 +889,37 @@
     fpEvidence.push({title,url:parsed.href,type,typeLabel:typeLabels[type]||type,note,time:fpLocalDate()});
     fpEvidenceTitle.value="";fpEvidenceUrl.value="";fpEvidenceNote.value="";fpRenderEvidence();
   });
+
+  function fpRenderEntities(){
+    const d=fpDict(),entities=fpIdentity.getEntities();
+    fpEntityList.replaceChildren();
+    [fpRelationSource,fpRelationTarget,fpEvidenceEntity].forEach(select=>{
+      const keep=select.value;select.replaceChildren();const empty=document.createElement("option");empty.value="";
+      empty.textContent=select===fpEvidenceEntity?(d.fpNoEntity||"Not linked"):(d.fpChooseEntity||"Choose entity");select.appendChild(empty);
+      entities.forEach(entity=>{const option=document.createElement("option");option.value=entity.id;option.textContent=entity.type+" — "+entity.value;select.appendChild(option);});
+      if(entities.some(entity=>entity.id===keep))select.value=keep;
+    });
+    if(!entities.length){const empty=document.createElement("p");empty.textContent=d.fpNoEntities||"No entities yet.";fpEntityList.appendChild(empty);}
+    entities.forEach(entity=>{const row=document.createElement("div");row.className="fp-entity-item";const label=document.createElement("strong");label.textContent=entity.type.toUpperCase();const value=document.createElement("span");value.textContent=entity.value;row.append(label,value);fpEntityList.appendChild(row);});
+    fpRelationList.replaceChildren();const relations=fpRelations.getRelations();
+    if(!relations.length){const empty=document.createElement("p");empty.textContent=d.fpNoRelations||"No relations yet.";fpRelationList.appendChild(empty);}
+    relations.forEach(relation=>{const a=fpIdentity.getEntity(relation.sourceId),b=fpIdentity.getEntity(relation.targetId);if(!a||!b)return;const row=document.createElement("p");row.textContent=a.type+": "+a.value+" ↔ "+b.type+": "+b.value+(relation.note?" — "+relation.note:"");fpRelationList.appendChild(row);});
+  }
+  document.getElementById("fp-build-entities").addEventListener("click",()=>{
+    fpIdentity.clear();fpRelations.clear();
+    fpTypes.forEach(type=>{const value=fpNodes[type].input.value.trim();if(value){const checked=fpNormalize(type,value);if(checked.ok)fpIdentity.addFootprint(type,checked.value);}});
+    fpEvidence.forEach(item=>{item.entityId=null;});fpRenderEntities();fpRenderEvidence();
+  });
+  document.getElementById("fp-link-entities").addEventListener("click",()=>{
+    try{fpRelations.createRelation(fpRelationSource.value,fpRelationTarget.value,document.getElementById("fp-relation-note").value);document.getElementById("fp-relation-note").value="";fpRenderEntities();}
+    catch(error){fpSetStatus(fpEvidenceStatus,"fpRelationError");}
+  });
   function fpReport(){
     const d=fpDict(),lines=[ "BRD DIGITAL FOOTPRINT INTELLIGENCE", "Generated locally: "+fpLocalDate(), "", "IMPORTANT: This report contains user-entered personal data. Store and share it carefully.", "", "IDENTITY INPUTS" ];
     fpTypes.forEach(type=>{const label=d["fp"+type.charAt(0).toUpperCase()+type.slice(1)+"Title"];lines.push(label+": "+fpNodes[type].input.value.trim());});
     lines.push("","EVIDENCE ("+fpEvidence.length+")");
     fpEvidence.forEach((item,index)=>lines.push("",(index+1)+". "+item.title,"URL: "+item.url,"Match: "+item.typeLabel,"Checked: "+item.time,"Notes: "+item.note));
-    lines.push("","No automatic internet scan was performed. Search results are not exhaustive; matches do not prove identity or account ownership.");
+    lines.push("","ENTITIES");\n    fpIdentity.getEntities().forEach(entity=>lines.push(entity.id+" | "+entity.type+" | "+entity.value));\n    lines.push("","RELATIONS");\n    fpRelations.getRelations().forEach(relation=>lines.push(relation.sourceId+" -> "+relation.targetId+" | "+relation.note));\n    lines.push("","No automatic internet scan was performed. Search results are not exhaustive; matches do not prove identity or account ownership.");
     return lines.join("\n");
   }
   document.getElementById("fp-export").addEventListener("click",()=>{
@@ -902,13 +927,18 @@
     anchor.href=url;anchor.download="brd-footprint-report.txt";document.body.appendChild(anchor);anchor.click();anchor.remove();URL.revokeObjectURL(url);
     fpSetStatus(fpEvidenceStatus,"fpExported");
   });
+
+  document.getElementById("fp-export-json").addEventListener("click",()=>{
+    const report={schema:"brd-footprint-case/v1",generatedAt:new Date().toISOString(),inputs:Object.fromEntries(fpTypes.map(type=>[type,fpNodes[type].input.value.trim()])),entities:fpIdentity.getEntities(),relations:fpRelations.getRelations(),evidence:fpEvidence.map(item=>({...item,verificationLog:[...item.verificationLog]})),notice:"User-entered case data. No automatic identity verification or internet scan was performed."};
+    const blob=new Blob([JSON.stringify(report,null,2)],{type:"application/json;charset=utf-8"}),url=URL.createObjectURL(blob),anchor=document.createElement("a");anchor.href=url;anchor.download="brd-footprint-case.json";document.body.appendChild(anchor);anchor.click();anchor.remove();URL.revokeObjectURL(url);fpSetStatus(fpEvidenceStatus,"fpExported");
+  });
   document.getElementById("fp-reset").addEventListener("click",()=>{
     if(!window.confirm(fpDict().fpResetConfirm))return;
     fpTypes.forEach(type=>{fpNodes[type].input.value="";fpNodes[type].links.replaceChildren();fpSetStatus(fpNodes[type].status,"fpIdle");});
-    fpEvidence.length=0;fpEvidenceTitle.value="";fpEvidenceUrl.value="";fpEvidenceNote.value="";fpRenderEvidence();
+    fpEvidence.length=0;fpIdentity.clear();fpRelations.clear();fpEvidenceTitle.value="";fpEvidenceUrl.value="";fpEvidenceNote.value="";document.getElementById("fp-relation-note").value="";fpRenderEntities();fpRenderEvidence();
   });
 
-  document.getElementById("language-toggle").addEventListener("click", () => {
+  fpRenderEntities();\n  document.getElementById("language-toggle").addEventListener("click", () => {
     language = language === "id" ? "en" : "id";
     translate();
   });
