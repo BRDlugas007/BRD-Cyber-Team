@@ -180,3 +180,25 @@ h2{margin:7px 0 0;font-size:22px;line-height:1.25;letter-spacing:-.035em}
 /* A8a visual foundation: approved BRD terminal palette and typography. */
 :where(h1,h2,h3,h4,.eyebrow,.sidebar-label,.quick-meta,.tool-id,.tool-category,.tool-group-index,.tool-group-count,.catalog-count,.system-status,.breadcrumb,.brand-copy,.mobile-brand,.nav-icon,.tool-status,.category-link){font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
 :where(p,label,input,textarea,button,a,small){font-family:inherit}
+
+
+/* A8b reusable run-panel preview component. */
+.run-panel{margin-top:16px;padding:20px;border:1px solid var(--line);border-radius:10px;background:var(--panel);display:grid;gap:16px}
+.run-panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.run-panel-head h2{margin:8px 0 4px;font-size:19px}
+.run-panel-head p{margin:0;color:var(--muted);font-size:11px;line-height:1.7}
+.run-panel-state{flex:none;padding:6px 9px;border:1px solid var(--line);border-radius:5px;color:var(--mint);font:9px ui-monospace,monospace;letter-spacing:.12em}
+.run-panel-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,.55fr);gap:10px}
+.run-panel-input,.run-panel-action,.run-panel-output{min-width:0;padding:13px;border:1px solid var(--line);border-radius:7px;background:var(--bg)}
+.run-panel-input>label,.run-panel-action>span:first-child,.run-panel-output-head{display:block;color:var(--muted);font:9px ui-monospace,monospace;letter-spacing:.12em}
+.run-panel-code{margin-top:10px;overflow-wrap:anywhere;color:var(--text);font:12px/1.6 ui-monospace,monospace}
+.run-panel-action{display:flex;flex-wrap:wrap;align-content:center;align-items:center;gap:8px;color:var(--muted);font-size:10px}
+.run-panel-action>span:first-child{width:100%}
+.run-panel-action-mark{color:var(--mint);font-size:13px}
+.run-panel-output-head{display:flex;justify-content:space-between;gap:12px}
+.run-panel-output-head span:last-child{color:var(--mint)}
+.run-panel-result{display:flex;align-items:flex-start;gap:10px;margin-top:13px}
+.run-panel-result-dot{width:7px;height:7px;flex:none;margin-top:4px;border-radius:50%;background:var(--amber)}
+.run-panel-result strong{font-size:11px;color:var(--text)}
+.run-panel-result p{margin:4px 0 0;color:var(--muted);font-size:10px;line-height:1.65}
+@media(max-width:760px){.run-panel{padding:15px}.run-panel-body{grid-template-columns:1fr}.run-panel-head h2{font-size:17px}}
