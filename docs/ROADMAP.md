@@ -193,3 +193,15 @@ Gerbang: tool tidak boleh disebut scanner/pentest aktif jika hanya parsing, heur
 - [ ] S5 Snapshot comparison untuk perubahan yang benar-benar dapat diambil secara sah.
 - [ ] S6 Security Awareness Lab lokal dengan akun dummy; bukan credential harvesting.
 Detail: `docs/SOCMINT-MASTER-SPEC.md`. Wi-Fi bukan prioritas fase aktif.
+
+
+## Tahap 2 — Identity Analyzer & Evidence Relations (implementasi awal)
+- [x] Modul Identity Analyzer lokal dengan validasi tipe, normalisasi, dan deduplikasi dalam tipe yang sama.
+- [x] Relasi entitas eksplisit; tidak ada penggabungan otomatis lintas tipe berdasarkan nama/kemiripan.
+- [x] Integrasi parent entity pada Evidence Ledger yang sudah ada; tidak membuat daftar bukti kedua.
+- [x] Export JSON dan perluasan export TXT untuk entitas serta relasi.
+- [x] Reset case menghapus entitas, relasi, dan bukti dari memori.
+- [ ] Static QA penuh, uji fungsional, Android Chrome, dan desktop.
+- [ ] Confidence numerik dan verifikasi manual dengan audit log.
+
+Status: implementasi awal; belum dinyatakan final sampai QA dilakukan.
