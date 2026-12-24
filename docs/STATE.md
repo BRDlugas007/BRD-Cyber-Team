@@ -180,3 +180,12 @@ Dokumen acuan: `docs/WIRELESS-AUDITOR-SPEC.md`, `docs/WIRELESS-AUDITOR-ROADMAP.m
 - [x] Komponen bersifat visual/statis; tidak menjalankan analisis, tidak menerima input, dan tidak mengirim data.
 - [x] Styling mengikuti palet A8a dan responsif untuk layar kecil.
 - [ ] QA visual runtime pada Android/desktop belum dilakukan.
+
+
+## A8c — Filter kategori dan penghitung katalog — 2026-12-24
+- [x] Menambahkan filter Semua + lima kategori pada katalog tools.
+- [x] Memfilter grup kategori tanpa memuat ulang halaman; tautan hash kategori tetap mendukung navigasi langsung.
+- [x] Penghitung tools dan kategori mengikuti filter aktif; jumlah tiap grup dihitung dari kartu aktual.
+- [x] Status aktif dan aria-current disinkronkan; navigasi kategori dapat digulir pada layar kecil.
+- [x] Label filter tersedia dalam bahasa Indonesia dan Inggris.
+- [ ] QA visual/runtime Android dan desktop belum dilakukan.
