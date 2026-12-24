@@ -14,11 +14,11 @@
   <meta name="description" content="BRD Cyber Team — portal keamanan digital, tools lokal, dan edukasi yang mengutamakan privasi.">
   <title>BRD Cyber Team — Digital Security, Made Clear</title>
   <link rel="icon" href="./assets/img/logo64.png" type="image/png">
-  <link rel="stylesheet" href="./assets/css/base.css">
+  <link rel="stylesheet" href="./assets/css/base.css">\n  <link rel="stylesheet" href="./assets/styles/brd-dark.css">
   <script src="./assets/i18n/strings.js" defer></script>
   <script src="./assets/vendor/qrcode-generator-2.0.4.js" defer></script>
   <script src="./assets/vendor/jsQR-1.4.0.js" defer></script>
-  <script src="./assets/js/app.js" defer></script>
+  <script src="./modules/identity.js" defer></script>\n  <script src="./modules/evidence-relations.js" defer></script>\n  <script src="./assets/js/app.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Lewati ke konten</a>
@@ -424,15 +424,15 @@
               </div>
             </article>
             <article class="fp-card">
-              <h3 data-i18n="fpEvidenceTitle">Evidence ledger</h3>
+              <h3 data-i18n="fpEvidenceTitle">Evidence ledger</h3><div class="fp-entity-tools"><div class="fp-actions"><button class="fp-button primary" id="fp-build-entities" type="button" data-i18n="fpBuildEntities">Bangun entitas dari input</button></div><div id="fp-entity-list" class="fp-entity-list" aria-live="polite"></div><div class="fp-grid"><div class="fp-field"><label for="fp-relation-source" data-i18n="fpRelationSource">Entitas sumber</label><select id="fp-relation-source"><option value="">Pilih entitas</option></select></div><div class="fp-field"><label for="fp-relation-target" data-i18n="fpRelationTarget">Entitas tujuan</label><select id="fp-relation-target"><option value="">Pilih entitas</option></select></div><div class="fp-field"><label for="fp-relation-note" data-i18n="fpRelationNote">Dasar relasi / catatan</label><input id="fp-relation-note" type="text" maxlength="500"></div></div><div class="fp-actions"><button class="fp-button secondary" id="fp-link-entities" type="button" data-i18n="fpLinkEntities">Hubungkan entitas</button></div><div id="fp-relation-list" class="fp-relation-list" aria-live="polite"></div></div>
               <p data-i18n="fpEvidenceDesc">Catat hanya temuan yang sudah kamu buka dan periksa. Tidak ada hasil otomatis atau klaim kepemilikan.</p>
               <div class="fp-grid">
                 <div class="fp-field"><label for="fp-evidence-title" data-i18n="fpEvidenceSourceTitle">Judul sumber</label><input id="fp-evidence-title" type="text" autocomplete="off"></div>
                 <div class="fp-field"><label for="fp-evidence-url" data-i18n="fpEvidenceUrl">URL sumber (https)</label><input id="fp-evidence-url" type="url" inputmode="url" autocomplete="off" placeholder="https://..."></div>
                 <div class="fp-field"><label for="fp-evidence-type" data-i18n="fpEvidenceType">Jenis kecocokan</label><select id="fp-evidence-type"><option value="exact" data-i18n="fpMatchExact">Teks persis</option><option value="context" data-i18n="fpMatchContext">Konteks kuat</option><option value="possible" data-i18n="fpMatchPossible">Kemungkinan</option><option value="rejected" data-i18n="fpMatchRejected">Ditolak / bukan kecocokan</option><option value="notfound" data-i18n="fpMatchNotFound">Tidak ditemukan pada sumber yang diperiksa</option></select></div>
-                <div class="fp-field"><label for="fp-evidence-note" data-i18n="fpEvidenceNote">Konteks / catatan singkat</label><textarea id="fp-evidence-note" maxlength="1200"></textarea></div>
+                <div class="fp-field"><label for="fp-evidence-note" data-i18n="fpEvidenceNote">Konteks / catatan singkat</label><textarea id="fp-evidence-note" maxlength="1200"></textarea><label for="fp-evidence-entity" data-i18n="fpEvidenceEntity">Entitas induk (opsional)</label><select id="fp-evidence-entity"><option value="">Tidak ditautkan</option></select></div>
               </div>
-              <div class="fp-actions"><button class="fp-button primary" id="fp-evidence-add" type="button" data-i18n="fpAddEvidence">Tambah bukti</button><button class="fp-button secondary" id="fp-export" type="button" data-i18n="fpExport">Ekspor laporan lokal</button><button class="fp-button secondary" id="fp-reset" type="button" data-i18n="fpReset">Hapus case</button></div>
+              <div class="fp-actions"><button class="fp-button primary" id="fp-evidence-add" type="button" data-i18n="fpAddEvidence">Tambah bukti</button><button class="fp-button secondary" id="fp-export" type="button" data-i18n="fpExport">Ekspor laporan lokal</button><button class="fp-button secondary" id="fp-export-json" type="button" data-i18n="fpExportJson">Ekspor JSON</button><button class="fp-button secondary" id="fp-reset" type="button" data-i18n="fpReset">Hapus case</button></div>
 
             </article>
             <p class="fp-footnote" data-i18n="fpLimitNote">Batasan: hasil pencarian dipengaruhi indeks penyedia, bukan inventaris seluruh internet. Tidak ditemukan bukan berarti tidak ada. Data case hanya berada di memori halaman dan hilang saat halaman dimuat ulang atau case dihapus.</p>
