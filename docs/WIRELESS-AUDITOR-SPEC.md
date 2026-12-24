@@ -1,41 +1,36 @@
-# BRD Wireless Auditor — Spesifikasi awal
+# BRD Wireless Auditor — Spesifikasi audit Wi-Fi nyata
 
 ## Tujuan
-Membangun companion APK Android terpisah untuk mengumpulkan bukti teknis Wi-Fi yang memang diekspos oleh Android. Website BRD tetap statis; pertukaran data direncanakan melalui file JSON lokal, tanpa backend.
+Mengumpulkan bukti teknis nyata, menjalankan pemeriksaan yang dapat diulang, menjelaskan temuan, menghasilkan laporan, memberi rekomendasi, dan memverifikasi perbaikan melalui retest. Bukan generator tautan pencarian.
 
-## Alur sasaran
-1. APK melakukan discovery Wi-Fi.
-2. Pengguna memilih jaringan milik sendiri atau jaringan yang pengguna berwenang menguji.
-3. APK mengumpulkan data yang didukung OS/perangkat.
-4. Data diekspor sebagai JSON lokal.
-5. Website BRD mengimpor JSON, menjalankan rule audit, menyusun bukti dan laporan.
-6. Pengguna menerapkan rekomendasi pada router miliknya/yang diizinkan.
-7. Scan ulang dibandingkan sebagai retest.
+## Batas penting tentang password
+SSID adalah nama jaringan. Scan SSID/BSSID standar Android TIDAK dapat mengungkap password. Fitur 'scan SSID → password keluar' tidak realistis dan tidak boleh dipalsukan. Tidak ada cracking, brute force, WPS PIN attack, ekstraksi password tersimpan, credential harvesting, deauth, evil twin, atau packet injection.
+Audit hanya untuk jaringan milik pengguna atau yang memiliki izin eksplisit. Untuk password, tool hanya boleh memeriksa kebijakan/kekuatan password milik pengguna secara lokal tanpa menyimpan atau memasukkannya ke laporan.
 
-## Cakupan APK tahap awal
-- SSID (jika disiarkan), BSSID, frekuensi, channel turunan, RSSI, channel width, dan capabilities string.
-- Status izin, Wi-Fi, layanan lokasi, permintaan scan, dan hasil pembaruan scan.
-- Penolakan scan/throttling harus ditampilkan sebagai kegagalan; hasil lama tidak boleh dilabeli sebagai scan baru.
-- Ekspor JSON memakai Android document picker setelah konfirmasi; tidak meminta izin penyimpanan luas dan tidak mengirim data ke server.
-- Skema awal: `brd-wireless-scan` v1, status `android_scan_results_updated`, timestamp, model perangkat, API Android, dan daftar SSID/BSSID/capabilities/frekuensi/channel/RSSI/channel width/timestamp scan.
-- Android dapat mengirim broadcast pembaruan scan dari proses scan sistem/aplikasi lain; status paket menyatakan hasil diperbarui oleh Android, bukan mengklaim eksklusivitas pemicu scan.
-- Tidak ada pengiriman jaringan, backend, analytics, akun, atau penyimpanan jarak jauh.
+## Arsitektur realistis
+- Website statis: import JSON lokal, validasi bukti, rule audit deterministik, findings, laporan, rekomendasi, dan retest.
+- Companion APK Android: discovery pasif dan data yang memang diizinkan Android API/perangkat; ekspor JSON lokal setelah konfirmasi.
+- Tidak ada backend, upload, telemetry, API, atau layanan berbayar. Biaya wajib Rp0.
+- Browser statis tidak memiliki raw socket/monitor mode/packet injection universal. Jangan mengklaim kemampuan itu.
 
-## Batas interpretasi
-- Capabilities adalah informasi keamanan yang diiklankan access point; bukan bukti konfigurasi router lengkap atau jaminan keamanan.
-- BSSID/OUI tidak cukup untuk menyimpulkan model atau firmware router.
-- Hasil scan standar Android tidak membuktikan PMF efektif, tidak menyediakan monitor mode atau packet injection.
-- Model/firmware router harus diperoleh dari informasi yang diberikan pemilik atau sumber resmi yang dapat diverifikasi.
-- Tidak ada brute force, cracking password, deauthentication, spoofing, atau pengujian terhadap jaringan tanpa otorisasi.
+## Data discovery pasif
+Jika tersedia pada perangkat/OS: SSID, BSSID, RSSI, frekuensi, channel turunan, channel width, capabilities/security advertisement, timestamp, status izin, status scan, model perangkat, versi Android/API. Scan ditolak/throttled, data lama, hasil kosong, dan informasi yang tidak tersedia harus ditandai eksplisit. BSSID/OUI bukan bukti pasti model atau firmware.
 
-## Arsitektur biaya
-- Source Android native dan web lokal.
-- Tidak ada layanan/API berbayar, server tambahan, atau billing.
-- Integrasi awal memakai ekspor/impor file lokal.
+## Pemeriksaan nyata
+1. Security advertisement: identifikasi Open/WEP/WPA/WPA2/WPA3 berdasarkan capabilities yang terlihat; ini bukan audit konfigurasi router lengkap.
+2. Risiko konfigurasi: tandai jaringan terbuka/protokol lama hanya jika bukti mendukung.
+3. Radio quality: kanal, frekuensi, RSSI, dan potensi overlap sebagai indikator kualitas, bukan vulnerability.
+4. Inventaris dan perubahan: bandingkan SSID/BSSID/security/channel antar-scan; perubahan bukan otomatis rogue AP.
+5. Router review: periksa WPA mode, WPS, remote admin, firmware, guest isolation, dan kebijakan admin hanya dari data yang diberikan pemilik.
+6. Advisory/CVE: cocokkan model dan versi firmware yang dikonfirmasi pemilik dengan sumber resmi; jangan menebak dari OUI.
 
-## Verifikasi wajib
-- Build APK debug.
-- Uji izin dan hasil scan pada perangkat fisik, termasuk TECNO KJ5n.
-- Uji Wi-Fi mati, lokasi mati, izin ditolak, scan ditolak/throttled, hasil kosong, SSID tersembunyi, dan beberapa band.
-- Cocokkan data hasil scan dengan pengaturan router milik sendiri.
-- Jangan menandai dukungan fitur sebagai lulus sebelum bukti perangkat tersedia.
+## Standar temuan dan laporan
+Setiap run mencatat target/scope dan deklarasi otorisasi, waktu, versi tool/perangkat, metode, status completed/partial/blocked/failed, bukti mentah, rule ID, severity, confidence, keterbatasan, rekomendasi, dan langkah retest. Severity dan confidence harus terpisah. Jangan menyimpan password, PSK, OTP, token, atau payload pribadi.
+Skema evidence v2: schema, scan_id, created_at, device, authorization, scan_status, observations[], checks[], findings[], limitations[], tool_version. Setiap finding memiliki finding_id, rule_id, title, severity, confidence, status, evidence_refs, observed_at, method, impact, recommendation, retest_steps.
+Laporan lokal JSON/HTML/TXT memuat scope, waktu, metode, temuan, bukti tersanitasi, keterbatasan, rekomendasi, dan status retest.
+
+## Siklus perbaikan
+Baseline → temuan berbukti → rekomendasi spesifik → pemilik memperbaiki melalui admin router resmi → scan ulang dengan scope/metode sama → bandingkan. Status: fixed, unresolved, changed, inconclusive, not-retested. Jangan menyebut fixed tanpa bukti retest.
+
+## QA wajib
+Build APK debug; uji fisik TECNO KJ5n; uji izin ditolak, Wi-Fi/lokasi mati, throttling, hasil kosong, SSID tersembunyi, WPA2/WPA3/Open, berbagai band, JSON invalid/oversized, redaksi data, dan alur baseline-perbaikan-retest pada router lab milik sendiri. Fitur yang belum diuji berstatus planned/experimental, bukan pass.
