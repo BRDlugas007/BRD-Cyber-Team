@@ -45,9 +45,22 @@
     if (title) title.textContent = labels[language][page];
     document.title = labels[language][page] + " — BRD Cyber Team";
     const categoryLinks = document.querySelectorAll(".category-nav .category-link");
+    const selectedCategory = isToolCategory ? requested : "tools";
+    const groups = document.querySelectorAll(".page-view[data-page='tools'] .tool-group");
+    let visibleTools = 0;
+    groups.forEach((group) => {
+      const count = group.querySelectorAll(".tool-card").length;
+      const visible = selectedCategory === "tools" || group.id === selectedCategory;
+      group.hidden = !visible;
+      if (visible) visibleTools += count;
+      const countNode = group.querySelector("[data-group-count]");
+      if (countNode) countNode.textContent = count + " " + (language === "id" ? "TOOLS" : "TOOLS");
+    });
+    const catalogCount = document.getElementById("catalog-count");
+    if (catalogCount) catalogCount.textContent = visibleTools + " " + (language === "id" ? "TOOLS" : "TOOLS") + " · " + (selectedCategory === "tools" ? groups.length : 1) + " " + (language === "id" ? "KATEGORI" : "CATEGORY");
     categoryLinks.forEach((link) => {
       const target = link.getAttribute("href").replace(/^#/, "").toLowerCase();
-      const active = isToolCategory ? target === requested : page === "tools" && target === toolCategories[0];
+      const active = target === selectedCategory;
       link.classList.toggle("active", active);
       if (active) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
