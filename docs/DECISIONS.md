@@ -52,3 +52,6 @@ Log ini merangkum keputusan terkunci Dokumen Induk v1.1. Perubahan harus dicatat
 
 ## D-28 — A8d identitas BRD
 Nama resmi yang ditampilkan adalah BRD Cyber Team; nickname tampilan adalah lugaz_cyber_brd007. Aset brand aktif tetap bodas.svg yang sudah digunakan pada sidebar, header, dan favicon. Manifest serta metadata aplikasi menggunakan aset lokal dan palet A8a. Kandidat gambar mask yang pernah diunggah tidak dipakai karena arah desain sebelumnya membatalkan mask mascot. Tidak ada aset pengguna yang dihapus.
+
+
+- **D-29 — Penggantian aset maskot dengan logo (2026-12-24):** Atas instruksi pengguna, `bodas.svg` dihapus dari branch `cloudflare-preview`. Header desktop/mobile, favicon, hero visual, halaman Tentang, dan manifest menggunakan aset logo PNG yang sudah diunggah (`logo64.png` untuk ikon kecil dan `logo.png` untuk visual utama). Keputusan ini menggantikan D-28 mengenai aset Bodas sebagai brand aktif. Aset unggahan lain tidak dihapus.
