@@ -172,3 +172,14 @@ Fase I adalah workstream terpisah yang sudah memiliki Workspace v1; posisinya di
 - [ ] QA visual/runtime akhir pada Android dan desktop.
 
 Catatan: implementasi A8 selesai di branch `cloudflare-preview`. QA statis akhir 11/11 lolos; QA visual/runtime belum dapat dilakukan dari sesi ini karena browser pengguna tidak tersedia. Branch `main` dan production tidak disentuh.
+
+
+## Arah Pentest Tools berbasis bukti
+- [ ] P0 Audit/report framework: scope, authorization, run status, evidence, sanitized logs, severity/confidence, remediation, retest, local export.
+- [ ] P1 Wireless Auditor: discovery pasif, evidence package, findings engine, router review, report, retest.
+- [ ] P2 Host/service audit lab sendiri setelah local engine proof-of-capability.
+- [ ] P3 Web application security untuk staging sendiri, non-destruktif dan berizin.
+- [ ] P4 File triage dan digital forensics lokal.
+- [ ] P5 Upgrade URL, IOC, email, dan scam tools menjadi evidence-driven workflows.
+
+Gerbang: tool tidak boleh disebut scanner/pentest aktif jika hanya parsing, heuristik, atau link pencarian. Setiap modul wajib memiliki bukti run, log tersanitasi, test case, laporan, rekomendasi, dan retest. Detail: docs/PENTEST-TOOLS-MASTER-SPEC.md.
