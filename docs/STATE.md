@@ -213,3 +213,10 @@ Dokumen acuan: `docs/WIRELESS-AUDITOR-SPEC.md`, `docs/WIRELESS-AUDITOR-ROADMAP.m
 - [x] Wireless Auditor spec diperbarui untuk audit pasif dan konfigurasi berbasis bukti.
 - [ ] Scanner/pentest engine baru belum diimplementasikan atau diuji; menunggu proof-of-capability dan QA.
 - [ ] Animasi A8 belum terimplementasi/terverifikasi pada preview; pekerjaan UI terpisah.
+
+## Prioritas aktif diperbarui — SOCMINT (2026-12-24)
+- [x] Fokus Wi-Fi dihentikan sementara atas arahan pengguna; tidak dikerjakan pada prioritas aktif.
+- [x] Fokus baru ditetapkan pada informasi publik TikTok, Instagram, dan Facebook.
+- [x] Spesifikasi SOCMINT dibuat: public profile/content, evidence ledger, analisis lokal, cross-platform correlation berbasis bukti, report dan batas platform.
+- [ ] Collector otomatis/live belum tersedia dan tidak boleh diklaim sudah berjalan. API/platform access dan kuota harus diverifikasi sebelum integrasi.
+- [ ] Implementasi berikutnya dimulai dari S0 Case & Evidence Engine, lalu TikTok, Instagram, Facebook.
