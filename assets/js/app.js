@@ -923,7 +923,7 @@
     fpRenderEntities();
     fpRenderEvidence();
     const d=fpDict();
-    fpSetStatus(fpEvidenceStatus,(d.fpEntityBuildDone||"Entities updated")+": "+added+" "+(d.fpEntityAdded||"added")+", "+existing+" "+(d.fpEntityExisting||"already existed")+(invalid?" · "+invalid+" "+(d.fpEntityInvalid||"invalid skipped"):""));
+    fpEvidenceStatus.textContent=(d.fpEntityBuildDone||"Entities updated")+": "+added+" "+(d.fpEntityAdded||"added")+", "+existing+" "+(d.fpEntityExisting||"already existed")+(invalid?" · "+invalid+" "+(d.fpEntityInvalid||"invalid skipped"):"");
   });
   document.getElementById("fp-link-entities").addEventListener("click",()=>{
     try{fpRelations.createRelation(fpRelationSource.value,fpRelationTarget.value,document.getElementById("fp-relation-note").value);document.getElementById("fp-relation-note").value="";fpRenderEntities();}
