@@ -923,7 +923,10 @@
     fpTypes.forEach(type=>{const label=d["fp"+type.charAt(0).toUpperCase()+type.slice(1)+"Title"];lines.push(label+": "+fpNodes[type].input.value.trim());});
     lines.push("","EVIDENCE ("+fpEvidence.length+")");
     fpEvidence.forEach((item,index)=>lines.push("",(index+1)+". "+item.title,"URL: "+item.url,"Match: "+item.typeLabel,"Checked: "+item.time,"Notes: "+item.note));
-    lines.push("","ENTITIES");\n    fpIdentity.getEntities().forEach(entity=>lines.push(entity.id+" | "+entity.type+" | "+entity.value));\n    lines.push("","RELATIONS");\n    fpRelations.getRelations().forEach(relation=>lines.push(relation.sourceId+" -> "+relation.targetId+" | "+relation.note));
+    lines.push("","ENTITIES");
+    fpIdentity.getEntities().forEach(entity=>lines.push(entity.id+" | "+entity.type+" | "+entity.value));
+    lines.push("","RELATIONS");
+    fpRelations.getRelations().forEach(relation=>lines.push(relation.sourceId+" -> "+relation.targetId+" | "+relation.note));
     lines.push("","No automatic internet scan was performed. Search results are not exhaustive; matches do not prove identity or account ownership.");
     return lines.join("\n");
   }
