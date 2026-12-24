@@ -48,3 +48,7 @@ Log ini merangkum keputusan terkunci Dokumen Induk v1.1. Perubahan harus dicatat
 - BRD visual palette is restricted to: background #0A0E0C, card #0F1512, line #1D2A23, text #D7E4DC, muted #7F9488, green #4ADE80, amber #FFB020, and danger #FF5C6C.
 - Typography uses device/system fonts; headings and interface labels use ui-monospace. No external fonts, icon packs, or image dependencies are introduced.
 - Motion and detailed logo placement remain separate A8 tasks; this decision does not authorize replacing existing artwork with the uploaded mask images.
+
+
+## D-28 — A8d identitas BRD
+Nama resmi yang ditampilkan adalah BRD Cyber Team; nickname tampilan adalah lugaz_cyber_brd007. Aset brand aktif tetap bodas.svg yang sudah digunakan pada sidebar, header, dan favicon. Manifest serta metadata aplikasi menggunakan aset lokal dan palet A8a. Kandidat gambar mask yang pernah diunggah tidak dipakai karena arah desain sebelumnya membatalkan mask mascot. Tidak ada aset pengguna yang dihapus.
