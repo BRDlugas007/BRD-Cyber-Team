@@ -796,7 +796,9 @@
   qrRunForBridge.addEventListener("click",()=>window.setTimeout(updateQrBridge,0));
 
   // Phase I: local-first Digital Footprint Workspace. No network calls are made here.
-  const fpEvidence=[];\n  const fpIdentity=window.IdentityAnalyzer;\n  const fpRelations=window.EvidenceRelations;
+  const fpEvidence=[];
+  const fpIdentity=window.IdentityAnalyzer;
+  const fpRelations=window.EvidenceRelations;
   const fpTypes=["phone","email","username","name"];
   const fpNodes={};
   fpTypes.forEach(type=>{fpNodes[type]={input:document.getElementById("fp-"+type),status:document.getElementById("fp-"+type+"-status"),links:document.getElementById("fp-"+type+"-links"),button:document.getElementById("fp-"+type+"-prepare")};});
@@ -858,7 +860,8 @@
   }
   fpTypes.forEach(type=>fpNodes[type].button.addEventListener("click",()=>fpPrepare(type)));
   const fpEvidenceTitle=document.getElementById("fp-evidence-title"),fpEvidenceUrl=document.getElementById("fp-evidence-url"),fpEvidenceType=document.getElementById("fp-evidence-type"),fpEvidenceNote=document.getElementById("fp-evidence-note");
-  const fpEvidenceList=document.getElementById("fp-evidence-list"),fpEvidenceStatus=document.getElementById("fp-evidence-status");\n  const fpEntityList=document.getElementById("fp-entity-list"),fpRelationList=document.getElementById("fp-relation-list");\n  const fpEvidenceEntity=document.getElementById("fp-evidence-entity"),fpRelationSource=document.getElementById("fp-relation-source"),fpRelationTarget=document.getElementById("fp-relation-target");
+  const fpEvidenceList=document.getElementById("fp-evidence-list"),fpEvidenceStatus=document.getElementById("fp-evidence-status");\n  const fpEntityList=document.getElementById("fp-entity-list"),fpRelationList=document.getElementById("fp-relation-list");
+  const fpEvidenceEntity=document.getElementById("fp-evidence-entity"),fpRelationSource=document.getElementById("fp-relation-source"),fpRelationTarget=document.getElementById("fp-relation-target");
   function fpLocalDate(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")+" "+[String(d.getHours()).padStart(2,"0"),String(d.getMinutes()).padStart(2,"0")].join(":");}
   function fpRenderEvidence(){
     fpEvidenceList.replaceChildren();const d=fpDict();
@@ -875,7 +878,8 @@
       const link=document.createElement("a");link.href=item.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent=item.url;
       const meta=document.createElement("small");meta.textContent=item.time;
       top.append(title,badge);card.append(top,link,meta);
-      if(item.entityId){const entity=fpIdentity.getEntity(item.entityId);if(entity){const parent=document.createElement("small");parent.textContent=(d.fpEvidenceEntity||"Entity")+": "+entity.type+" — "+entity.value;card.appendChild(parent);}}\n      if(item.note){const note=document.createElement("p");note.textContent=item.note;card.appendChild(note);}
+      if(item.entityId){const entity=fpIdentity.getEntity(item.entityId);if(entity){const parent=document.createElement("small");parent.textContent=(d.fpEvidenceEntity||"Entity")+": "+entity.type+" — "+entity.value;card.appendChild(parent);}}
+      if(item.note){const note=document.createElement("p");note.textContent=item.note;card.appendChild(note);}
       fpEvidenceList.appendChild(card);
     });
     fpEvidenceStatus.textContent=d.fpEvidenceCount+" "+total;
@@ -919,7 +923,8 @@
     fpTypes.forEach(type=>{const label=d["fp"+type.charAt(0).toUpperCase()+type.slice(1)+"Title"];lines.push(label+": "+fpNodes[type].input.value.trim());});
     lines.push("","EVIDENCE ("+fpEvidence.length+")");
     fpEvidence.forEach((item,index)=>lines.push("",(index+1)+". "+item.title,"URL: "+item.url,"Match: "+item.typeLabel,"Checked: "+item.time,"Notes: "+item.note));
-    lines.push("","ENTITIES");\n    fpIdentity.getEntities().forEach(entity=>lines.push(entity.id+" | "+entity.type+" | "+entity.value));\n    lines.push("","RELATIONS");\n    fpRelations.getRelations().forEach(relation=>lines.push(relation.sourceId+" -> "+relation.targetId+" | "+relation.note));\n    lines.push("","No automatic internet scan was performed. Search results are not exhaustive; matches do not prove identity or account ownership.");
+    lines.push("","ENTITIES");\n    fpIdentity.getEntities().forEach(entity=>lines.push(entity.id+" | "+entity.type+" | "+entity.value));\n    lines.push("","RELATIONS");\n    fpRelations.getRelations().forEach(relation=>lines.push(relation.sourceId+" -> "+relation.targetId+" | "+relation.note));
+    lines.push("","No automatic internet scan was performed. Search results are not exhaustive; matches do not prove identity or account ownership.");
     return lines.join("\n");
   }
   document.getElementById("fp-export").addEventListener("click",()=>{
@@ -938,7 +943,8 @@
     fpEvidence.length=0;fpIdentity.clear();fpRelations.clear();fpEvidenceTitle.value="";fpEvidenceUrl.value="";fpEvidenceNote.value="";document.getElementById("fp-relation-note").value="";fpRenderEntities();fpRenderEvidence();
   });
 
-  fpRenderEntities();\n  document.getElementById("language-toggle").addEventListener("click", () => {
+  fpRenderEntities();
+  document.getElementById("language-toggle").addEventListener("click", () => {
     language = language === "id" ? "en" : "id";
     translate();
   });
