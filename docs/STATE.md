@@ -229,3 +229,5 @@ Dokumen acuan: `docs/WIRELESS-AUDITOR-SPEC.md`, `docs/WIRELESS-AUDITOR-ROADMAP.m
 - Export TXT mencakup entitas/relasi; export JSON mencakup input, entitas, relasi, dan evidence. Reset membersihkan semuanya.
 - Confidence numerik dan status verifikasi belum diimplementasikan; tidak ada skor otomatis atau klaim verified.
 - Static QA dan runtime QA harus dicatat terpisah sebelum tahap dinyatakan selesai.
+
+- Static QA Tahap 2 (2026-12-24): sintaks `app.js`, `strings.js`, `identity.js`, dan `evidence-relations.js` valid; ID HTML tidak duplikat; seluruh key `data-i18n` memiliki pasangan kamus; script lokal dimuat dalam urutan modul → app; tidak ada script/link eksternal baru. Ini bukan runtime QA.
