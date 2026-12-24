@@ -205,3 +205,11 @@ Dokumen acuan: `docs/WIRELESS-AUDITOR-SPEC.md`, `docs/WIRELESS-AUDITOR-ROADMAP.m
 - [x] Katalog berisi 12 kartu tools dan 6 rute halaman.
 - [ ] QA visual/runtime Android dan desktop belum dijalankan. Koneksi browser pengguna tidak tersedia pada sesi ini; tidak menyatakan QA perangkat lulus.
 - [x] Semua perubahan tetap pada `cloudflare-preview`; `main` tidak disentuh.
+
+
+## Arah Pentest Tools (2026-12-24)
+- [x] Kebutuhan pengguna dicatat: tools harus menghasilkan pemeriksaan teknis nyata, bukan sekadar tautan pencarian.
+- [x] Master specification Pentest Tools dibuat dengan standar bukti, log tersanitasi, severity/confidence, laporan, remediasi, retest, scope, dan otorisasi.
+- [x] Wireless Auditor spec diperbarui untuk audit pasif dan konfigurasi berbasis bukti.
+- [ ] Scanner/pentest engine baru belum diimplementasikan atau diuji; menunggu proof-of-capability dan QA.
+- [ ] Animasi A8 belum terimplementasi/terverifikasi pada preview; pekerjaan UI terpisah.
