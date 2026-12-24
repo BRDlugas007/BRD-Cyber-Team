@@ -277,3 +277,7 @@ Research findings:
 - Common Crawl data is free to access, but processing large crawl data is not a practical first-stage mobile feature and must not be described as a live people-search engine.
 
 **Important:** This specification records a realistic product plan, not a claim that any automated scan, dataset integration, or runtime test has already been implemented.
+
+
+## 10. SOCMINT platform scope
+Untuk analisis konten publik TikTok, Instagram, dan Facebook, gunakan spesifikasi khusus `docs/SOCMINT-MASTER-SPEC.md`. Dokumen itu menjadi acuan modul public profile/content, evidence, cross-platform correlation, dan batas platform. Footprint identity inputs tetap mengikuti batas privasi pada dokumen ini.
