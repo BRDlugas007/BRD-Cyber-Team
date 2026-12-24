@@ -189,3 +189,12 @@ Dokumen acuan: `docs/WIRELESS-AUDITOR-SPEC.md`, `docs/WIRELESS-AUDITOR-ROADMAP.m
 - [x] Status aktif dan aria-current disinkronkan; navigasi kategori dapat digulir pada layar kecil.
 - [x] Label filter tersedia dalam bahasa Indonesia dan Inggris.
 - [ ] QA visual/runtime Android dan desktop belum dilakukan.
+
+
+## A8d — Identitas dan aset brand — 2026-12-24
+- [x] Nama resmi BRD Cyber Team dan nickname lugaz_cyber_brd007 ditampilkan konsisten pada antarmuka.
+- [x] Aset identitas yang sudah dipakai di sidebar/header dipertahankan: assets/img/bodas.svg; favicon SVG memakai aset yang sama.
+- [x] Metadata author, application-name, Open Graph, dan theme-color diselaraskan dengan palet A8a.
+- [x] Web app manifest ditambahkan dengan nama BRD Cyber Team dan ikon SVG lokal.
+- [x] Tidak menggunakan kandidat gambar mask yang sebelumnya dibatalkan; tidak menghapus aset unggahan.
+- [ ] Pemeriksaan tampilan visual runtime pada Android/desktop masih menunggu QA perangkat.
