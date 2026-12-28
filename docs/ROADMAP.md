@@ -268,3 +268,13 @@ Bagian ini mencatat hasil pencocokan spesifikasi terhadap kode yang benar-benar 
 - `cloudflare-preview` adalah branch kerja dan sumber status aktif.
 - `main` tidak diubah. Perbedaan isi kedua branch dicatat secara eksplisit; sinkronisasi ke `main` memerlukan persetujuan terpisah.
 - README dan STATE pada branch ini harus menyebutkan struktur serta status yang sama dengan roadmap. Perubahan status selanjutnya wajib diperbarui pada ketiga dokumen tersebut.
+
+
+## Fase B — JWT Active Auditor — 2026-12-29
+- [x] Kerangka UI JWT ditingkatkan dengan terminal logging, progress indicator, visualisasi Header.Payload.Signature, dan report/remediation actions.
+- [x] Logika klaim tidak menghasilkan skor keamanan berdasarkan jumlah claim. `exp`, `nbf`, dan `iat` diperiksa sebagai NumericDate; `iss`, `sub`, dan `aud` dilaporkan sebagai konteks, bukan dianggap valid tanpa policy pembanding.
+- [x] Web Crypto signature verification ditambahkan untuk HS256/384/512, RS256/384/512, PS256/384/512, ES256/384/512 jika pengguna menyediakan HMAC secret atau public JWK yang sesuai.
+- [x] Status `not_verified` dipertahankan saat key tidak tersedia; `alg=none`, signature mismatch, claim waktu kritis, dan header kritis yang tidak didukung ditampilkan sebagai temuan.
+- [x] Copy Fix memberikan contoh validasi server-side memakai `jose`, dengan placeholder issuer/audience dan algoritma yang harus disetel sesuai konfigurasi tepercaya server.
+- [ ] Pengujian test vector positif/negatif untuk tiap keluarga algoritma, malformed token, input panjang, Unicode, serta kompatibilitas browser belum dijalankan.
+- [ ] QA runtime Android Chrome dan desktop belum dijalankan. Implementasi belum boleh dinyatakan selesai/siap produksi sebelum gerbang QA tersebut lulus.
