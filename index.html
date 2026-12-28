@@ -24,6 +24,7 @@
   <script src="./modules/evidence-relations.js" defer></script>
   <script src="./modules/threat-intel.js" defer></script>
   <script src="./modules/sensitive-gate.js" defer></script>
+  <script src="./modules/oauth-url-inspector.js" defer></script>
   <script src="./assets/js/app.js" defer></script>
 </head>
 <body>
@@ -411,6 +412,15 @@
     <div class="account-audit-actions"><button class="button button-primary" id="brd-evidence-analyze" type="button">Analisis indikator</button><button class="button" id="brd-evidence-clear" type="button">Bersihkan</button><button class="button" id="brd-evidence-export" type="button">Ekspor laporan JSON</button></div>
     <div class="account-audit-result" id="brd-evidence-results" aria-live="polite"><p>Belum ada analisis. Masukkan catatan yang sudah disanitasi.</p></div>
     <p class="account-audit-footnote">Hasil berbasis pola teks, bukan konfirmasi kompromi. Verifikasi setiap temuan dengan log resmi, pemilik akun, dan penyedia layanan.</p>
+  </section>
+  <section class="account-audit-workspace" aria-labelledby="brd-oauth-title">
+    <div class="account-audit-head"><div><span class="panel-index">08 / OAUTH URL DEFENSIVE INSPECTOR</span><h2 id="brd-oauth-title">OAuth Redirect & URL Inspector</h2><p>Periksa struktur URL authorization/callback secara lokal. Tool tidak membuka URL, mengirim request, membaca cookie, atau memvalidasi token.</p></div><span class="run-panel-state">LOCAL CHECK</span></div>
+    <div class="account-audit-warning">Jangan tempel URL yang memuat token, kode otorisasi, OTP, atau rahasia aktif. Jika ada parameter sensitif, tool hanya menandai nama parameternya dan tidak menampilkan nilainya.</div>
+    <label class="brd-evidence-label" for="brd-oauth-url">URL untuk diperiksa</label>
+    <textarea id="brd-oauth-url" class="brd-evidence-input" rows="4" spellcheck="false" autocomplete="off" placeholder="https://auth.example.test/authorize?client_id=demo&amp;redirect_uri=https%3A%2F%2Fapp.example.test%2Fcallback&amp;response_type=code&amp;state=sample&amp;code_challenge=sample&amp;code_challenge_method=S256"></textarea>
+    <div class="account-audit-actions"><button class="button button-primary" id="brd-oauth-analyze" type="button">Periksa URL</button><button class="button" id="brd-oauth-clear" type="button">Bersihkan</button><button class="button" id="brd-oauth-export" type="button">Ekspor laporan JSON</button></div>
+    <div class="account-audit-result" id="brd-oauth-result" aria-live="polite"><p>Belum ada pemeriksaan.</p></div>
+    <p class="account-audit-footnote">Pemeriksaan statis tidak membuktikan konfigurasi OAuth aman. Validasi redirect allowlist, state, PKCE, dan aturan callback tetap harus dilakukan pada konfigurasi aplikasi/server yang berwenang.</p>
   </section>
   <div class="account-audit-actions"><button class="button button-primary" id="brd-sim-export" type="button">Ekspor laporan simulasi JSON</button><button class="button" id="brd-sim-reset-all" type="button">Reset seluruh lab</button></div>
   <div class="account-audit-result" id="brd-sim-summary" aria-live="polite">Belum ada skenario dijalankan.</div>
