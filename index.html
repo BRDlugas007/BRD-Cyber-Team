@@ -41,6 +41,7 @@
         <a href="#learn" data-route="learn"><span class="nav-icon">▤</span><span data-i18n="learn">Belajar</span></a>
         <a href="#analysis" data-route="analysis"><span class="nav-icon">⌁</span><span data-i18n="analysis">Analisis</span></a>
         <a href="#account-audit" data-route="account-audit"><span class="nav-icon">⛨</span><span>Account Audit</span><span class="nav-count">LOCKED</span></a>
+        <a href="#account-defense" data-route="account-defense"><span class="nav-icon">⌑</span><span>Account Defense Lab</span><span class="nav-count">LOCKED</span></a>
         <a href="#footprint" data-route="footprint"><span class="nav-icon">◎</span><span data-i18n="footprintNav">Footprint</span><span class="nav-count">BETA</span></a>
       </nav>
       <div class="sidebar-label second-label" data-i18n="aboutLabel">TENTANG</div>
@@ -369,6 +370,36 @@
         </section>
 
         
+<section class="page-view" data-page="account-defense">
+  <div class="page-intro"><div class="eyebrow"><span class="eyebrow-line"></span><span>BRD / RESTRICTED LAB</span></div><h1>Account <em>Defense Lab.</em></h1><p>Lab defensif untuk mengenali risiko pengambilalihan akun. Semua analisis berjalan lokal; tidak mengumpulkan password, OTP, cookie, token, atau data login.</p></div>
+  <section class="account-audit-workspace">
+    <div class="account-audit-head"><div><span class="panel-index">01 / OAUTH INSPECTOR</span><h2>OAuth Redirect Inspector</h2><p>Urai URL otorisasi/redirect dan tandai parameter yang perlu ditinjau. Ini pemeriksaan struktur, bukan validasi server OAuth.</p></div></div>
+    <div class="fp-field"><label for="brd-oauth-url">URL OAuth / redirect</label><textarea id="brd-oauth-url" rows="3" placeholder="https://service.example/oauth/authorize?..."></textarea></div>
+    <div class="account-audit-actions"><button class="button button-primary" id="brd-oauth-run" type="button">Analisis URL</button><button class="button" id="brd-oauth-clear" type="button">Bersihkan</button></div>
+    <div class="account-audit-result" id="brd-oauth-result" aria-live="polite">Masukkan URL untuk memeriksa host, skema, redirect_uri, state, dan indikator risiko.</div>
+    <div class="account-audit-warning">Jangan tempel URL yang berisi authorization code, access token, refresh token, atau parameter rahasia. Hapus nilainya terlebih dahulu.</div>
+  </section>
+  <section class="account-audit-workspace">
+    <div class="account-audit-head"><div><span class="panel-index">02 / SESSION INCIDENT CHECK</span><h2>Session Compromise Response</h2><p>Checklist tindakan jika sesi akun diduga diambil alih. Tidak membaca atau meminta cookie/session token.</p></div></div>
+    <div class="account-audit-fields" id="brd-session-fields">
+      <label class="account-audit-field"><span><strong>Keluar dari semua sesi</strong><small>Gunakan menu keamanan resmi platform.</small></span><select data-session="logout"><option value="unknown">Belum dilakukan</option><option value="yes">Sudah dilakukan</option></select></label>
+      <label class="account-audit-field"><span><strong>Ganti password dari perangkat tepercaya</strong><small>Gunakan password unik; jangan gunakan tautan dari pesan mencurigakan.</small></span><select data-session="password"><option value="unknown">Belum dilakukan</option><option value="yes">Sudah dilakukan</option></select></label>
+      <label class="account-audit-field"><span><strong>Cabut aplikasi / sesi pihak ketiga tak dikenal</strong><small>Tinjau daftar aplikasi yang terhubung di pengaturan resmi.</small></span><select data-session="apps"><option value="unknown">Belum dilakukan</option><option value="yes">Sudah dilakukan</option></select></label>
+      <label class="account-audit-field"><span><strong>Amankan email dan nomor pemulihan</strong><small>Pastikan hanya pemilik yang menguasai kanal pemulihan.</small></span><select data-session="recovery"><option value="unknown">Belum dilakukan</option><option value="yes">Sudah dilakukan</option></select></label>
+      <label class="account-audit-field"><span><strong>Aktifkan 2FA / passkey</strong><small>Utamakan metode tahan phishing jika tersedia.</small></span><select data-session="mfa"><option value="unknown">Belum dilakukan</option><option value="yes">Sudah dilakukan</option></select></label>
+      <label class="account-audit-field"><span><strong>Periksa aktivitas login dan perangkat</strong><small>Simpan bukti aktivitas asing tanpa membagikan kode rahasia.</small></span><select data-session="activity"><option value="unknown">Belum dilakukan</option><option value="yes">Sudah dilakukan</option></select></label>
+    </div>
+    <div class="account-audit-actions"><button class="button button-primary" id="brd-session-report" type="button">Buat laporan insiden</button><button class="button" id="brd-session-reset" type="button">Reset</button></div>
+    <div class="account-audit-result" id="brd-session-result" aria-live="polite">Checklist belum dijalankan.</div>
+  </section>
+  <section class="account-audit-workspace">
+    <div class="account-audit-head"><div><span class="panel-index">03 / PHISHING INDICATORS</span><h2>Login Link Safety Check</h2><p>Periksa alamat login sebelum dibuka. Tool tidak mengunjungi situs, mengikuti redirect, atau memeriksa reputasi domain.</p></div></div>
+    <div class="fp-field"><label for="brd-login-url">URL yang ingin diperiksa</label><input id="brd-login-url" type="url" placeholder="https://example.com/login"></div>
+    <div class="account-audit-actions"><button class="button button-primary" id="brd-login-run" type="button">Periksa indikator</button><button class="button" id="brd-login-clear" type="button">Bersihkan</button></div>
+    <div class="account-audit-result" id="brd-login-result" aria-live="polite">Belum ada pemeriksaan.</div>
+  </section>
+  <p class="account-audit-footnote">Batasan: seluruh hasil adalah indikator heuristik lokal. Tidak ada pengujian eksploit, phishing aktif, pencurian sesi, pemrosesan kredensial, atau koneksi ke akun media sosial.</p>
+</section>
 <section class="page-view" data-page="account-audit">
 <div class="page-intro"><div class="eyebrow"><span class="eyebrow-line"></span><span>BRD / RESTRICTED SECURITY</span></div><h1>Account <em>Security Audit.</em></h1><p>Audit defensif untuk mengevaluasi pengamanan akun milikmu. Semua jawaban diproses lokal di browser; jangan masukkan password, kode OTP, cookie, atau token.</p></div>
 <section class="account-audit-workspace" aria-labelledby="account-audit-title">
