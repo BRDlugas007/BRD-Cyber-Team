@@ -238,3 +238,33 @@ Batas: KEV adalah katalog CVE yang diketahui dieksploitasi, bukan scanner aset. 
 - [x] L3 Password gate hanya pada halaman Account Audit; Footprint tidak lagi dikunci.
 - [ ] L4 Runtime QA Android Chrome/desktop.
 - [ ] L5 Evaluasi Cloudflare Access/server-side authentication jika perlu pembatasan publik yang sungguh-sungguh.
+
+
+## Audit konsistensi PDF Active dan repository — 2026-12-29
+
+Bagian ini mencatat hasil pencocokan spesifikasi terhadap kode yang benar-benar ditemukan. Status **implemented** hanya berarti kode/komponen ditemukan; status tersebut tidak otomatis berarti runtime QA lulus.
+
+| Butir spesifikasi | Bukti pada branch `cloudflare-preview` | Status yang benar |
+|---|---|---|
+| JWT Auditor | `index.html` dan `assets/js/app.js` menyediakan decoder header/payload dan pembacaan klaim waktu. Kode menyatakan signature tidak diverifikasi. | **Partial** — JWT Decoder tersedia; signature/issuer/audience verification bukan bagian implementasi. |
+| HTTP Security Header Scanner | Tidak ditemukan modul atau UI scanner yang mengambil dan menganalisis response security headers target pada pemeriksaan ini. | **Not implemented / gap**. |
+| EXIF Analyzer | UI dan parser EXIF JPEG ada di `index.html` / `assets/js/app.js`. | **Implemented**; cakupan tag terbatas dan GPS belum terkonfirmasi pada QA tercatat. |
+| Metadata Scrubber | Metadata Cleaner menggambar ulang JPEG/PNG/WebP via Canvas. | **Implemented with limitations**; tidak menjamin seluruh metadata/profil/animasi terhapus atau dipertahankan. |
+| Terminal logging dan progress/scan animation | Belum ada bukti runtime yang diverifikasi dalam audit repository ini untuk seluruh perilaku yang diminta PDF. | **Unverified**; jangan menandai selesai hanya dari inspeksi nama/markup. |
+| Laporan perbaikan Nginx/Apache | Belum diverifikasi sebagai output yang benar-benar tersedia dan diuji pada implementasi aktif. | **Unverified / gap**. |
+| QA runtime | QA Engine D1–D5 berupa aset statis; hasil browser harus dicatat dari eksekusi aktual. | **Pending sesuai hasil uji**, bukan otomatis pass. |
+
+### Aturan pencatatan status
+
+- `Implemented`: kode yang relevan ditemukan dan terhubung pada UI/aplikasi.
+- `Partial`: hanya sebagian dari kemampuan yang diminta tersedia.
+- `Unverified`: kode atau perilaku belum dibuktikan cukup; jangan klaim lulus.
+- `Not implemented / gap`: implementasi yang diminta belum ditemukan.
+- `QA passed`: hanya boleh dipakai setelah test case, browser/perangkat, hasil aktual, dan tanggal uji dicatat.
+
+### Sinkronisasi branch dan dokumentasi
+
+- Repository terverifikasi **public** pada metadata GitHub tanggal 2026-12-29.
+- `cloudflare-preview` adalah branch kerja dan sumber status aktif.
+- `main` tidak diubah. Perbedaan isi kedua branch dicatat secara eksplisit; sinkronisasi ke `main` memerlukan persetujuan terpisah.
+- README dan STATE pada branch ini harus menyebutkan struktur serta status yang sama dengan roadmap. Perubahan status selanjutnya wajib diperbarui pada ketiga dokumen tersebut.
