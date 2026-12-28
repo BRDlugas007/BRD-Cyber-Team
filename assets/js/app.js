@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const pages = ["home", "tools", "learn", "analysis", "footprint", "about"];
+  const pages = ["home", "tools", "learn", "analysis", "account-audit", "footprint", "about"];
   const toolCategories = ["encoding-token", "password-crypto", "qr-intelligence", "image-privacy", "threat-analysis"];
   const labels = {id:{home:"Beranda",tools:"Tools",learn:"Belajar",analysis:"Analisis",footprint:"Footprint",about:"Tentang BRD"},en:{home:"Home",tools:"Tools",learn:"Learn",analysis:"Analysis",footprint:"Footprint",about:"About BRD"}};
   let language = "id";
@@ -28,8 +28,8 @@
 
   function updateRoute() {
     const requested = location.hash.replace(/^#/, "").toLowerCase();
-    if (requested === "footprint" && window.BRDSensitiveGate && !window.BRDSensitiveGate.isUnlocked()) {
-      window.BRDSensitiveGate.show("footprint");
+    if (requested === "account-audit" && window.BRDSensitiveGate && !window.BRDSensitiveGate.isUnlocked()) {
+      window.BRDSensitiveGate.show("account-audit");
       history.replaceState(null, "", location.pathname + location.search + "#home");
       return;
     }
@@ -962,6 +962,14 @@
     fpTypes.forEach(type=>{fpNodes[type].input.value="";fpNodes[type].links.replaceChildren();fpSetStatus(fpNodes[type].status,"fpIdle");});
     fpEvidence.length=0;fpIdentity.clear();fpRelations.clear();fpEvidenceTitle.value="";fpEvidenceUrl.value="";fpEvidenceNote.value="";document.getElementById("fp-relation-note").value="";fpRenderEntities();fpRenderEvidence();
   });
+
+  const auditFields=document.getElementById("account-audit-fields"), auditResult=document.getElementById("account-audit-result");
+  const auditLabels={mfa:"Aktifkan 2FA, utamakan aplikasi autentikator atau passkey.",unique:"Ganti password yang dipakai ulang dengan password unik dari password manager.",sessions:"Periksa sesi aktif, keluarkan perangkat tak dikenal, lalu ganti password jika ada aktivitas asing.",recovery:"Amankan email pemulihan dan pastikan nomor masih dikuasai.",apps:"Cabut izin aplikasi yang tidak dikenal atau tidak lagi digunakan.",passkey:"Pertimbangkan passkey atau metode tahan phishing jika tersedia.",codes:"Buat kode pemulihan dan simpan offline; jangan kirim ke siapa pun.",device:"Perbarui sistem/aplikasi, aktifkan kunci layar, dan hapus aplikasi yang tidak dipercaya."};
+  let lastAudit=null;
+  function collectAudit(){const answers={};auditFields.querySelectorAll("select[data-audit]").forEach(s=>answers[s.dataset.audit]=s.value);return answers;}
+  document.getElementById("account-audit-run").addEventListener("click",()=>{const answers=collectAudit(),items=Object.entries(answers),weak=items.filter(x=>x[1]==="no"),unknown=items.filter(x=>x[1]==="unknown"),score=Math.round(((items.length-weak.length-unknown.length*.5)/items.length)*100),level=score>=85&&!weak.length&&!unknown.length?"Checklist kuat":score>=60?"Perlu perbaikan":"Risiko checklist tinggi";lastAudit={schema:"brd-account-security-audit/v1",generatedAt:new Date().toISOString(),answers,score,level,limitations:"Self-assessment only. No account login, credential collection, platform API access, or remote verification."};auditResult.replaceChildren();const summary=document.createElement("div");summary.className="account-audit-summary";const n=document.createElement("strong");n.textContent=score+"/100";const l=document.createElement("span");l.textContent=level;summary.append(n,l);auditResult.append(summary);const p=document.createElement("p");p.textContent=weak.length+" area perlu tindakan · "+unknown.length+" belum diverifikasi.";auditResult.append(p);const ul=document.createElement("ul");items.forEach(([key,value])=>{if(value==="yes")return;const li=document.createElement("li");const b=document.createElement("strong");b.textContent=key.toUpperCase()+": ";li.append(b,document.createTextNode(value==="no"?auditLabels[key]:"Periksa pengaturan ini sebelum menganggap akun terlindungi."));ul.append(li);});if(!ul.children.length){const li=document.createElement("li");li.textContent="Semua item checklist ditandai selesai. Tetap waspada terhadap phishing dan tinjau aktivitas akun berkala.";ul.append(li);}auditResult.append(ul);});
+  document.getElementById("account-audit-reset").addEventListener("click",()=>{auditFields.querySelectorAll("select").forEach(s=>s.value="unknown");lastAudit=null;auditResult.textContent="Jawaban direset.";});
+  document.getElementById("account-audit-export").addEventListener("click",()=>{if(!lastAudit){auditResult.textContent="Jalankan audit sebelum mengekspor laporan.";return;}const blob=new Blob([JSON.stringify(lastAudit,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="brd-account-security-audit.json";document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);});
 
   fpRenderEntities();
   document.getElementById("language-toggle").addEventListener("click", () => {
