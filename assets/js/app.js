@@ -2,7 +2,7 @@
   "use strict";
   const pages = ["home", "tools", "learn", "analysis", "account-audit", "footprint", "about"];
   const toolCategories = ["encoding-token", "password-crypto", "qr-intelligence", "image-privacy", "threat-analysis"];
-  const labels = {id:{home:"Beranda",tools:"Tools",learn:"Belajar",analysis:"Analisis",footprint:"Footprint",about:"Tentang BRD"},en:{home:"Home",tools:"Tools",learn:"Learn",analysis:"Analysis",footprint:"Footprint",about:"About BRD"}};
+  const labels = {id:{home:"Beranda",tools:"Tools",learn:"Belajar",analysis:"Analisis","account-audit":"Account Audit",footprint:"Footprint",about:"Tentang BRD"},en:{home:"Home",tools:"Tools",learn:"Learn",analysis:"Analysis","account-audit":"Account Audit",footprint:"Footprint",about:"About BRD"}};
   let language = "id";
 
   function translate() {
