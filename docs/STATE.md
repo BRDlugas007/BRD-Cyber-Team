@@ -284,3 +284,16 @@ Audit dilakukan terhadap metadata GitHub, daftar branch, Git tree, `README.md`, 
   - Kehadiran QA Engine statis atau kode implementasi bukan bukti QA runtime/browser lulus.
 - Ketentuan dokumentasi lintas branch: dokumen aktif pada `cloudflare-preview` menjadi sumber status kerja. `main` belum disinkronkan karena aturan proyek melarang perubahan `main` tanpa persetujuan eksplisit. Ini dicatat sebagai perbedaan branch yang disengaja, bukan sinkronisasi penuh.
 - Batas audit: ini pemeriksaan repository/kode statis melalui GitHub; bukan uji runtime browser, desktop, Android, atau deployment baru.
+
+
+## JWT Active Auditor — implementasi awal — 2026-12-29
+- [x] Panel BRD-002 ditingkatkan dari decoder statis menjadi alur audit aktif dengan terminal log berurutan, progress, visualisasi segmen, findings, Copy Report, dan Copy Fix.
+- [x] Modul terpisah `modules/jwt-auditor.js`; pemrosesan token tetap client-side dan tidak menambahkan request jaringan atau penyimpanan.
+- [x] Pemeriksaan struktur compact JWS, Base64URL/UTF-8, algoritma `none`, allowlist algoritma lokal, header kritis yang tidak didukung, serta klaim waktu `exp`, `nbf`, dan `iat`.
+- [x] Verifikasi signature Web Crypto tersedia untuk HS256/384/512 (secret yang dimasukkan pengguna), RS256/384/512, PS256/384/512, dan ES256/384/512 (public JWK). Kunci tidak dikirim atau disimpan.
+- [x] Tanpa kunci yang sesuai, status signature secara eksplisit `not_verified`; panjang signature saja tidak pernah dianggap verifikasi.
+- [x] Tidak melakukan brute-force/wordlist secret. Peringatan HMAC di bawah 32 UTF-8 byte hanya heuristik panjang, bukan deteksi secret lemah.
+- [x] Tidak memberi skor keamanan numerik. Kehadiran `iss`, `sub`, atau `aud` tidak dianggap validasi nilai; pembandingan issuer/audience tetap harus dilakukan terhadap konfigurasi tepercaya di server.
+- [x] Output findings dan log menggunakan DOM nodes/textContent; tidak merender nilai token melalui innerHTML. Progress menggunakan elemen native `progress` agar tidak memerlukan inline style.
+- [ ] Static syntax check menyeluruh, test vector kriptografi lintas algoritma, serta runtime QA Android Chrome/desktop belum dicatat lulus.
+- [!] Gunakan hanya token uji non-rahasia. Jangan memasukkan access/refresh token produksi atau secret produksi ke tool browser.
