@@ -223,3 +223,10 @@ Status: implementasi awal; belum dinyatakan final sampai QA dilakukan.
 - [ ] J3 Tambah feed advisori tambahan hanya setelah endpoint publik, lisensi, CORS, freshness, dan Rp0 diverifikasi.
 
 Batas: KEV adalah katalog CVE yang diketahui dieksploitasi, bukan scanner aset. Tidak boleh menyimpulkan perangkat/situs tertentu rentan tanpa pemeriksaan versi dan konfigurasi aset yang memang berada dalam scope pengguna.
+
+
+## Fase K — Sensitive Workspace Gate
+- [x] K1 Kunci halaman Footprint dengan sandi; halaman umum tetap terbuka.
+- [x] K2 Sesi akses tab dan tombol kunci manual.
+- [ ] K3 Uji alur akses/salah sandi/lock pada Android Chrome dan desktop.
+- [ ] K4 Jika perlindungan data sungguhan dibutuhkan, pindahkan kontrol akses ke lapisan server/Cloudflare Access; jangan mengandalkan gate JavaScript.
