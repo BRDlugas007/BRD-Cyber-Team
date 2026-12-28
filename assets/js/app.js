@@ -28,6 +28,12 @@
 
   function updateRoute() {
     const requested = location.hash.replace(/^#/, "").toLowerCase();
+    if (requested === "footprint" && window.BRDSensitiveGate && !window.BRDSensitiveGate.isUnlocked()) {
+      window.BRDSensitiveGate.show("footprint");
+      history.replaceState(null, "", location.pathname + location.search + "#home");
+      return;
+    }
+    if (window.BRDSensitiveGate) window.BRDSensitiveGate.syncButton();
     const isToolCategory = toolCategories.includes(requested);
     const page = pages.includes(requested) ? requested : (isToolCategory ? "tools" : "home");
     document.querySelectorAll("[data-page]").forEach((section) => {
