@@ -12,7 +12,7 @@
 Audit dan perapihan proyek pada branch `cloudflare-preview`: sinkronisasi dokumentasi, konsistensi roadmap/status, dan pemeriksaan struktur repository. Implementasi Fase D dan Fase I tetap tersedia; item QA/riset yang belum dilakukan tidak boleh ditandai selesai.
 
 ## Selesai
-- [x] Repository `BRDlugas007/BRD-Cyber-Team` dibuat dan tetap private.
+- [x] Repository `BRDlugas007/BRD-Cyber-Team` dibuat dan berstatus **public** (metadata GitHub diverifikasi 2026-12-29).
 - [x] Dokumentasi awal v1.1 dimasukkan ke repo.
 - [x] Arsip sumber v1.0 dicatat di `docs/archive/README.md`; PDF asli `Tab 1.pdf` tetap utuh di ChatGPT Library, belum tersalin sebagai PDF biner ke repo.
 - [x] A1 — struktur HTML dan sistem CSS dasar.
@@ -268,3 +268,19 @@ Sumber feed: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vuln
 - [x] Tool tidak meminta password, OTP, recovery code, cookie, atau token.
 - [ ] Runtime QA Android/desktop dan deployment preview belum diverifikasi.
 - [!] Gate masih client-side pada situs statis dan bukan kontrol akses kuat terhadap source/asset publik.
+
+
+## Audit konsistensi repository — 2026-12-29
+
+Audit dilakukan terhadap metadata GitHub, daftar branch, Git tree, `README.md`, `index.html`, dan implementasi `assets/js/app.js` pada `cloudflare-preview`.
+
+- Visibilitas repository: **public** (`private: false`, `visibility: public`). Pernyataan lama yang menyebut private dikoreksi. Tidak ada perubahan pengaturan visibilitas.
+- Branch aktif: `cloudflare-preview`, HEAD `615e0b9f9f71c11a1099827d93634981c9f7fb45` (28 Desember 2026). Branch `main` berada pada commit berbeda dan sengaja tidak diubah.
+- Struktur README diperbarui agar mencerminkan Git tree aktual, termasuk `assets/styles/`, `modules/`, `mobile/wireless-auditor/`, spesifikasi Pentest/SOCMINT, dan QA Engine.
+- Status kemampuan dan QA harus dibaca terpisah:
+  - JWT yang ditemukan adalah **decoder** header/payload dan interpretasi klaim waktu; tidak memverifikasi tanda tangan JWT. Jangan menyebutnya validator/auditor keamanan token penuh.
+  - EXIF Analyzer dan Metadata Cleaner tersedia; batas dan cakupan uji tetap mengikuti catatan C2/C3 di atas.
+  - HTTP Security Header Scanner yang memeriksa response header target belum ditemukan dalam implementasi yang diperiksa. Jangan menyatakan fitur tersedia.
+  - Kehadiran QA Engine statis atau kode implementasi bukan bukti QA runtime/browser lulus.
+- Ketentuan dokumentasi lintas branch: dokumen aktif pada `cloudflare-preview` menjadi sumber status kerja. `main` belum disinkronkan karena aturan proyek melarang perubahan `main` tanpa persetujuan eksplisit. Ini dicatat sebagai perbedaan branch yang disengaja, bukan sinkronisasi penuh.
+- Batas audit: ini pemeriksaan repository/kode statis melalui GitHub; bukan uji runtime browser, desktop, Android, atau deployment baru.
