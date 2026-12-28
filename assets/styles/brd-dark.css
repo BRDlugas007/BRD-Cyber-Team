@@ -33,3 +33,7 @@
 
 /* BRD restricted account defense lab */
 .account-audit-workspace .fp-field textarea,.account-audit-workspace .fp-field input{width:100%;min-height:42px;padding:10px 12px;border:1px solid var(--line);border-radius:7px;background:#0a100d;color:var(--text);font:inherit}.account-audit-workspace .fp-field textarea{resize:vertical}.account-audit-result ul{margin:10px 0}.account-audit-result p{overflow-wrap:anywhere}
+
+/* BRD Account Takeover Training Simulations */
+.simulation-terminal{margin-top:14px;padding:15px;border:1px solid var(--line);border-radius:8px;background:#070c09;color:var(--text);font:12px/1.7 ui-monospace,SFMono-Regular,monospace;overflow-wrap:anywhere}
+.simulation-terminal p{margin:5px 0;color:var(--muted)}.simulation-terminal strong{color:var(--mint)}.simulation-terminal code{padding:2px 5px;border:1px solid var(--line);border-radius:4px;background:#111a15;color:#b9f6d5}
