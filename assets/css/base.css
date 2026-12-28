@@ -211,3 +211,33 @@ h2{margin:7px 0 0;font-size:22px;line-height:1.25;letter-spacing:-.035em}
 .category-nav .category-link.active{border-color:var(--line);background:var(--panel);color:var(--mint)}
 .category-nav{flex-wrap:wrap}
 @media(max-width:760px){.category-nav{overflow-x:auto;flex-wrap:nowrap;padding-bottom:10px}.category-nav .category-link{flex:none}}
+
+
+/* Fase B — JWT Active Auditor terminal, progress and findings. */
+.jwt-key-note{margin:0;color:var(--muted);font-size:10px;line-height:1.65}
+.jwt-terminal-wrap,.jwt-audit-results{min-width:0;padding:14px;border:1px solid var(--line);border-radius:9px;background:#050806}
+.jwt-terminal-head,.jwt-result-head{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font:9px ui-monospace,monospace;letter-spacing:.1em}
+.jwt-terminal-head span:last-child{color:var(--mint)}
+.jwt-progress{height:4px;margin:12px 0;background:#17221b;overflow:hidden;border-radius:5px}
+.jwt-progress span{display:block;width:0;height:100%;background:var(--mint);transition:width .25s ease}
+.jwt-terminal{height:170px;overflow:auto;display:flex;flex-direction:column;gap:5px;color:#a9cbb5;font:10px/1.55 ui-monospace,monospace;overflow-wrap:anywhere}
+.jwt-log-line{animation:jwtLogIn .18s ease-out both}
+.jwt-log-line.info{color:#8bbcff}.jwt-log-line.success{color:#69d995}.jwt-log-line.warning{color:#e7c46c}.jwt-log-line.error{color:#ff7777}
+.jwt-terminal-cursor{color:var(--mint);animation:jwtBlink 1s steps(2,start) infinite}
+@keyframes jwtLogIn{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+@keyframes jwtBlink{to{visibility:hidden}}
+.jwt-token-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.jwt-token-part{min-width:0;padding:10px;border:1px solid var(--line);border-radius:7px;background:var(--panel)}
+.jwt-token-part strong{display:block;color:var(--mint);font:9px ui-monospace,monospace}
+.jwt-token-part span{display:block;margin-top:6px;color:var(--muted);font:10px ui-monospace,monospace;overflow-wrap:anywhere}
+.jwt-result-head{margin-bottom:12px;color:var(--text);font-size:11px}
+.jwt-verdict{padding:5px 7px;border:1px solid var(--line);border-radius:4px;color:var(--amber);font-size:9px}
+.jwt-verdict.critical{color:#ff7777;border-color:#733b3b}.jwt-verdict.verified{color:#69d995;border-color:#286044}
+.jwt-finding{padding:10px 0;border-top:1px solid var(--line)}
+.jwt-finding strong{display:block;color:var(--text);font-size:11px}
+.jwt-finding p{margin:4px 0 0;color:var(--muted);font-size:10px;line-height:1.6}
+.jwt-finding .severity{display:inline-block;margin-right:7px;font:9px ui-monospace,monospace;color:var(--amber)}
+.jwt-finding .severity.critical{color:#ff7777}.jwt-finding .severity.info{color:#8bbcff}
+.jwt-result-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+@media(max-width:480px){.jwt-token-map{grid-template-columns:1fr}.jwt-terminal{height:150px}}
+@media(prefers-reduced-motion:reduce){.jwt-log-line,.jwt-terminal-cursor{animation:none}.jwt-progress span{transition:none}}
