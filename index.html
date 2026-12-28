@@ -403,6 +403,15 @@
     <div class="simulation-terminal" id="brd-sim-sim"><p>Kasus: permintaan penggantian SIM yang tidak dikenali.</p><p>Kontrol: verifikasi identitas berlapis, notifikasi perubahan SIM, dan kanal pemulihan alternatif.</p><p>Status: menunggu skenario.</p></div>
     <div class="account-audit-actions"><button class="button button-primary" id="brd-sim-sim-run" type="button">Jalankan skenario</button><button class="button" id="brd-sim-sim-reset" type="button">Reset</button></div>
   </section>
+  <section class="account-audit-workspace" aria-labelledby="brd-evidence-title">
+    <div class="account-audit-head"><div><span class="panel-index">07 / INCIDENT EVIDENCE ANALYZER</span><h2 id="brd-evidence-title">BRD Threat Evidence Analyzer</h2><p>Analisis lokal terhadap catatan insiden yang sudah disanitasi. Mencakup delapan teknik dalam panduan; tidak menjalankan exploit atau menghubungi target.</p></div><span class="run-panel-state">LOCAL ANALYSIS</span></div>
+    <div class="account-audit-warning">Jangan tempel password, OTP, cookie, access token, recovery code, atau data pribadi. Hapus nilai rahasia terlebih dahulu. Input tidak dikirim ke server dan tidak disimpan.</div>
+    <label class="brd-evidence-label" for="brd-evidence-input">Catatan insiden / log yang sudah disanitasi</label>
+    <textarea id="brd-evidence-input" class="brd-evidence-input" rows="8" spellcheck="false" placeholder="Contoh: ditemukan permintaan OAuth dengan redirect_uri tidak dikenal; ada perangkat baru; nomor kehilangan layanan mendadak; proses Android tidak dikenal membuat koneksi keluar..."></textarea>
+    <div class="account-audit-actions"><button class="button button-primary" id="brd-evidence-analyze" type="button">Analisis indikator</button><button class="button" id="brd-evidence-clear" type="button">Bersihkan</button><button class="button" id="brd-evidence-export" type="button">Ekspor laporan JSON</button></div>
+    <div class="account-audit-result" id="brd-evidence-results" aria-live="polite"><p>Belum ada analisis. Masukkan catatan yang sudah disanitasi.</p></div>
+    <p class="account-audit-footnote">Hasil berbasis pola teks, bukan konfirmasi kompromi. Verifikasi setiap temuan dengan log resmi, pemilik akun, dan penyedia layanan.</p>
+  </section>
   <div class="account-audit-actions"><button class="button button-primary" id="brd-sim-export" type="button">Ekspor laporan simulasi JSON</button><button class="button" id="brd-sim-reset-all" type="button">Reset seluruh lab</button></div>
   <div class="account-audit-result" id="brd-sim-summary" aria-live="polite">Belum ada skenario dijalankan.</div>
   <p class="account-audit-footnote">Catatan keamanan: halaman ini adalah simulasi edukasi, bukan exploit kit. Gate password pada situs statis hanya menyembunyikan UI; bukan kontrol akses server yang kuat. Jangan simpan data rahasia di halaman ini.</p>
