@@ -1,8 +1,8 @@
 (() => {
   "use strict";
-  const pages = ["home", "tools", "learn", "analysis", "account-audit", "footprint", "about"];
+  const pages = ["home", "tools", "learn", "analysis", "account-audit", "account-defense", "footprint", "about"];
   const toolCategories = ["encoding-token", "password-crypto", "qr-intelligence", "image-privacy", "threat-analysis"];
-  const labels = {id:{home:"Beranda",tools:"Tools",learn:"Belajar",analysis:"Analisis","account-audit":"Account Audit",footprint:"Footprint",about:"Tentang BRD"},en:{home:"Home",tools:"Tools",learn:"Learn",analysis:"Analysis","account-audit":"Account Audit",footprint:"Footprint",about:"About BRD"}};
+  const labels = {id:{home:"Beranda",tools:"Tools",learn:"Belajar",analysis:"Analisis","account-audit":"Account Audit","account-defense":"Account Defense Lab",footprint:"Footprint",about:"Tentang BRD"},en:{home:"Home",tools:"Tools",learn:"Learn",analysis:"Analysis","account-audit":"Account Audit","account-defense":"Account Defense Lab",footprint:"Footprint",about:"About BRD"}};
   let language = "id";
 
   function translate() {
@@ -28,8 +28,8 @@
 
   function updateRoute() {
     const requested = location.hash.replace(/^#/, "").toLowerCase();
-    if (requested === "account-audit" && window.BRDSensitiveGate && !window.BRDSensitiveGate.isUnlocked()) {
-      window.BRDSensitiveGate.show("account-audit");
+    if ((requested === "account-audit" || requested === "account-defense") && window.BRDSensitiveGate && !window.BRDSensitiveGate.isUnlocked()) {
+      window.BRDSensitiveGate.show(requested);
       history.replaceState(null, "", location.pathname + location.search + "#home");
       return;
     }
@@ -962,6 +962,52 @@
     fpTypes.forEach(type=>{fpNodes[type].input.value="";fpNodes[type].links.replaceChildren();fpSetStatus(fpNodes[type].status,"fpIdle");});
     fpEvidence.length=0;fpIdentity.clear();fpRelations.clear();fpEvidenceTitle.value="";fpEvidenceUrl.value="";fpEvidenceNote.value="";document.getElementById("fp-relation-note").value="";fpRenderEntities();fpRenderEvidence();
   });
+
+  // Restricted defensive lab: URL parsing and incident-response checklist only.
+  const oauthInput=document.getElementById("brd-oauth-url"), oauthResult=document.getElementById("brd-oauth-result");
+  document.getElementById("brd-oauth-run").addEventListener("click",()=>{
+    oauthResult.replaceChildren();
+    let u;try{u=new URL(oauthInput.value.trim());}catch(_){oauthResult.textContent="URL tidak valid.";return;}
+    const findings=[];
+    if(u.protocol!=="https:")findings.push("Skema bukan HTTPS.");
+    if(u.username||u.password)findings.push("URL memuat userinfo sebelum hostname.");
+    if(u.hostname.includes("@"))findings.push("Hostname mengandung karakter @.");
+    if(u.hostname.startsWith("xn--")||u.hostname.split(".").some(x=>x.startsWith("xn--")))findings.push("Hostname memakai label punycode/IDN; periksa ejaan.");
+    if(u.hostname.split(".").length>4)findings.push("Subdomain cukup banyak; pastikan domain registrable benar.");
+    const redirect=u.searchParams.get("redirect_uri")||u.searchParams.get("redirect")||u.searchParams.get("return_url");
+    if(redirect){try{const r=new URL(redirect,u.origin);if(r.origin!==u.origin)findings.push("Parameter redirect mengarah ke origin berbeda: "+r.origin);if(r.protocol!=="https:")findings.push("Target redirect bukan HTTPS.");}catch(_){findings.push("Nilai parameter redirect tidak dapat diparse sebagai URL.");}}
+    else findings.push("Parameter redirect_uri/redirect/return_url tidak ditemukan (tidak otomatis berarti aman).");
+    if(!u.searchParams.has("state"))findings.push("Parameter state tidak terlihat; validasi CSRF harus diperiksa di implementasi server.");
+    const host=document.createElement("p");host.textContent="Host: "+u.hostname+" · Skema: "+u.protocol+" · Path: "+u.pathname;oauthResult.append(host);
+    const list=document.createElement("ul");(findings.length?findings:["Tidak ada indikator dari aturan terbatas BRD. Ini bukan bukti OAuth aman."]).forEach(x=>{const li=document.createElement("li");li.textContent=x;list.append(li);});oauthResult.append(list);
+    const note=document.createElement("p");note.textContent="BRD tidak mengirim URL, tidak meminta token, dan tidak memvalidasi konfigurasi server.";oauthResult.append(note);
+  });
+  document.getElementById("brd-oauth-clear").addEventListener("click",()=>{oauthInput.value="";oauthResult.textContent="Masukkan URL untuk memeriksa struktur OAuth.";});
+  const sessionFields=document.getElementById("brd-session-fields"),sessionResult=document.getElementById("brd-session-result");
+  document.getElementById("brd-session-report").addEventListener("click",()=>{
+    const answers=Object.fromEntries([...sessionFields.querySelectorAll("select")].map(s=>[s.dataset.session,s.value]));
+    const done=Object.values(answers).filter(v=>v==="yes").length;
+    sessionResult.replaceChildren();const p=document.createElement("p");p.textContent="Tindakan selesai: "+done+"/6. Ini catatan mandiri, bukan bukti sesi telah dicabut.";sessionResult.append(p);
+    const ul=document.createElement("ul");Object.entries(answers).filter(([,v])=>v!=="yes").forEach(([k])=>{const li=document.createElement("li");li.textContent="Belum dikonfirmasi: "+k+". Selesaikan melalui pengaturan keamanan resmi platform.";ul.append(li);});sessionResult.append(ul);
+    const report={schema:"brd-session-incident-check/v1",generatedAt:new Date().toISOString(),answers,completed:done,total:6,notice:"Self-reported checklist only; no account/session access."};
+    const b=document.createElement("button");b.type="button";b.className="button";b.textContent="Unduh laporan JSON";b.addEventListener("click",()=>{const blob=new Blob([JSON.stringify(report,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="brd-session-incident-check.json";document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);});sessionResult.append(b);
+  });
+  document.getElementById("brd-session-reset").addEventListener("click",()=>{sessionFields.querySelectorAll("select").forEach(s=>s.value="unknown");sessionResult.textContent="Checklist direset.";});
+  const loginInput=document.getElementById("brd-login-url"),loginResult=document.getElementById("brd-login-result");
+  document.getElementById("brd-login-run").addEventListener("click",()=>{
+    loginResult.replaceChildren();let u;try{u=new URL(loginInput.value.trim());}catch(_){loginResult.textContent="URL tidak valid.";return;}
+    const flags=[];
+    if(u.protocol!=="https:")flags.push("Tidak menggunakan HTTPS.");
+    if(u.username||u.password)flags.push("Memuat userinfo sebelum hostname.");
+    if(/^\d{1,3}(\.\d{1,3}){3}$/.test(u.hostname))flags.push("Menggunakan alamat IPv4 langsung, bukan nama domain.");
+    if(u.hostname.split(".").some(x=>x.startsWith("xn--")))flags.push("Mengandung punycode/IDN; periksa karakter yang mirip.");
+    if(/(^|\.)((bit\.ly)|(tinyurl\.com)|(t\.co)|(cutt\.ly))$/i.test(u.hostname))flags.push("Menggunakan layanan pemendek URL.");
+    if(u.hostname.split(".").length>4)flags.push("Memiliki banyak subdomain; pastikan domain utama.");
+    const p=document.createElement("p");p.textContent="Alamat: "+u.hostname+" · "+u.protocol;loginResult.append(p);
+    const ul=document.createElement("ul");(flags.length?flags:["Tidak ada indikator terbatas yang cocok. Bukan jaminan aman."]).forEach(x=>{const li=document.createElement("li");li.textContent=x;ul.append(li);});loginResult.append(ul);
+    const note=document.createElement("p");note.textContent="URL tidak dibuka atau dikirim ke layanan eksternal. Periksa domain secara manual sebelum login.";loginResult.append(note);
+  });
+  document.getElementById("brd-login-clear").addEventListener("click",()=>{loginInput.value="";loginResult.textContent="Belum ada pemeriksaan.";});
 
   const auditFields=document.getElementById("account-audit-fields"), auditResult=document.getElementById("account-audit-result");
   const auditLabels={mfa:"Aktifkan 2FA, utamakan aplikasi autentikator atau passkey.",unique:"Ganti password yang dipakai ulang dengan password unik dari password manager.",sessions:"Periksa sesi aktif, keluarkan perangkat tak dikenal, lalu ganti password jika ada aktivitas asing.",recovery:"Amankan email pemulihan dan pastikan nomor masih dikuasai.",apps:"Cabut izin aplikasi yang tidak dikenal atau tidak lagi digunakan.",passkey:"Pertimbangkan passkey atau metode tahan phishing jika tersedia.",codes:"Buat kode pemulihan dan simpan offline; jangan kirim ke siapa pun.",device:"Perbarui sistem/aplikasi, aktifkan kunci layar, dan hapus aplikasi yang tidak dipercaya."};
