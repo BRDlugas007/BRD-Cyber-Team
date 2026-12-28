@@ -251,3 +251,11 @@ Dokumen acuan: `docs/WIRELESS-AUDITOR-SPEC.md`, `docs/WIRELESS-AUDITOR-ROADMAP.m
 - [ ] Uji runtime browser Android/desktop dan konfirmasi CORS aktual pada deployment Pages.
 
 Sumber feed: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json. Katalog resmi: https://www.cisa.gov/known-exploited-vulnerabilities-catalog. Modul ini hanya menampilkan data katalog CISA; bukan pemindai host atau bukti bahwa aset pengguna terdampak. Tidak ada request otomatis saat halaman dibuka.
+
+
+## Sensitive Workspace Access Gate — 2026-12-28
+- [x] Menambahkan penghalang sandi untuk halaman Footprint; halaman publik lain tetap dapat diakses tanpa sandi.
+- [x] Pemeriksaan sandi memakai PBKDF2-HMAC-SHA-256 di browser; sandi asli tidak disimpan sebagai teks biasa di repository.
+- [x] Akses tersimpan hanya selama sesi tab; tombol Kunci tools mengakhiri sesi akses dan kembali ke beranda.
+- [ ] Runtime QA Android/desktop belum dilakukan.
+- [!] Ini hanya penghalang UI pada situs statis: hash sandi dapat dianalisis/brute-force dan konten statis masih dapat diakses oleh orang yang memahami browser/source. Jangan simpan data rahasia di halaman ini. Proteksi sungguhan memerlukan autentikasi sisi server/Cloudflare Access.
