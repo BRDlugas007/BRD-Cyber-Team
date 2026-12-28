@@ -215,3 +215,11 @@ Status: implementasi awal; belum dinyatakan final sampai QA dilakukan.
 - [x] Hasil penambahan entitas ditampilkan di status Evidence Ledger.
 - [x] Verifikasi statis ulang: sintaks empat file JS valid, tidak ada ID HTML duplikat, script order benar, dan tidak ada escape newline literal di `index.html`.
 - [ ] Runtime QA Android/desktop dan pengujian alur lengkap tetap menunggu pengujian perangkat.
+
+
+## Fase J — Live Threat Intelligence
+- [x] J1 CISA KEV feed client-side: fetch eksplisit, validasi schema, metadata sumber/waktu, pencarian/filter, tautan NVD, export JSON.
+- [ ] J2 Runtime QA Android Chrome/desktop dan verifikasi CORS feed pada Cloudflare Pages.
+- [ ] J3 Tambah feed advisori tambahan hanya setelah endpoint publik, lisensi, CORS, freshness, dan Rp0 diverifikasi.
+
+Batas: KEV adalah katalog CVE yang diketahui dieksploitasi, bukan scanner aset. Tidak boleh menyimpulkan perangkat/situs tertentu rentan tanpa pemeriksaan versi dan konfigurasi aset yang memang berada dalam scope pengguna.
