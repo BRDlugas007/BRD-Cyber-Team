@@ -25,6 +25,7 @@
   <script src="./modules/threat-intel.js" defer></script>
   <script src="./modules/sensitive-gate.js" defer></script>
   <script src="./modules/oauth-url-inspector.js" defer></script>
+  <script src="./modules/jwt-auditor.js" defer></script>
   <script src="./assets/js/app.js" defer></script>
 </head>
 <body>
@@ -177,18 +178,35 @@
               <p data-i18n="jwtIntro">Baca header dan payload JWT tiga bagian secara lokal di browser.</p>
             </div>
             <label for="jwt-input" data-i18n="jwtInputLabel">JWT token</label>
-            <textarea id="jwt-input" rows="5" spellcheck="false" data-i18n-placeholder="jwtInputPlaceholder" placeholder="Tempel token JWT di sini..." class="tool-field tool-field--input tool-field--110"></textarea>
+            <textarea id="jwt-input" rows="5" spellcheck="false" autocomplete="off" data-i18n-placeholder="jwtInputPlaceholder" placeholder="Tempel token JWT di sini..." class="tool-field tool-field--input tool-field--110"></textarea>
+            <label for="jwt-verify-key">Verification key (opsional)</label>
+            <textarea id="jwt-verify-key" rows="3" spellcheck="false" autocomplete="off" class="tool-field tool-field--input" placeholder="HMAC secret (teks) atau public JWK JSON. Kunci diproses lokal."></textarea>
+            <p class="jwt-key-note">Signature hanya dapat diverifikasi jika kunci yang benar diberikan. Untuk RSA/EC gunakan public JWK; jangan masukkan private key atau secret produksi.</p>
             <div class="tool-actions">
-              <button class="button button-primary" type="button" id="jwt-run" data-i18n="decodeJwt">Decode JWT</button>
+              <button class="button button-primary" type="button" id="jwt-run">Start Active Audit</button>
               <button class="lang-toggle" type="button" id="jwt-clear" data-i18n="clearTool">Bersihkan</button>
+            </div>
+            <div class="jwt-terminal-wrap">
+              <div class="jwt-terminal-head"><span>BRD / AUDIT TERMINAL</span><span id="jwt-progress-label">READY</span></div>
+              <div class="jwt-progress" role="progressbar" aria-label="Audit progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="jwt-progress"></span></div>
+              <div class="jwt-terminal" id="jwt-terminal" role="log" aria-live="polite" aria-relevant="additions"><span class="jwt-terminal-cursor">_</span></div>
+            </div>
+            <div class="jwt-token-map" id="jwt-token-map" hidden aria-label="JWT segments"></div>
+            <div class="jwt-audit-results" id="jwt-audit-results" hidden>
+              <div class="jwt-result-head"><strong>Audit findings</strong><span id="jwt-verdict" class="jwt-verdict">PENDING</span></div>
+              <div id="jwt-findings"></div>
+              <div class="jwt-result-actions">
+                <button class="lang-toggle" type="button" id="jwt-copy-report">Copy Report</button>
+                <button class="button button-primary" type="button" id="jwt-copy-fix">Copy Fix</button>
+              </div>
             </div>
             <label for="jwt-header" data-i18n="jwtHeaderLabel">Header (JSON)</label>
             <textarea id="jwt-header" rows="5" readonly spellcheck="false" data-i18n-placeholder="jwtHeaderPlaceholder" placeholder="Header akan muncul di sini..." class="tool-field tool-field--output tool-field--100"></textarea>
             <label for="jwt-payload" data-i18n="jwtPayloadLabel">Payload (JSON)</label>
             <textarea id="jwt-payload" rows="7" readonly spellcheck="false" data-i18n-placeholder="jwtPayloadPlaceholder" placeholder="Payload akan muncul di sini..." class="tool-field tool-field--output tool-field--120"></textarea>
             <p id="jwt-time-info" aria-live="polite"></p>
-            <p id="jwt-status" role="status" aria-live="polite" data-i18n="jwtIdle">Masukkan token untuk membaca header dan payload.</p>
-            <p data-i18n="jwtWarning">Penting: decoder ini tidak memverifikasi tanda tangan, issuer, audience, atau masa berlaku. Tidak mendekripsi JWE lima bagian. Jangan tempel token produksi, access token, refresh token, atau token rahasia. Pemrosesan dilakukan di browser; hasil decode bukan bukti token valid.</p>
+            <p id="jwt-status" role="status" aria-live="polite" data-i18n="jwtIdle">Masukkan token untuk memulai audit.</p>
+            <p class="jwt-key-note">Catatan: decoding bukan validasi. Tidak ada brute-force secret, request jaringan, penyimpanan token, atau pengiriman token ke server. Klaim issuer/audience yang hanya hadir belum dianggap benar tanpa nilai pembanding tepercaya.</p>
           </section>
           <section class="empty-panel tool-panel" id="password-tool" aria-labelledby="password-title">
             <div>
