@@ -926,7 +926,48 @@
       const result=fpIdentity.addFootprint(type,checked.value);
       if(result.created)added++;else existing++;
     });
-    fpRenderEntities();
+  
+  // BRD local threat evidence analyzer: pattern matching only; never collects secrets or contacts targets.
+  const evidenceInput=document.getElementById("brd-evidence-input"), evidenceResults=document.getElementById("brd-evidence-results");
+  const evidenceRules=[
+    {id:"session-cookie",name:"Session / Cookie exposure",patterns:[/document\\s*\\.\\s*cookie/i,/set-cookie|cookie\\s*header/i,/webhook\\.site|cookie.?grabber/i,/session.?cookie|session.?token/i],advice:"Periksa kebocoran sesi pada log aplikasi dan konfigurasi cookie (HttpOnly, Secure, SameSite). Cabut sesi aktif melalui kanal resmi bila ada indikasi paparan."},
+    {id:"oauth",name:"OAuth redirect / state abuse",patterns:[/redirect_uri|redirect\\s*uri/i,/oauth.{0,30}(state|callback|token)/i,/invalid.?state|state.?mismatch/i,/untrusted.?redirect|open.?redirect/i],advice:"Validasi redirect URI dengan allowlist exact-match, ikat state ke sesi, gunakan PKCE, dan audit callback serta consent aplikasi."},
+    {id:"trusted-device",name:"Trusted device anomaly",patterns:[/trusted.?device|recognized.?device|perangkat.{0,20}(baru|asing|tidak dikenal)/i,/new.?login|new.?device|unknown.?device/i,/device.?approval|login.?approval/i],advice:"Tinjau riwayat login/perangkat dari pengaturan resmi, cabut sesi asing, dan aktifkan notifikasi login."},
+    {id:"android-remote",name:"Android remote access / RAT indicator",patterns:[/androrat|phonesploit|remote.?access.?trojan|\\brat\\b/i,/adb.{0,20}(tcp|debug)|usb.?debugging/i,/remote.?shell|unknown.?service|akses jarak jauh/i,/outbound.{0,30}(unknown|suspicious)|koneksi keluar.{0,30}(asing|tidak dikenal)/i],advice:"Periksa aplikasi dan izin yang tidak dikenal, audit debugging/aksesibilitas, simpan log, lalu isolasi perangkat bila ada aktivitas aktif."},
+    {id:"phishing-2fa",name:"Phishing / adversary-in-the-middle / 2FA",patterns:[/evilginx|adversary.?in.?the.?middle|aitm/i,/credential.?phish|phishing|halaman login palsu/i,/otp.{0,30}(forward|relay|capture|intercept)|2fa.{0,30}(relay|bypass|intercept)/i,/password.{0,30}(capture|harvest|submit)/i],advice:"Jangan gunakan tautan pesan untuk login. Periksa domain, cabut sesi mencurigakan, ganti kredensial dari perangkat bersih, dan prioritaskan passkey."},
+    {id:"cookie-collector",name:"Cookie collector / receiver endpoint",patterns:[/flask.{0,30}(cookie|request)/i,/request\\.headers.{0,20}cookie/i,/ngrok|cloudflare.?tunnel/i,/webhook.{0,20}(post|cookie)/i],advice:"Cari endpoint penerima data yang tidak sah di konfigurasi dan access log. Batasi endpoint, rotasi rahasia yang mungkin terekspos, dan simpan bukti."},
+    {id:"sim-swap",name:"SIM swap / nomor kehilangan layanan",patterns:[/sim.?swap|sim.?replacement|penggantian sim/i,/sim.{0,20}(hilang|diblokir|diganti)|no service|layanan seluler.{0,20}(hilang|terputus)/i,/port.?out|number.?transfer|perubahan sim/i],advice:"Hubungi operator melalui kanal resmi, minta pengamanan akun operator, dan pindahkan pemulihan akun penting dari SMS bila memungkinkan."},
+    {id:"network-token",name:"Network sniffing / token exposure",patterns:[/bettercap|dsniff|packet.?capture|traffic.?sniff/i,/c_user|ds_user_id|authorization:\\s*bearer/i,/http.{0,20}(plaintext|cleartext)|token.{0,20}(leak|expos|logged)/i,/mitm|man.?in.?the.?middle/i],advice:"Tinjau log proxy dan endpoint untuk token yang tercatat. Jangan bagikan token; batalkan sesi/credential terdampak melalui platform resmi."}
+  ];
+  let lastEvidenceReport=null;
+  function analyzeEvidence(){
+    if(!evidenceInput||!evidenceResults)return;
+    const raw=evidenceInput.value||"";
+    if(!raw.trim()){evidenceResults.textContent="Masukkan catatan insiden yang sudah disanitasi terlebih dahulu.";lastEvidenceReport=null;return;}
+    const findings=evidenceRules.map(rule=>({id:rule.id,name:rule.name,matches:rule.patterns.filter(p=>p.test(raw)).length,advice:rule.advice})).filter(x=>x.matches>0);
+    lastEvidenceReport={schema:"brd-threat-evidence-report/v1",generatedAt:new Date().toISOString(),inputCharacters:raw.length,matchedCategories:findings.length,findings:findings.map(({id,name,matches,advice})=>({id,name,matches,advice})),limitations:"Local text-pattern triage only. No raw input, credentials, cookies, tokens, OTPs, device data, or personal data are included. Not proof of compromise."};
+    evidenceResults.replaceChildren();
+    const summary=document.createElement("div");summary.className="account-audit-summary";
+    const number=document.createElement("strong");number.textContent=String(findings.length)+"/8";
+    const label=document.createElement("span");label.textContent=findings.length?"Kategori indikator terdeteksi":"Tidak ada pola yang cocok";
+    summary.append(number,label);evidenceResults.append(summary);
+    const note=document.createElement("p");note.textContent=findings.length?"Pola teks cocok pada kategori berikut. Kecocokan bukan bukti serangan.":"Tidak ada indikator yang cocok dengan aturan sederhana BRD. Ini tidak membuktikan sistem bersih.";
+    evidenceResults.append(note);
+    const list=document.createElement("ul");
+    (findings.length?findings:evidenceRules.map(r=>({name:r.name,matches:0,advice:"Tidak terdeteksi oleh pola teks yang tersedia; pemeriksaan manual tetap diperlukan."}))).forEach(item=>{
+      const li=document.createElement("li"),strong=document.createElement("strong");
+      strong.textContent=item.name+" — "+item.matches+" pola cocok. ";li.append(strong,document.createTextNode(item.advice));list.append(li);
+    });
+    evidenceResults.append(list);
+  }
+  const evidenceAnalyze=document.getElementById("brd-evidence-analyze");
+  if(evidenceAnalyze)evidenceAnalyze.addEventListener("click",analyzeEvidence);
+  const evidenceClear=document.getElementById("brd-evidence-clear");
+  if(evidenceClear)evidenceClear.addEventListener("click",()=>{evidenceInput.value="";evidenceResults.textContent="Input dan hasil dibersihkan.";lastEvidenceReport=null;evidenceInput.focus();});
+  const evidenceExport=document.getElementById("brd-evidence-export");
+  if(evidenceExport)evidenceExport.addEventListener("click",()=>{if(!lastEvidenceReport){evidenceResults.textContent="Jalankan analisis sebelum mengekspor laporan.";return;}const blob=new Blob([JSON.stringify(lastEvidenceReport,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;link.download="brd-threat-evidence-report.json";document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);});
+
+  fpRenderEntities();
     fpRenderEvidence();
     const d=fpDict();
     fpEvidenceStatus.textContent=(d.fpEntityBuildDone||"Entities updated")+": "+added+" "+(d.fpEntityAdded||"added")+", "+existing+" "+(d.fpEntityExisting||"already existed")+(invalid?" · "+invalid+" "+(d.fpEntityInvalid||"invalid skipped"):"");
