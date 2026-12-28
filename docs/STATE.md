@@ -294,6 +294,8 @@ Audit dilakukan terhadap metadata GitHub, daftar branch, Git tree, `README.md`, 
 - [x] Tanpa kunci yang sesuai, status signature secara eksplisit `not_verified`; panjang signature saja tidak pernah dianggap verifikasi.
 - [x] Tidak melakukan brute-force/wordlist secret. Peringatan HMAC di bawah 32 UTF-8 byte hanya heuristik panjang, bukan deteksi secret lemah.
 - [x] Tidak memberi skor keamanan numerik. Kehadiran `iss`, `sub`, atau `aud` tidak dianggap validasi nilai; pembandingan issuer/audience tetap harus dilakukan terhadap konfigurasi tepercaya di server.
+- [x] Daftar lokal terbatas menandai beberapa HMAC secret umum secara heuristik; ini bukan brute-force atau pemeriksaan wordlist menyeluruh. RSA public JWK di bawah 2048 bit ditolak oleh verifier.
 - [x] Output findings dan log menggunakan DOM nodes/textContent; tidak merender nilai token melalui innerHTML. Progress menggunakan elemen native `progress` agar tidak memerlukan inline style.
-- [ ] Static syntax check menyeluruh, test vector kriptografi lintas algoritma, serta runtime QA Android Chrome/desktop belum dicatat lulus.
+- [x] Static parse/syntax JavaScript lulus untuk `modules/jwt-auditor.js`, `assets/js/app.js`, dan `assets/i18n/strings.js`; pemeriksaan HTML menemukan 0 duplicate ID, urutan pemuatan modul sebelum app benar, dan pemeriksaan source menemukan tidak ada `innerHTML`, network call, atau browser storage pada modul JWT.
+- [ ] Test vector kriptografi lintas algoritma, malformed/oversized input, serta runtime QA Android Chrome/desktop belum dicatat lulus.
 - [!] Gunakan hanya token uji non-rahasia. Jangan memasukkan access/refresh token produksi atau secret produksi ke tool browser.
