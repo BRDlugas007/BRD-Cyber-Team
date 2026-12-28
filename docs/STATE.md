@@ -240,3 +240,14 @@ Dokumen acuan: `docs/WIRELESS-AUDITOR-SPEC.md`, `docs/WIRELESS-AUDITOR-ROADMAP.m
 - [x] Hasil penambahan entitas ditampilkan di status Evidence Ledger.
 - [x] Verifikasi statis ulang: sintaks empat file JS valid, tidak ada ID HTML duplikat, script order benar, dan tidak ada escape newline literal di `index.html`.
 - [ ] Runtime QA Android/desktop dan pengujian alur lengkap tetap menunggu pengujian perangkat.
+
+
+## Live Threat Intelligence — CISA KEV — 2026-12-28
+- [x] Mengganti run-panel contoh pada halaman Analisis dengan workspace CISA Known Exploited Vulnerabilities.
+- [x] Menambahkan modul `modules/threat-intel.js` yang mengambil feed JSON publik CISA hanya setelah klik pengguna; tidak memakai API key, backend, database, atau layanan berbayar.
+- [x] Validasi bentuk respons dan field penting; kegagalan jaringan/schema ditampilkan sebagai error dan tidak diganti data contoh.
+- [x] Pencarian lokal berdasarkan CVE/vendor/produk/deskripsi, filter entri dengan penggunaan ransomware berstatus Known, tautan detail NVD, dan export JSON dari hasil terfilter.
+- [x] Timestamp pengambilan dan metadata katalog ditampilkan; data hanya berada di memori halaman.
+- [ ] Uji runtime browser Android/desktop dan konfirmasi CORS aktual pada deployment Pages.
+
+Sumber feed: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json. Katalog resmi: https://www.cisa.gov/known-exploited-vulnerabilities-catalog. Modul ini hanya menampilkan data katalog CISA; bukan pemindai host atau bukti bahwa aset pengguna terdampak. Tidak ada request otomatis saat halaman dibuka.
