@@ -186,64 +186,33 @@
     if (jwtInput) jwtInput.focus({preventScroll:true});
   });
 
-  function decodeJwtJsonPart(segment) {
-    if (!/^[A-Za-z0-9_-]+$/.test(segment) || segment.length % 4 === 1) throw new Error("invalid-jwt");
-    const base64 = segment.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - segment.length % 4) % 4);
-    const binary = atob(base64);
-    const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
-    const value = JSON.parse(new TextDecoder("utf-8", {fatal:true}).decode(bytes));
-    if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error("invalid-jwt");
-    return value;
-  }
-
-  function processJwt() {
-    if (!jwtInput || !jwtHeader || !jwtPayload || !jwtStatus) return;
-    try {
-      const parts = jwtInput.value.trim().split(".");
-      if (parts.length !== 3 || !parts[0] || !parts[1] || (parts[2] && (!/^[A-Za-z0-9_-]+$/.test(parts[2]) || parts[2].length % 4 === 1))) {
-        throw new Error("invalid-jwt");
-      }
-      const header = decodeJwtJsonPart(parts[0]);
-      const payload = decodeJwtJsonPart(parts[1]);
-      jwtHeader.value = JSON.stringify(header, null, 2);
-      jwtPayload.value = JSON.stringify(payload, null, 2);
-      const dictionary = currentDictionary();
-      const timeLabels = [];
-      ["exp", "iat", "nbf"].forEach((claim) => {
-        if (Object.prototype.hasOwnProperty.call(payload, claim)) {
-          const value = payload[claim];
-          const date = typeof value === "number" && Number.isFinite(value) ? new Date(value * 1000) : null;
-          const formatted = date && Number.isFinite(date.getTime())
-            ? new Intl.DateTimeFormat(language === "id" ? "id-ID" : "en-US", {dateStyle:"medium", timeStyle:"medium", timeZone:"UTC"}).format(date) + " UTC"
-            : (dictionary ? dictionary.jwtInvalidTime : "invalid timestamp");
-          const label = dictionary ? dictionary["jwt" + claim.toUpperCase()] : claim;
-          timeLabels.push(label + ": " + formatted);
-        }
-      });
-      jwtTimeInfo.textContent = timeLabels.length ? timeLabels.join(" · ") : (dictionary ? dictionary.jwtNoTimeClaims : "No exp, iat, or nbf claims found.");
-      jwtStatus.dataset.i18n = "jwtSuccess";
-      jwtStatus.textContent = dictionary ? dictionary.jwtSuccess : "Header and payload decoded.";
-    } catch (error) {
-      jwtHeader.value = "";
-      jwtPayload.value = "";
-      jwtTimeInfo.textContent = "";
-      jwtStatus.dataset.i18n = "jwtInvalid";
-      const dictionary = currentDictionary();
-      jwtStatus.textContent = dictionary ? dictionary.jwtInvalid : "Invalid JWT format or JSON.";
+  async function processJwt() {
+    if (!jwtInput || !jwtHeader || !jwtPayload || !jwtStatus || !window.BRDJWTAuditor) return;
+    const result = await window.BRDJWTAuditor.run(jwtInput.value.trim(), {key:document.getElementById("jwt-verify-key")?.value || ""});
+    if (!result || !result.ok) {
+      jwtHeader.value = ""; jwtPayload.value = ""; jwtTimeInfo.textContent = "";
+      jwtStatus.textContent = result?.message || "Audit gagal. Periksa format token."; return;
     }
+    jwtHeader.value = JSON.stringify(result.header,null,2);
+    jwtPayload.value = JSON.stringify(result.payload,null,2);
+    const labels=[];
+    ["exp","iat","nbf"].forEach((claim)=>{
+      if(Object.prototype.hasOwnProperty.call(result.payload,claim)){
+        const value=result.payload[claim], date=typeof value==="number"&&Number.isFinite(value)?new Date(value*1000):null;
+        labels.push(claim+": "+(date&&Number.isFinite(date.getTime())?date.toISOString():"invalid timestamp"));
+      }
+    });
+    jwtTimeInfo.textContent=labels.join(" · ");
+    jwtStatus.textContent=result.signature.status==="verified"?"Audit selesai. Signature berhasil diverifikasi dengan kunci yang diberikan.":"Audit selesai. "+result.signature.label;
   }
-
-  const jwtRun = document.getElementById("jwt-run");
-  if (jwtRun) jwtRun.addEventListener("click", processJwt);
-  const jwtClear = document.getElementById("jwt-clear");
-  if (jwtClear) jwtClear.addEventListener("click", () => {
-    jwtInput.value = "";
-    jwtHeader.value = "";
-    jwtPayload.value = "";
-    jwtTimeInfo.textContent = "";
-    jwtStatus.dataset.i18n = "jwtIdle";
-    jwtStatus.textContent = currentDictionary().jwtIdle;
-    jwtInput.focus();
+  const jwtRun=document.getElementById("jwt-run");
+  if(jwtRun)jwtRun.addEventListener("click",processJwt);
+  const jwtClear=document.getElementById("jwt-clear");
+  if(jwtClear)jwtClear.addEventListener("click",()=>{
+    jwtInput.value="";jwtHeader.value="";jwtPayload.value="";jwtTimeInfo.textContent="";
+    const keyField=document.getElementById("jwt-verify-key");if(keyField)keyField.value="";
+    if(window.BRDJWTAuditor)window.BRDJWTAuditor.clear();
+    jwtStatus.dataset.i18n="jwtIdle";jwtStatus.textContent=currentDictionary().jwtIdle;jwtInput.focus();
   });
 
   const passwordLength = document.getElementById("password-length");
