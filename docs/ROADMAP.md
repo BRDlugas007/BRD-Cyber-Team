@@ -276,5 +276,6 @@ Bagian ini mencatat hasil pencocokan spesifikasi terhadap kode yang benar-benar 
 - [x] Web Crypto signature verification ditambahkan untuk HS256/384/512, RS256/384/512, PS256/384/512, ES256/384/512 jika pengguna menyediakan HMAC secret atau public JWK yang sesuai.
 - [x] Status `not_verified` dipertahankan saat key tidak tersedia; `alg=none`, signature mismatch, claim waktu kritis, dan header kritis yang tidak didukung ditampilkan sebagai temuan.
 - [x] Copy Fix memberikan contoh validasi server-side memakai `jose`, dengan placeholder issuer/audience dan algoritma yang harus disetel sesuai konfigurasi tepercaya server.
+- [x] Static JavaScript syntax/parse lulus untuk modul JWT, app.js, dan kamus terjemahan; pemeriksaan ID HTML tidak menemukan duplikasi dan pemuatan modul sebelum app terverifikasi.
 - [ ] Pengujian test vector positif/negatif untuk tiap keluarga algoritma, malformed token, input panjang, Unicode, serta kompatibilitas browser belum dijalankan.
 - [ ] QA runtime Android Chrome dan desktop belum dijalankan. Implementasi belum boleh dinyatakan selesai/siap produksi sebelum gerbang QA tersebut lulus.
