@@ -371,34 +371,41 @@
 
         
 <section class="page-view" data-page="account-defense">
-  <div class="page-intro"><div class="eyebrow"><span class="eyebrow-line"></span><span>BRD / RESTRICTED LAB</span></div><h1>Account <em>Defense Lab.</em></h1><p>Lab defensif untuk mengenali risiko pengambilalihan akun. Semua analisis berjalan lokal; tidak mengumpulkan password, OTP, cookie, token, atau data login.</p></div>
+  <div class="page-intro"><div class="eyebrow"><span class="eyebrow-line"></span><span>BRD / RESTRICTED TRAINING</span></div><h1>Account <em>Takeover Simulation.</em></h1><p>Lab simulasi berdasarkan topik dokumen: cookie/session, OAuth, trusted device, remote access, phishing/2FA, dan SIM swap. Semua skenario memakai data fiktif, berjalan lokal, dan tidak terhubung ke akun atau layanan nyata.</p></div>
+  <div class="account-audit-warning">MODE SIMULASI — jangan masukkan password, OTP, cookie, token, nomor telepon, atau data akun asli. Tidak ada cookie browser yang dibaca, tidak ada data yang dikirim, dan tidak ada eksploit yang dijalankan.</div>
   <section class="account-audit-workspace">
-    <div class="account-audit-head"><div><span class="panel-index">01 / OAUTH INSPECTOR</span><h2>OAuth Redirect Inspector</h2><p>Urai URL otorisasi/redirect dan tandai parameter yang perlu ditinjau. Ini pemeriksaan struktur, bukan validasi server OAuth.</p></div></div>
-    <div class="fp-field"><label for="brd-oauth-url">URL OAuth / redirect</label><textarea id="brd-oauth-url" rows="3" placeholder="https://service.example/oauth/authorize?..."></textarea></div>
-    <div class="account-audit-actions"><button class="button button-primary" id="brd-oauth-run" type="button">Analisis URL</button><button class="button" id="brd-oauth-clear" type="button">Bersihkan</button></div>
-    <div class="account-audit-result" id="brd-oauth-result" aria-live="polite">Masukkan URL untuk memeriksa host, skema, redirect_uri, state, dan indikator risiko.</div>
-    <div class="account-audit-warning">Jangan tempel URL yang berisi authorization code, access token, refresh token, atau parameter rahasia. Hapus nilainya terlebih dahulu.</div>
+    <div class="account-audit-head"><div><span class="panel-index">01 / COOKIE & SESSION</span><h2>Cookie / Session Theft — Demo</h2><p>Perlihatkan bagaimana sesi palsu dapat disalahgunakan dalam skenario edukasi. Nilai di bawah adalah dummy tetap.</p></div></div>
+    <div class="simulation-terminal" id="brd-sim-cookie"><p>Browser demo: <strong>demo.invalid</strong></p><p>Cookie dummy: <code>demo_session=FAKE_ONLY_7F31</code></p><p>Status: belum disimulasikan.</p></div>
+    <div class="account-audit-actions"><button class="button button-primary" id="brd-sim-cookie-run" type="button">Jalankan simulasi</button><button class="button" id="brd-sim-cookie-reset" type="button">Reset</button></div>
   </section>
   <section class="account-audit-workspace">
-    <div class="account-audit-head"><div><span class="panel-index">02 / SESSION INCIDENT CHECK</span><h2>Session Compromise Response</h2><p>Checklist tindakan jika sesi akun diduga diambil alih. Tidak membaca atau meminta cookie/session token.</p></div></div>
-    <div class="account-audit-fields" id="brd-session-fields">
-      <label class="account-audit-field"><span><strong>Keluar dari semua sesi</strong><small>Gunakan menu keamanan resmi platform.</small></span><select data-session="logout"><option value="unknown">Belum dilakukan</option><option value="yes">Sudah dilakukan</option></select></label>
-      <label class="account-audit-field"><span><strong>Ganti password dari perangkat tepercaya</strong><small>Gunakan password unik; jangan gunakan tautan dari pesan mencurigakan.</small></span><select data-session="password"><option value="unknown">Belum dilakukan</option><option value="yes">Sudah dilakukan</option></select></label>
-      <label class="account-audit-field"><span><strong>Cabut aplikasi / sesi pihak ketiga tak dikenal</strong><small>Tinjau daftar aplikasi yang terhubung di pengaturan resmi.</small></span><select data-session="apps"><option value="unknown">Belum dilakukan</option><option value="yes">Sudah dilakukan</option></select></label>
-      <label class="account-audit-field"><span><strong>Amankan email dan nomor pemulihan</strong><small>Pastikan hanya pemilik yang menguasai kanal pemulihan.</small></span><select data-session="recovery"><option value="unknown">Belum dilakukan</option><option value="yes">Sudah dilakukan</option></select></label>
-      <label class="account-audit-field"><span><strong>Aktifkan 2FA / passkey</strong><small>Utamakan metode tahan phishing jika tersedia.</small></span><select data-session="mfa"><option value="unknown">Belum dilakukan</option><option value="yes">Sudah dilakukan</option></select></label>
-      <label class="account-audit-field"><span><strong>Periksa aktivitas login dan perangkat</strong><small>Simpan bukti aktivitas asing tanpa membagikan kode rahasia.</small></span><select data-session="activity"><option value="unknown">Belum dilakukan</option><option value="yes">Sudah dilakukan</option></select></label>
-    </div>
-    <div class="account-audit-actions"><button class="button button-primary" id="brd-session-report" type="button">Buat laporan insiden</button><button class="button" id="brd-session-reset" type="button">Reset</button></div>
-    <div class="account-audit-result" id="brd-session-result" aria-live="polite">Checklist belum dijalankan.</div>
+    <div class="account-audit-head"><div><span class="panel-index">02 / OAUTH REDIRECT</span><h2>OAuth Redirect & State — Demo</h2><p>Bandingkan redirect yang tervalidasi dan yang mencurigakan menggunakan alamat .invalid serta token tiruan.</p></div></div>
+    <div class="simulation-terminal" id="brd-sim-oauth"><p>Client: <code>brd-training-client</code></p><p>Redirect terdaftar: <code>https://client.demo.invalid/callback</code></p><p>State: <code>STATE-DEMO-001</code></p><p>Token demo: <code>FAKE_TOKEN_NOT_VALID</code></p><p>Status: menunggu simulasi.</p></div>
+    <div class="account-audit-actions"><button class="button button-primary" id="brd-sim-oauth-run" type="button">Uji dua skenario</button><button class="button" id="brd-sim-oauth-reset" type="button">Reset</button></div>
   </section>
   <section class="account-audit-workspace">
-    <div class="account-audit-head"><div><span class="panel-index">03 / PHISHING INDICATORS</span><h2>Login Link Safety Check</h2><p>Periksa alamat login sebelum dibuka. Tool tidak mengunjungi situs, mengikuti redirect, atau memeriksa reputasi domain.</p></div></div>
-    <div class="fp-field"><label for="brd-login-url">URL yang ingin diperiksa</label><input id="brd-login-url" type="url" placeholder="https://example.com/login"></div>
-    <div class="account-audit-actions"><button class="button button-primary" id="brd-login-run" type="button">Periksa indikator</button><button class="button" id="brd-login-clear" type="button">Bersihkan</button></div>
-    <div class="account-audit-result" id="brd-login-result" aria-live="polite">Belum ada pemeriksaan.</div>
+    <div class="account-audit-head"><div><span class="panel-index">03 / TRUSTED DEVICE</span><h2>Trusted Device Injection — Demo</h2><p>Simulasi inventaris perangkat dan keputusan persetujuan. Tidak mendaftarkan perangkat sungguhan.</p></div></div>
+    <div class="simulation-terminal" id="brd-sim-device"><p>Perangkat dikenal: TECNO Spark 20 · status: dipercaya</p><p>Perangkat baru: BRD-LAB-VM · status: belum dipercaya</p><p>Status: menunggu keputusan.</p></div>
+    <div class="account-audit-actions"><button class="button button-primary" id="brd-sim-device-approve" type="button">Simulasikan persetujuan</button><button class="button" id="brd-sim-device-deny" type="button">Tolak perangkat</button><button class="button" id="brd-sim-device-reset" type="button">Reset</button></div>
   </section>
-  <p class="account-audit-footnote">Batasan: seluruh hasil adalah indikator heuristik lokal. Tidak ada pengujian eksploit, phishing aktif, pencurian sesi, pemrosesan kredensial, atau koneksi ke akun media sosial.</p>
+  <section class="account-audit-workspace">
+    <div class="account-audit-head"><div><span class="panel-index">04 / REMOTE ACCESS</span><h2>RAT / Remote Access — Demo</h2><p>Menampilkan jejak aktivitas tiruan agar peserta mengenali indikator akses jarak jauh. Tidak ada shell, koneksi, atau ekstraksi data.</p></div></div>
+    <div class="simulation-terminal" id="brd-sim-rat"><p>Device: LAB-ANDROID-01 · owner: trainee</p><p>Remote service: <code>demo-agent.invalid</code> · status: inactive</p><p>File access: none · shell: disabled</p></div>
+    <div class="account-audit-actions"><button class="button button-primary" id="brd-sim-rat-run" type="button">Tampilkan event log</button><button class="button" id="brd-sim-rat-reset" type="button">Reset</button></div>
+  </section>
+  <section class="account-audit-workspace">
+    <div class="account-audit-head"><div><span class="panel-index">05 / PHISHING & 2FA</span><h2>Adversary-in-the-Middle / 2FA — Demo</h2><p>Latihan mengenali halaman login palsu. Form tidak menerima atau menyimpan input; gunakan tombol untuk melihat alur konseptual.</p></div></div>
+    <div class="simulation-terminal" id="brd-sim-phish"><p>Halaman latihan: <code>login.training.invalid</code></p><p>Domain resmi pembanding: <code>accounts.example.com</code></p><p>Indikator: domain tidak cocok · konteks tautan tidak tepercaya.</p><p>Status: belum dianalisis.</p></div>
+    <div class="account-audit-actions"><button class="button button-primary" id="brd-sim-phish-run" type="button">Analisis alur 2FA</button><button class="button" id="brd-sim-phish-reset" type="button">Reset</button></div>
+  </section>
+  <section class="account-audit-workspace">
+    <div class="account-audit-head"><div><span class="panel-index">06 / SIM SWAP</span><h2>SIM Swap — Decision Simulation</h2><p>Simulasi keputusan verifikasi operator dan respons pemilik akun. Tidak menghubungi operator atau mengubah nomor.</p></div></div>
+    <div class="simulation-terminal" id="brd-sim-sim"><p>Kasus: permintaan penggantian SIM yang tidak dikenali.</p><p>Kontrol: verifikasi identitas berlapis, notifikasi perubahan SIM, dan kanal pemulihan alternatif.</p><p>Status: menunggu skenario.</p></div>
+    <div class="account-audit-actions"><button class="button button-primary" id="brd-sim-sim-run" type="button">Jalankan skenario</button><button class="button" id="brd-sim-sim-reset" type="button">Reset</button></div>
+  </section>
+  <div class="account-audit-actions"><button class="button button-primary" id="brd-sim-export" type="button">Ekspor laporan simulasi JSON</button><button class="button" id="brd-sim-reset-all" type="button">Reset seluruh lab</button></div>
+  <div class="account-audit-result" id="brd-sim-summary" aria-live="polite">Belum ada skenario dijalankan.</div>
+  <p class="account-audit-footnote">Catatan keamanan: halaman ini adalah simulasi edukasi, bukan exploit kit. Gate password pada situs statis hanya menyembunyikan UI; bukan kontrol akses server yang kuat. Jangan simpan data rahasia di halaman ini.</p>
 </section>
 <section class="page-view" data-page="account-audit">
 <div class="page-intro"><div class="eyebrow"><span class="eyebrow-line"></span><span>BRD / RESTRICTED SECURITY</span></div><h1>Account <em>Security Audit.</em></h1><p>Audit defensif untuk mengevaluasi pengamanan akun milikmu. Semua jawaban diproses lokal di browser; jangan masukkan password, kode OTP, cookie, atau token.</p></div>
