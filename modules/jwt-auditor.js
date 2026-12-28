@@ -1,7 +1,8 @@
 (() => {
 "use strict";
 const $=id=>document.getElementById(id),sleep=ms=>new Promise(r=>setTimeout(r,ms)),enc=new TextEncoder(),dec=new TextDecoder("utf-8",{fatal:true});
-const WEAK_HMAC_SECRETS=new Set(["secret","password","123456","changeme","jwtsecret","your-256-bit-secret","development-secret","admin"]);\nconst SPECS={
+const WEAK_HMAC_SECRETS=new Set(["secret","password","123456","changeme","jwtsecret","your-256-bit-secret","development-secret","admin"]);
+const SPECS={
 HS256:{kind:"hmac",hash:"SHA-256"},HS384:{kind:"hmac",hash:"SHA-384"},HS512:{kind:"hmac",hash:"SHA-512"},
 RS256:{kind:"rsa",name:"RSASSA-PKCS1-v1_5",hash:"SHA-256"},RS384:{kind:"rsa",name:"RSASSA-PKCS1-v1_5",hash:"SHA-384"},RS512:{kind:"rsa",name:"RSASSA-PKCS1-v1_5",hash:"SHA-512"},
 PS256:{kind:"rsa",name:"RSA-PSS",hash:"SHA-256",saltLength:32},PS384:{kind:"rsa",name:"RSA-PSS",hash:"SHA-384",saltLength:48},PS512:{kind:"rsa",name:"RSA-PSS",hash:"SHA-512",saltLength:64},
