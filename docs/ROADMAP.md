@@ -230,3 +230,11 @@ Batas: KEV adalah katalog CVE yang diketahui dieksploitasi, bukan scanner aset. 
 - [x] K2 Sesi akses tab dan tombol kunci manual.
 - [ ] K3 Uji alur akses/salah sandi/lock pada Android Chrome dan desktop.
 - [ ] K4 Jika perlindungan data sungguhan dibutuhkan, pindahkan kontrol akses ke lapisan server/Cloudflare Access; jangan mengandalkan gate JavaScript.
+
+
+## Fase L — Account Security Audit
+- [x] L1 Checklist lokal 8 area: 2FA, password unik, sesi, recovery, aplikasi pihak ketiga, passkey, recovery codes, perangkat.
+- [x] L2 Skor indikatif, rekomendasi, reset, export JSON.
+- [x] L3 Password gate hanya pada halaman Account Audit; Footprint tidak lagi dikunci.
+- [ ] L4 Runtime QA Android Chrome/desktop.
+- [ ] L5 Evaluasi Cloudflare Access/server-side authentication jika perlu pembatasan publik yang sungguh-sungguh.
