@@ -4,7 +4,7 @@
   const SALT = "QlJELUN5YmVyLVRlYW0tc2Vuc2ktMjAyNi12MQ==";
   const EXPECTED = "mSGzFYFrQRR5bf0eMIMSQsGdllMK4JiC2o5e/mDJCUg=";
   const ITERATIONS = 310000;
-  let requestedRoute = "footprint";
+  let requestedRoute = "account-audit";
 
   const decode = (value) => Uint8Array.from(atob(value), (char) => char.charCodeAt(0));
   const encode = (value) => btoa(String.fromCharCode(...new Uint8Array(value)));
@@ -31,7 +31,7 @@
   if (topActions) topActions.insertBefore(lockButton, topActions.firstChild);
 
   function show(route) {
-    requestedRoute = route || "footprint";
+    requestedRoute = route || "account-audit";
     root.hidden = false;
     error.textContent = "";
     input.value = "";
