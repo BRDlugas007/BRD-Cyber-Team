@@ -259,3 +259,12 @@ Sumber feed: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vuln
 - [x] Akses tersimpan hanya selama sesi tab; tombol Kunci tools mengakhiri sesi akses dan kembali ke beranda.
 - [ ] Runtime QA Android/desktop belum dilakukan.
 - [!] Ini hanya penghalang UI pada situs statis: hash sandi dapat dianalisis/brute-force dan konten statis masih dapat diakses oleh orang yang memahami browser/source. Jangan simpan data rahasia di halaman ini. Proteksi sungguhan memerlukan autentikasi sisi server/Cloudflare Access.
+
+
+## Account Security Audit — 2026-12-28
+- [x] Tool Account Security Audit ditambahkan sebagai halaman terpisah dengan checklist 8 area keamanan akun.
+- [x] Penilaian checklist dan rekomendasi diproses lokal; laporan JSON dapat diekspor.
+- [x] Pengunci sandi dialihkan dari Footprint ke Account Security Audit; Footprint kembali tidak terkunci.
+- [x] Tool tidak meminta password, OTP, recovery code, cookie, atau token.
+- [ ] Runtime QA Android/desktop dan deployment preview belum diverifikasi.
+- [!] Gate masih client-side pada situs statis dan bukan kontrol akses kuat terhadap source/asset publik.
