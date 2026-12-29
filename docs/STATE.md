@@ -123,6 +123,12 @@ Penerimaan pengguna hanya berlaku pada pengujian yang benar-benar dikonfirmasi. 
 - Memperbaiki router hash untuk lima kategori tools: klik kategori kini tetap berada di halaman Tools dan menggulir ke grup kategori yang dipilih.
 - Status: pemilik proyek telah memeriksa hasil pada web dan menyatakan perbaikan beres. Kode heading, routing kategori, dan dokumentasi berada di branch `cloudflare-preview`.
 
+## Perapihan kategori dan panel tools — 2026-12-30
+- Seluruh 12 panel kerja dipindahkan ke dalam lima grup kategori yang sama dengan kartu katalog: Encoding & Token, Password & Cryptography, QR Intelligence, Image & Privacy, dan Threat Analysis.
+- Filter kategori kini menyembunyikan/menampilkan kartu dan panel kerja sebagai satu grup; seluruh ID panel, tombol pembuka, dan implementasi tool dipertahankan.
+- Perubahan dibuat pada worktree terpisah dari branch cloudflare-preview; belum dipush atau dideploy. Pemeriksaan struktur dan sintaks dicatat setelah QA.
+
+
 
 ## Audit repository dan sinkronisasi dokumentasi — 2026-12-24
 - Repository diperiksa pada branch `cloudflare-preview`; HEAD saat pencatatan awal audit: `78551f72f4f7278eb6d56d66a861dad5c2c4141f`. Perubahan audit lanjutan dicatat setelah commit tersebut.
@@ -299,3 +305,5 @@ Audit dilakukan terhadap metadata GitHub, daftar branch, Git tree, `README.md`, 
 - [x] Static parse/syntax JavaScript lulus untuk `modules/jwt-auditor.js`, `assets/js/app.js`, dan `assets/i18n/strings.js`; pemeriksaan HTML menemukan 0 duplicate ID, urutan pemuatan modul sebelum app benar, dan pemeriksaan source menemukan tidak ada `innerHTML`, network call, atau browser storage pada modul JWT.
 - [ ] Test vector kriptografi lintas algoritma, malformed/oversized input, serta runtime QA Android Chrome/desktop belum dicatat lulus.
 - [!] Gunakan hanya token uji non-rahasia. Jangan memasukkan access/refresh token produksi atau secret produksi ke tool browser.
+
+[executed on device: kali (a06561c0-20eb-4646-bc8a-033a738dc601)]
