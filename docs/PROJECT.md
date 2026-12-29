@@ -10,7 +10,7 @@
 
 Dokumen ini menjadi acuan proyek. Jika pesan lama atau jawaban AI bertentangan dengan keputusan yang tercatat, keputusan di dokumen kerja terbaru menjadi acuan. Usulan, asumsi, dan hal yang belum diverifikasi tidak boleh dianggap sebagai keputusan terkunci.
 
-Versi 1.1 adalah dokumen kerja terbaru. Versi 1.0 harus tetap diarsipkan dan tidak diubah. Perubahan keputusan dicatat di `DECISIONS.md`.
+Versi 1.1 adalah dokumen kerja terbaru. Versi 1.0 harus tetap diarsipkan dan tidak diubah.
 
 ## 1. Ringkasan dan tujuan
 
@@ -155,7 +155,6 @@ Struktur awal pada dokumen v1.1 adalah rancangan. Struktur aktual repository saa
     ├── ROADMAP.md
     ├── RULES.md
     ├── STATE.md
-    └── DECISIONS.md
 ```
 
 Aturan teknis:
