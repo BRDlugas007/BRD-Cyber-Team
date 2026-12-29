@@ -119,9 +119,6 @@ Login, komunitas, layanan, panel admin, pembayaran, dan fitur premium tetap ditu
 
 **Keputusan awal Fase I:** HIBP breach-search API tidak digunakan karena akses API akun membutuhkan autentikasi dan subscription tier. Pwned Passwords gratis tetapi memeriksa password, bukan riwayat breach email. Maigret dan Sherlock hanya kandidat engine lokal terpisah, bukan integrasi static-site. WhatsMyName upstream diarsipkan pada November 2026 sehingga tidak dipilih sebagai engine utama. Workspace v1 telah diimplementasikan dan dipublikasikan ke preview branch. Tidak ada API, backend, integrasi otomatis, atau deployment production.
 
-Dokumen spesifikasi: `docs/DIGITAL-FOOTPRINT-SPEC.md`.
-Riset sumber: `docs/FOOTPRINT-SOURCE-RESEARCH.md`.
-QA: `docs/FOOTPRINT-WORKSPACE-QA.md`.
 
 
 ## Perbaikan bug katalog tools — 2026-12-24
@@ -159,7 +156,7 @@ Fase I adalah workstream terpisah yang sudah memiliki Workspace v1; posisinya di
 
 ## Companion Android — BRD Wireless Auditor
 - [x] Fondasi proyek APK native terpisah dan layar discovery Wi-Fi awal dibuat di `mobile/wireless-auditor/`.
-- [ ] Build APK dan uji fisik belum dilakukan; ikuti `docs/WIRELESS-AUDITOR-ROADMAP.md`.
+- [ ] Build APK dan uji fisik belum dilakukan; detail proyek tersedia di `mobile/wireless-auditor/README.md`.
 - [ ] Integrasi web melalui JSON lokal belum dimulai.
 - [ ] Tidak ada backend atau layanan berbayar; semua tahap tunduk pada gerbang Rp0.
 
