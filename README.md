@@ -54,15 +54,9 @@ Struktur berikut diverifikasi dari Git tree branch `cloudflare-preview` pada 29 
     ├── ROADMAP.md
     ├── RULES.md
     ├── STATE.md
-    ├── DECISIONS.md
     ├── PHASE-D-SPEC.md
     ├── PENTEST-TOOLS-MASTER-SPEC.md
-    ├── DIGITAL-FOOTPRINT-SPEC.md
     ├── SOCMINT-MASTER-SPEC.md
-    ├── WIRELESS-AUDITOR-SPEC.md
-    ├── WIRELESS-AUDITOR-ROADMAP.md
-    ├── FOOTPRINT-SOURCE-RESEARCH.md
-    ├── FOOTPRINT-WORKSPACE-QA.md
     └── archive/README.md
 ```
 
@@ -91,16 +85,11 @@ Biaya proyek wajib **Rp0**. Dilarang menambahkan metode pembayaran, billing, lay
 - [Roadmap](docs/ROADMAP.md)
 - [Status proyek](docs/STATE.md)
 - [Aturan Pengerjaan](docs/RULES.md)
-- [Log Keputusan](docs/DECISIONS.md)
 - [Spesifikasi Fase D](docs/PHASE-D-SPEC.md)
-- [Spesifikasi Digital Footprint](docs/DIGITAL-FOOTPRINT-SPEC.md)
-- [Riset sumber Footprint](docs/FOOTPRINT-SOURCE-RESEARCH.md)
-- [Catatan QA Footprint](docs/FOOTPRINT-WORKSPACE-QA.md)
 
 **Catatan:** deployment preview yang berhasil tidak otomatis membuktikan semua fitur lolos QA. `README.md`, `STATE.md`, dan `ROADMAP.md` pada branch ini adalah catatan kerja aktif; branch `main` belum disinkronkan. Repository ini **public** (terverifikasi melalui metadata GitHub). Pekerjaan dan dokumentasi aktif berada di `cloudflare-preview`; `main` sengaja tidak diubah dan dapat tertinggal sampai ada persetujuan eksplisit untuk sinkronisasi.
 
 ## Companion Android
 
-Proyek APK native terpisah berada di `mobile/wireless-auditor/`. Tahap awal Wireless Auditor mengumpulkan metadata access point melalui API Android; belum ada APK terbangun atau uji perangkat. Spesifikasi dan tahapan: [Wireless Auditor Spec](docs/WIRELESS-AUDITOR-SPEC.md) dan [Roadmap](docs/WIRELESS-AUDITOR-ROADMAP.md).
 
 Status tambahan Wireless Auditor: discovery Android dan ekspor JSON lokal dengan konfirmasi privasi sudah ditulis; build APK, uji perangkat, dan importer web masih terbuka.
