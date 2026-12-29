@@ -58,7 +58,6 @@ Audit dan perapihan proyek pada branch `cloudflare-preview`: sinkronisasi dokume
 - Fase H ditambahkan ke roadmap setelah fase yang sudah ada. Belum ada kode, library, halaman, atau deployment BRD Image Intelligence yang dibuat.
 
 ## Keputusan terkunci
-Lihat `DECISIONS.md`. Jangan mengubah keputusan tanpa persetujuan dan catatan baru.
 
 ## Masalah terbuka
 - Review UI oleh pemilik proyek sudah disetujui untuk saat ini; cakupan uji formal lintas browser/perangkat tidak dicatat secara terpisah.
@@ -82,7 +81,6 @@ Penerimaan pengguna hanya berlaku pada pengujian yang benar-benar dikonfirmasi. 
 
 ## Riwayat rencana awal — BRD Digital Footprint Intelligence (snapshot 13 Desember 2026; telah digantikan bagian implementasi di bawah)
 - Arah produk disetujui untuk dirancang sebagai satu workspace empat identitas: nomor HP, email, username, dan nama/alias.
-- Dokumen spesifikasi: `docs/DIGITAL-FOOTPRINT-SPEC.md`.
 - Branch kerja: `cloudflare-preview` saja.
 - Status pada tanggal catatan ini: riset awal dan dokumentasi selesai; implementasi belum dimulai. Status terkini dicatat pada bagian “Implementasi Footprint Workspace v1” di bawah.
 - Model awal: static/local-first, tanpa backend, database, login, analytics, atau penyimpanan persisten. Empat input diproses dalam satu case; bukti dimasukkan/diperiksa secara manual melalui sumber publik.
@@ -95,7 +93,6 @@ Penerimaan pengguna hanya berlaku pada pengujian yang benar-benar dikonfirmasi. 
 
 
 ## Pembaruan riset sumber — 2026-12-13
-- Riset awal empat identitas sudah dicatat dalam docs/FOOTPRINT-SOURCE-RESEARCH.md.
 - Phone: AduanNomor adalah rujukan resmi untuk cek laporan nomor seluler; live flow/API belum terverifikasi. CekRekening hanya untuk rekening/e-wallet/crypto wallet, bukan nomor telepon. Google libphonenumber Apache-2.0 adalah kandidat parsing/validasi offline, tetapi ukuran/runtime JavaScript belum lolos evaluasi; carrier mapping hanya range operator asal, bukan operator saat ini.
 - Email: exact-match public search dapat dibuat sebagai tautan klik pengguna. HIBP account-breach API memerlukan API key dan subscription; Pwned Passwords API gratis tetapi memeriksa password, bukan email. Tidak ada integrasi breach API.
 - Username: Maigret dan Sherlock MIT-licensed CLI Python; keduanya melakukan pemeriksaan ke situs eksternal sehingga tidak ditanam/diaktifkan otomatis dalam static page BRD. Hanya kandidat engine lokal terpisah.
@@ -180,7 +177,7 @@ Penerimaan pengguna hanya berlaku pada pengujian yang benar-benar dikonfirmasi. 
 - [ ] Ekspor/impor JSON, findings engine, laporan, dan retest belum diimplementasikan.
 - [ ] Monitor mode/raw frame tidak termasuk kemampuan fondasi ini dan tidak dijanjikan.
 
-Dokumen acuan: `docs/WIRELESS-AUDITOR-SPEC.md`, `docs/WIRELESS-AUDITOR-ROADMAP.md`, dan `mobile/wireless-auditor/README.md`. Tidak ada layanan berbayar atau backend baru yang ditambahkan.
+Dokumen acuan: `mobile/wireless-auditor/README.md`. Tidak ada layanan berbayar atau backend baru yang ditambahkan.
 
 
 ### Update Wireless Auditor — 24 Desember 2026
