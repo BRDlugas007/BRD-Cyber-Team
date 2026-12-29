@@ -117,6 +117,67 @@
               <article class="tool-card"><div class="tool-top"><span class="tool-symbol mint">↔</span><span class="tool-id">BRD-001</span></div><span class="tool-category">ENCODE / DECODE</span><h3>Base64 & URL Encoder</h3><p data-i18n="base64Desc">Encode dan decode teks, termasuk karakter Unicode.</p><span class="tool-status"><i></i><span data-i18n="testing">Uji coba</span></span><button class="button button-primary" type="button" id="open-encoder-tool" aria-controls="encoder-tool" data-i18n="openTool">Buka tool</button></article>
               <article class="tool-card"><div class="tool-top"><span class="tool-symbol purple">{ }</span><span class="tool-id">BRD-002</span></div><span class="tool-category">TOKEN INSPECTOR</span><h3>JWT Decoder</h3><p data-i18n="jwtDesc">Baca header dan payload JWT tanpa memverifikasi tanda tangan.</p><span class="tool-status"><i></i><span data-i18n="testing">Uji coba</span></span><button class="button button-primary" type="button" id="open-jwt-tool" aria-controls="jwt-tool" data-i18n="openTool">Buka tool</button></article>
             </div>
+
+            <section class="empty-panel tool-panel" id="encoder-tool" aria-labelledby="encoder-title">
+              <div>
+                <span class="quick-meta">BRD-001 / ENCODER & DECODER</span>
+                <h2 id="encoder-title" data-i18n="encoderTitle">Encoder / Decoder</h2>
+                <p data-i18n="encoderIntro">Proses teks langsung di browser. Pilih Base64 atau URL, lalu tentukan encode atau decode.</p>
+              </div>
+              <div class="filter-row tool-filter-row" role="group" aria-label="Encoder mode">
+                <button class="lang-toggle button-primary" type="button" data-encoder-mode="base64-encode" aria-pressed="true" data-i18n="base64Encode">Base64 Encode</button>
+                <button class="lang-toggle" type="button" data-encoder-mode="base64-decode" data-i18n="base64Decode">Base64 Decode</button>
+                <button class="lang-toggle" type="button" data-encoder-mode="url-encode" data-i18n="urlEncode">URL Encode</button>
+                <button class="lang-toggle" type="button" data-encoder-mode="url-decode" data-i18n="urlDecode">URL Decode</button>
+              </div>
+              <label for="encoder-input" data-i18n="encoderInputLabel">Teks masukan</label>
+              <textarea id="encoder-input" rows="6" spellcheck="false" data-i18n-placeholder="encoderInputPlaceholder" placeholder="Masukkan teks di sini..." class="tool-field tool-field--input tool-field--130"></textarea>
+              <div class="tool-actions">
+                <button class="button button-primary" type="button" id="encoder-run" data-i18n="runTool">Proses</button>
+                <button class="lang-toggle" type="button" id="encoder-clear" data-i18n="clearTool">Bersihkan</button>
+              </div>
+              <label for="encoder-output" data-i18n="encoderOutputLabel">Hasil</label>
+              <textarea id="encoder-output" rows="6" readonly spellcheck="false" data-i18n-placeholder="encoderOutputPlaceholder" placeholder="Hasil akan muncul di sini..." class="tool-field tool-field--output tool-field--130"></textarea>
+              <p id="encoder-status" role="status" aria-live="polite" data-i18n="encoderIdle">Pilih operasi untuk memulai.</p>
+              <p data-i18n="encoderWarning">Catatan: Base64 bukan enkripsi. URL Encode menggunakan encodeURIComponent untuk satu komponen URL; bukan encoder seluruh URL atau format form (+ untuk spasi). Jangan gunakan untuk menyembunyikan data rahasia.</p>
+            </section>
+            <section class="empty-panel tool-panel" id="jwt-tool" aria-labelledby="jwt-title">
+              <div>
+                <span class="quick-meta">BRD-002 / TOKEN INSPECTOR</span>
+                <h2 id="jwt-title" data-i18n="jwtTitle">JWT Decoder</h2>
+                <p data-i18n="jwtIntro">Baca header dan payload JWT tiga bagian secara lokal di browser.</p>
+              </div>
+              <label for="jwt-input" data-i18n="jwtInputLabel">JWT token</label>
+              <textarea id="jwt-input" rows="5" spellcheck="false" autocomplete="off" data-i18n-placeholder="jwtInputPlaceholder" placeholder="Tempel token JWT di sini..." class="tool-field tool-field--input tool-field--110"></textarea>
+              <label for="jwt-verify-key">Verification key (opsional)</label>
+              <textarea id="jwt-verify-key" rows="3" spellcheck="false" autocomplete="off" class="tool-field tool-field--input" placeholder="HMAC secret (teks) atau public JWK JSON. Kunci diproses lokal."></textarea>
+              <p class="jwt-key-note">Signature hanya dapat diverifikasi jika kunci yang benar diberikan. Untuk RSA/EC gunakan public JWK; jangan masukkan private key atau secret produksi.</p>
+              <div class="tool-actions">
+                <button class="button button-primary" type="button" id="jwt-run">Start Active Audit</button>
+                <button class="lang-toggle" type="button" id="jwt-clear" data-i18n="clearTool">Bersihkan</button>
+              </div>
+              <div class="jwt-terminal-wrap">
+                <div class="jwt-terminal-head"><span>BRD / AUDIT TERMINAL</span><span id="jwt-progress-label">READY</span></div>
+                <progress class="jwt-progress" id="jwt-progress" max="100" value="0" aria-label="Audit progress"></progress>
+                <div class="jwt-terminal" id="jwt-terminal" role="log" aria-live="polite" aria-relevant="additions"><span class="jwt-terminal-cursor">_</span></div>
+              </div>
+              <div class="jwt-token-map" id="jwt-token-map" hidden aria-label="JWT segments"></div>
+              <div class="jwt-audit-results" id="jwt-audit-results" hidden>
+                <div class="jwt-result-head"><strong>Audit findings</strong><span id="jwt-verdict" class="jwt-verdict">PENDING</span></div>
+                <div id="jwt-findings"></div>
+                <div class="jwt-result-actions">
+                  <button class="lang-toggle" type="button" id="jwt-copy-report">Copy Report</button>
+                  <button class="button button-primary" type="button" id="jwt-copy-fix">Copy Fix</button>
+                </div>
+              </div>
+              <label for="jwt-header" data-i18n="jwtHeaderLabel">Header (JSON)</label>
+              <textarea id="jwt-header" rows="5" readonly spellcheck="false" data-i18n-placeholder="jwtHeaderPlaceholder" placeholder="Header akan muncul di sini..." class="tool-field tool-field--output tool-field--100"></textarea>
+              <label for="jwt-payload" data-i18n="jwtPayloadLabel">Payload (JSON)</label>
+              <textarea id="jwt-payload" rows="7" readonly spellcheck="false" data-i18n-placeholder="jwtPayloadPlaceholder" placeholder="Payload akan muncul di sini..." class="tool-field tool-field--output tool-field--120"></textarea>
+              <p id="jwt-time-info" aria-live="polite"></p>
+              <p id="jwt-status" role="status" aria-live="polite" data-i18n="jwtIdle">Masukkan token untuk memulai audit.</p>
+              <p class="jwt-key-note">Catatan: decoding bukan validasi. Tidak ada brute-force secret, request jaringan, penyimpanan token, atau pengiriman token ke server. Klaim issuer/audience yang hanya hadir belum dianggap benar tanpa nilai pembanding tepercaya.</p>
+            </section>
           </section>
           <section class="tool-group" id="password-crypto" aria-labelledby="password-crypto-title">
             <div class="tool-group-heading"><div><span class="tool-group-index">02 / CATEGORY</span><h2 id="password-crypto-title" data-i18n="catCrypto">Password & Cryptography</h2><p data-i18n="catCryptoDesc"></p></div><span class="tool-group-count">02 TOOLS</span></div>
@@ -124,6 +185,65 @@
               <article class="tool-card"><div class="tool-top"><span class="tool-symbol amber">⌑</span><span class="tool-id">BRD-003</span></div><span class="tool-category">PASSWORD</span><h3>Password Generator</h3><p data-i18n="passwordDesc">Buat password acak menggunakan Web Crypto di browser.</p><span class="tool-status"><i></i><span data-i18n="testing">Uji coba</span></span><button class="button button-primary" type="button" id="open-password-tool" aria-controls="password-tool" data-i18n="openTool">Buka tool</button></article>
               <article class="tool-card"><div class="tool-top"><span class="tool-symbol blue">#</span><span class="tool-id">BRD-004</span></div><span class="tool-category">CRYPTOGRAPHY</span><h3>Hash Generator</h3><p data-i18n="hashDesc">Hitung hash SHA-1, SHA-256, SHA-384, dan SHA-512.</p><span class="tool-status"><i></i><span data-i18n="testing">Uji coba</span></span><button class="button button-primary" type="button" id="open-hash-tool" aria-controls="hash-tool" data-i18n="openTool">Buka tool</button></article>
             </div>
+
+            <section class="empty-panel tool-panel" id="password-tool" aria-labelledby="password-title">
+              <div>
+                <span class="quick-meta">BRD-003 / PASSWORD GENERATOR</span>
+                <h2 id="password-title" data-i18n="passwordTitle">Password Generator</h2>
+                <p data-i18n="passwordIntro">Buat password acak di browser menggunakan sumber acak kriptografis.</p>
+              </div>
+              <label for="password-length" data-i18n="passwordLengthLabel">Panjang password (8–128)</label>
+              <input id="password-length" type="number" min="8" max="128" step="1" value="20" inputmode="numeric" class="tool-field tool-field--number">
+              <div class="tool-options-grid">
+                <label><input id="password-uppercase" type="checkbox" checked> <span data-i18n="passwordUppercase">Huruf besar (A–Z)</span></label>
+                <label><input id="password-lowercase" type="checkbox" checked> <span data-i18n="passwordLowercase">Huruf kecil (a–z)</span></label>
+                <label><input id="password-digits" type="checkbox" checked> <span data-i18n="passwordDigits">Angka (0–9)</span></label>
+                <label><input id="password-symbols" type="checkbox" checked> <span data-i18n="passwordSymbols">Simbol</span></label>
+              </div>
+              <div class="tool-actions">
+                <button class="button button-primary" type="button" id="password-generate" data-i18n="generatePassword">Buat password</button>
+                <button class="lang-toggle" type="button" id="password-clear" data-i18n="clearTool">Bersihkan</button>
+              </div>
+              <label for="password-output" data-i18n="passwordOutputLabel">Password hasil</label>
+              <textarea id="password-output" rows="3" readonly spellcheck="false" autocomplete="off" data-i18n-placeholder="passwordOutputPlaceholder" placeholder="Password akan muncul di sini..." class="tool-field tool-field--output tool-field--76"></textarea>
+              <p id="password-status" role="status" aria-live="polite" data-i18n="passwordIdle">Pilih opsi lalu buat password.</p>
+              <p data-i18n="passwordWarning">Password dibuat di browser dan tidak disimpan atau dikirim. Salin dan simpan di pengelola password tepercaya. Jika sumber acak kriptografis tidak tersedia, tool tidak akan memakai pengganti yang lebih lemah.</p>
+            </section>
+            <section class="empty-panel tool-panel" id="hash-tool" aria-labelledby="hash-title">
+              <div>
+                <span class="quick-meta">BRD-004 / HASH GENERATOR</span>
+                <h2 id="hash-title" data-i18n="hashTitle">Hash Generator</h2>
+                <p data-i18n="hashIntro">Hitung digest SHA untuk teks atau file langsung di browser.</p>
+              </div>
+              <label for="hash-algorithm" data-i18n="hashAlgorithmLabel">Algoritma hash</label>
+              <select id="hash-algorithm" class="tool-field tool-field--select">
+                <option value="SHA-256" selected>SHA-256</option>
+                <option value="SHA-384">SHA-384</option>
+                <option value="SHA-512">SHA-512</option>
+                <option value="SHA-1">SHA-1</option>
+              </select>
+              <label for="hash-source" data-i18n="hashSourceLabel">Jenis masukan</label>
+              <select id="hash-source" class="tool-field tool-field--select">
+                <option value="text" data-i18n="hashTextOption">Teks</option>
+                <option value="file" data-i18n="hashFileOption">File</option>
+              </select>
+              <div id="hash-text-wrap">
+                <label for="hash-text" data-i18n="hashTextLabel">Teks masukan</label>
+                <textarea id="hash-text" rows="5" spellcheck="false" data-i18n-placeholder="hashTextPlaceholder" placeholder="Masukkan teks..." class="tool-field tool-field--input tool-field--110"></textarea>
+              </div>
+              <div id="hash-file-wrap" hidden>
+                <label for="hash-file" data-i18n="hashFileLabel">Pilih file</label>
+                <input id="hash-file" type="file" class="tool-field tool-field--file">
+              </div>
+              <div class="tool-actions">
+                <button class="button button-primary" type="button" id="hash-run" data-i18n="calculateHash">Hitung hash</button>
+                <button class="lang-toggle" type="button" id="hash-clear" data-i18n="clearTool">Bersihkan</button>
+              </div>
+              <label for="hash-output" data-i18n="hashOutputLabel">Hasil hash (hex)</label>
+              <textarea id="hash-output" rows="4" readonly spellcheck="false" data-i18n-placeholder="hashOutputPlaceholder" placeholder="Hasil hash akan muncul di sini..." class="tool-field tool-field--output tool-field--88"></textarea>
+              <p id="hash-status" role="status" aria-live="polite" data-i18n="hashIdle">Pilih algoritma dan masukan, lalu hitung hash.</p>
+              <p data-i18n="hashWarning">Pemrosesan lokal di browser. SHA-1 sudah lemah dan tidak disarankan untuk keamanan modern. Hash file memuat seluruh file ke memori; file besar dapat membebani perangkat. Hash bukan enkripsi dan tidak membuktikan file aman.</p>
+            </section>
           </section>
           <section class="tool-group" id="qr-intelligence" aria-labelledby="qr-intelligence-title">
             <div class="tool-group-heading"><div><span class="tool-group-index">03 / CATEGORY</span><h2 id="qr-intelligence-title" data-i18n="catQr">QR Intelligence</h2><p data-i18n="catQrDesc"></p></div><span class="tool-group-count">02 TOOLS</span></div>
@@ -131,6 +251,26 @@
               <article class="tool-card"><div class="tool-top"><span class="tool-symbol mint">▦</span><span class="tool-id">BRD-005</span></div><span class="tool-category">QR / GENERATOR</span><h3 data-i18n="qrGenTitle">QR Generator</h3><p data-i18n="qrGenDesc">Buat QR Code dari teks atau URL secara lokal.</p><span class="tool-status"><i></i><span data-i18n="testing">Uji coba</span></span><button class="button button-primary" type="button" id="open-qr-generator-tool" aria-controls="qr-generator-tool" data-i18n="openTool">Buka tool</button></article>
               <article class="tool-card"><div class="tool-top"><span class="tool-symbol blue">⌗</span><span class="tool-id">BRD-008</span></div><span class="tool-category">QR / READER</span><h3 data-i18n="qrReaderTitle">QR Reader</h3><p data-i18n="qrReaderDesc">Baca QR Code dari gambar yang dipilih.</p><span class="tool-status"><i></i><span data-i18n="testing">Uji coba</span></span><button class="button button-primary" type="button" id="open-qr-reader-tool" aria-controls="qr-reader-tool" data-i18n="openTool">Buka tool</button></article>
             </div>
+
+            <section class="empty-panel tool-panel" id="qr-generator-tool" aria-labelledby="qr-generator-title">
+              <div><span class="quick-meta">BRD-005 / QR GENERATOR</span><h2 id="qr-generator-title" data-i18n="qrGenTitle">QR Generator</h2><p data-i18n="qrGenIntro">Buat QR Code dari teks atau URL langsung di browser.</p></div>
+              <label for="qr-generator-input" data-i18n="qrGenInputLabel">Teks atau URL</label>
+              <textarea id="qr-generator-input" rows="4" maxlength="1500" data-i18n-placeholder="qrGenInputPlaceholder" placeholder="Masukkan teks atau URL..." class="tool-field tool-field--input tool-field--100"></textarea>
+              <div class="tool-actions"><button class="button button-primary" type="button" id="qr-generator-run" data-i18n="qrGenRun">Buat QR</button><button class="lang-toggle" type="button" id="qr-generator-clear" data-i18n="clearTool">Bersihkan</button></div>
+              <img id="qr-generator-preview" alt="QR Code preview" hidden class="tool-preview">
+              <a id="qr-generator-download" class="button button-primary" hidden download="brd-qr.png" data-i18n="qrGenDownload">Unduh PNG</a>
+              <p id="qr-generator-status" role="status" aria-live="polite" data-i18n="qrGenIdle">Masukkan teks atau URL untuk membuat QR.</p>
+              <p data-i18n="qrGenWarning">QR menyimpan isi input apa adanya. Periksa tujuan URL sebelum membagikan. Teks panjang atau Unicode dapat menghasilkan QR yang lebih padat; jangan masukkan rahasia.</p>
+            </section>
+            <section class="empty-panel tool-panel" id="qr-reader-tool" aria-labelledby="qr-reader-title">
+              <div><span class="quick-meta">BRD-008 / QR READER</span><h2 id="qr-reader-title" data-i18n="qrReaderTitle">QR Reader</h2><p data-i18n="qrReaderIntro">Baca QR Code dari gambar di perangkat tanpa membuka tautan otomatis.</p></div>
+              <label for="qr-reader-file" data-i18n="qrReaderFileLabel">Pilih gambar QR</label>
+              <input id="qr-reader-file" type="file" accept="image/jpeg,image/png,image/webp" class="tool-field tool-field--file">
+              <div class="tool-actions"><button class="button button-primary" type="button" id="qr-reader-run" data-i18n="qrReaderRun">Baca QR</button><button class="lang-toggle" type="button" id="qr-reader-clear" data-i18n="clearTool">Bersihkan</button><button class="button button-primary" type="button" id="qr-reader-analyze-url" disabled data-i18n="qrReaderAnalyzeUrl">Analisis di Anatomi URL</button></div>
+              <textarea id="qr-reader-output" rows="5" readonly spellcheck="false" data-i18n-placeholder="qrReaderOutputPlaceholder" placeholder="Isi QR akan muncul di sini..." class="tool-field tool-field--output tool-field--120"></textarea>
+              <p id="qr-reader-status" role="status" aria-live="polite" data-i18n="qrReaderIdle">Pilih gambar yang berisi QR Code.</p>
+              <p data-i18n="qrReaderWarning">Hasil QR ditampilkan sebagai teks. Jangan buka tautan atau jalankan perintah sebelum memeriksa isinya. Tidak menggunakan kamera.</p>
+            </section>
           </section>
           <section class="tool-group" id="image-privacy" aria-labelledby="image-privacy-title">
             <div class="tool-group-heading"><div><span class="tool-group-index">04 / CATEGORY</span><h2 id="image-privacy-title" data-i18n="catImage">Image & Privacy</h2><p data-i18n="catImageDesc"></p></div><span class="tool-group-count">02 TOOLS</span></div>
@@ -138,6 +278,26 @@
               <article class="tool-card"><div class="tool-top"><span class="tool-symbol purple">▧</span><span class="tool-id">BRD-006</span></div><span class="tool-category">IMAGE / INSPECTOR</span><h3 data-i18n="exifTitle">EXIF Analyzer</h3><p data-i18n="exifDesc">Baca metadata EXIF dasar dari foto JPEG.</p><span class="tool-status"><i></i><span data-i18n="testing">Uji coba</span></span><button class="button button-primary" type="button" id="open-exif-tool" aria-controls="exif-tool" data-i18n="openTool">Buka tool</button></article>
               <article class="tool-card"><div class="tool-top"><span class="tool-symbol amber">◈</span><span class="tool-id">BRD-007</span></div><span class="tool-category">IMAGE / PRIVACY</span><h3 data-i18n="cleanerTitle">Metadata Cleaner</h3><p data-i18n="cleanerDesc">Buat ulang gambar untuk menghapus metadata yang didukung.</p><span class="tool-status"><i></i><span data-i18n="testing">Uji coba</span></span><button class="button button-primary" type="button" id="open-metadata-cleaner-tool" aria-controls="metadata-cleaner-tool" data-i18n="openTool">Buka tool</button></article>
             </div>
+
+            <section class="empty-panel tool-panel" id="exif-tool" aria-labelledby="exif-title">
+              <div><span class="quick-meta">BRD-006 / EXIF ANALYZER</span><h2 id="exif-title" data-i18n="exifTitle">EXIF Analyzer</h2><p data-i18n="exifIntro">Baca metadata EXIF dasar dari foto JPEG secara lokal.</p></div>
+              <label for="exif-file" data-i18n="exifFileLabel">Pilih foto JPEG</label>
+              <input id="exif-file" type="file" accept=".jpg,.jpeg,image/jpeg" class="tool-field tool-field--file">
+              <div class="tool-actions"><button class="button button-primary" type="button" id="exif-run" data-i18n="exifRun">Analisis metadata</button><button class="lang-toggle" type="button" id="exif-clear" data-i18n="clearTool">Bersihkan</button></div>
+              <textarea id="exif-output" rows="9" readonly spellcheck="false" data-i18n-placeholder="exifOutputPlaceholder" placeholder="Hasil metadata akan muncul di sini..." class="tool-field tool-field--output tool-field--180"></textarea>
+              <p id="exif-status" role="status" aria-live="polite" data-i18n="exifIdle">Pilih foto JPEG untuk memulai.</p>
+              <p data-i18n="exifWarning">Hanya membaca sebagian tag EXIF pada JPEG. GPS dapat mengungkap lokasi sensitif. Metadata yang tidak ditemukan bukan bukti foto tidak memiliki metadata lain.</p>
+            </section>
+            <section class="empty-panel tool-panel" id="metadata-cleaner-tool" aria-labelledby="cleaner-title">
+              <div><span class="quick-meta">BRD-007 / METADATA CLEANER</span><h2 id="cleaner-title" data-i18n="cleanerTitle">Metadata Cleaner</h2><p data-i18n="cleanerIntro">Buat ulang gambar di browser untuk membuang metadata yang tidak ikut proses ekspor.</p></div>
+              <label for="cleaner-file" data-i18n="cleanerFileLabel">Pilih gambar (JPEG, PNG, WebP)</label>
+              <input id="cleaner-file" type="file" accept="image/jpeg,image/png,image/webp" class="tool-field tool-field--file">
+              <div class="tool-actions"><button class="button button-primary" type="button" id="cleaner-run" data-i18n="cleanerRun">Bersihkan metadata</button><button class="lang-toggle" type="button" id="cleaner-clear" data-i18n="clearTool">Bersihkan</button></div>
+              <img id="cleaner-preview" alt="Cleaned image preview" hidden class="tool-image-preview">
+              <a id="cleaner-download" class="button button-primary" hidden download="brd-cleaned-image.png" data-i18n="cleanerDownload">Unduh gambar bersih</a>
+              <p id="cleaner-status" role="status" aria-live="polite" data-i18n="cleanerIdle">Pilih gambar untuk memulai.</p>
+              <p data-i18n="cleanerWarning">Gambar dibuat ulang melalui Canvas. Format dan kualitas dapat berubah; animasi, profil warna, dan metadata khusus mungkin hilang. JPEG, PNG, dan WebP saja; batas file 15 MB. Periksa hasil sebelum membagikan.</p>
+            </section>
           </section>
           <section class="tool-group" id="threat-analysis" aria-labelledby="threat-analysis-title">
             <div class="tool-group-heading"><div><span class="tool-group-index">05 / CATEGORY</span><h2 id="threat-analysis-title" data-i18n="catThreat">Threat Analysis</h2><p data-i18n="catThreatDesc"></p></div><span class="tool-group-count" data-group-count></span></div>
@@ -147,200 +307,45 @@
               <article class="tool-card"><div class="tool-top"><span class="tool-symbol purple">✉</span><span class="tool-id">BRD-011</span></div><span class="tool-category">EMAIL / INSPECTOR</span><h3 data-i18n="emailAnalyzerTitle">Email Header Analyzer</h3><p data-i18n="emailAnalyzerDesc">Baca struktur header dan klaim autentikasi yang tercantum.</p><span class="tool-status"><i></i><span data-i18n="testing">Uji coba</span></span><button class="button button-primary" type="button" id="open-email-analyzer" data-i18n="openTool">Buka tool</button></article>
               <article class="tool-card"><div class="tool-top"><span class="tool-symbol blue">⌗</span><span class="tool-id">BRD-012</span></div><span class="tool-category">IOC / EXTRACTOR</span><h3 data-i18n="iocExtractorTitle">IOC Extractor & Defang</h3><p data-i18n="iocExtractorDesc">Ekstrak kandidat indikator dan tampilkan dalam bentuk aman.</p><span class="tool-status"><i></i><span data-i18n="testing">Uji coba</span></span><button class="button button-primary" type="button" id="open-ioc-extractor" data-i18n="openTool">Buka tool</button></article>
             </div>
-          </section>
-                    <section class="empty-panel tool-panel" id="encoder-tool" aria-labelledby="encoder-title">
-            <div>
-              <span class="quick-meta">BRD-001 / ENCODER & DECODER</span>
-              <h2 id="encoder-title" data-i18n="encoderTitle">Encoder / Decoder</h2>
-              <p data-i18n="encoderIntro">Proses teks langsung di browser. Pilih Base64 atau URL, lalu tentukan encode atau decode.</p>
-            </div>
-            <div class="filter-row tool-filter-row" role="group" aria-label="Encoder mode">
-              <button class="lang-toggle button-primary" type="button" data-encoder-mode="base64-encode" aria-pressed="true" data-i18n="base64Encode">Base64 Encode</button>
-              <button class="lang-toggle" type="button" data-encoder-mode="base64-decode" data-i18n="base64Decode">Base64 Decode</button>
-              <button class="lang-toggle" type="button" data-encoder-mode="url-encode" data-i18n="urlEncode">URL Encode</button>
-              <button class="lang-toggle" type="button" data-encoder-mode="url-decode" data-i18n="urlDecode">URL Decode</button>
-            </div>
-            <label for="encoder-input" data-i18n="encoderInputLabel">Teks masukan</label>
-            <textarea id="encoder-input" rows="6" spellcheck="false" data-i18n-placeholder="encoderInputPlaceholder" placeholder="Masukkan teks di sini..." class="tool-field tool-field--input tool-field--130"></textarea>
-            <div class="tool-actions">
-              <button class="button button-primary" type="button" id="encoder-run" data-i18n="runTool">Proses</button>
-              <button class="lang-toggle" type="button" id="encoder-clear" data-i18n="clearTool">Bersihkan</button>
-            </div>
-            <label for="encoder-output" data-i18n="encoderOutputLabel">Hasil</label>
-            <textarea id="encoder-output" rows="6" readonly spellcheck="false" data-i18n-placeholder="encoderOutputPlaceholder" placeholder="Hasil akan muncul di sini..." class="tool-field tool-field--output tool-field--130"></textarea>
-            <p id="encoder-status" role="status" aria-live="polite" data-i18n="encoderIdle">Pilih operasi untuk memulai.</p>
-            <p data-i18n="encoderWarning">Catatan: Base64 bukan enkripsi. URL Encode menggunakan encodeURIComponent untuk satu komponen URL; bukan encoder seluruh URL atau format form (+ untuk spasi). Jangan gunakan untuk menyembunyikan data rahasia.</p>
-          </section>
-          <section class="empty-panel tool-panel" id="jwt-tool" aria-labelledby="jwt-title">
-            <div>
-              <span class="quick-meta">BRD-002 / TOKEN INSPECTOR</span>
-              <h2 id="jwt-title" data-i18n="jwtTitle">JWT Decoder</h2>
-              <p data-i18n="jwtIntro">Baca header dan payload JWT tiga bagian secara lokal di browser.</p>
-            </div>
-            <label for="jwt-input" data-i18n="jwtInputLabel">JWT token</label>
-            <textarea id="jwt-input" rows="5" spellcheck="false" autocomplete="off" data-i18n-placeholder="jwtInputPlaceholder" placeholder="Tempel token JWT di sini..." class="tool-field tool-field--input tool-field--110"></textarea>
-            <label for="jwt-verify-key">Verification key (opsional)</label>
-            <textarea id="jwt-verify-key" rows="3" spellcheck="false" autocomplete="off" class="tool-field tool-field--input" placeholder="HMAC secret (teks) atau public JWK JSON. Kunci diproses lokal."></textarea>
-            <p class="jwt-key-note">Signature hanya dapat diverifikasi jika kunci yang benar diberikan. Untuk RSA/EC gunakan public JWK; jangan masukkan private key atau secret produksi.</p>
-            <div class="tool-actions">
-              <button class="button button-primary" type="button" id="jwt-run">Start Active Audit</button>
-              <button class="lang-toggle" type="button" id="jwt-clear" data-i18n="clearTool">Bersihkan</button>
-            </div>
-            <div class="jwt-terminal-wrap">
-              <div class="jwt-terminal-head"><span>BRD / AUDIT TERMINAL</span><span id="jwt-progress-label">READY</span></div>
-              <progress class="jwt-progress" id="jwt-progress" max="100" value="0" aria-label="Audit progress"></progress>
-              <div class="jwt-terminal" id="jwt-terminal" role="log" aria-live="polite" aria-relevant="additions"><span class="jwt-terminal-cursor">_</span></div>
-            </div>
-            <div class="jwt-token-map" id="jwt-token-map" hidden aria-label="JWT segments"></div>
-            <div class="jwt-audit-results" id="jwt-audit-results" hidden>
-              <div class="jwt-result-head"><strong>Audit findings</strong><span id="jwt-verdict" class="jwt-verdict">PENDING</span></div>
-              <div id="jwt-findings"></div>
-              <div class="jwt-result-actions">
-                <button class="lang-toggle" type="button" id="jwt-copy-report">Copy Report</button>
-                <button class="button button-primary" type="button" id="jwt-copy-fix">Copy Fix</button>
-              </div>
-            </div>
-            <label for="jwt-header" data-i18n="jwtHeaderLabel">Header (JSON)</label>
-            <textarea id="jwt-header" rows="5" readonly spellcheck="false" data-i18n-placeholder="jwtHeaderPlaceholder" placeholder="Header akan muncul di sini..." class="tool-field tool-field--output tool-field--100"></textarea>
-            <label for="jwt-payload" data-i18n="jwtPayloadLabel">Payload (JSON)</label>
-            <textarea id="jwt-payload" rows="7" readonly spellcheck="false" data-i18n-placeholder="jwtPayloadPlaceholder" placeholder="Payload akan muncul di sini..." class="tool-field tool-field--output tool-field--120"></textarea>
-            <p id="jwt-time-info" aria-live="polite"></p>
-            <p id="jwt-status" role="status" aria-live="polite" data-i18n="jwtIdle">Masukkan token untuk memulai audit.</p>
-            <p class="jwt-key-note">Catatan: decoding bukan validasi. Tidak ada brute-force secret, request jaringan, penyimpanan token, atau pengiriman token ke server. Klaim issuer/audience yang hanya hadir belum dianggap benar tanpa nilai pembanding tepercaya.</p>
-          </section>
-          <section class="empty-panel tool-panel" id="password-tool" aria-labelledby="password-title">
-            <div>
-              <span class="quick-meta">BRD-003 / PASSWORD GENERATOR</span>
-              <h2 id="password-title" data-i18n="passwordTitle">Password Generator</h2>
-              <p data-i18n="passwordIntro">Buat password acak di browser menggunakan sumber acak kriptografis.</p>
-            </div>
-            <label for="password-length" data-i18n="passwordLengthLabel">Panjang password (8–128)</label>
-            <input id="password-length" type="number" min="8" max="128" step="1" value="20" inputmode="numeric" class="tool-field tool-field--number">
-            <div class="tool-options-grid">
-              <label><input id="password-uppercase" type="checkbox" checked> <span data-i18n="passwordUppercase">Huruf besar (A–Z)</span></label>
-              <label><input id="password-lowercase" type="checkbox" checked> <span data-i18n="passwordLowercase">Huruf kecil (a–z)</span></label>
-              <label><input id="password-digits" type="checkbox" checked> <span data-i18n="passwordDigits">Angka (0–9)</span></label>
-              <label><input id="password-symbols" type="checkbox" checked> <span data-i18n="passwordSymbols">Simbol</span></label>
-            </div>
-            <div class="tool-actions">
-              <button class="button button-primary" type="button" id="password-generate" data-i18n="generatePassword">Buat password</button>
-              <button class="lang-toggle" type="button" id="password-clear" data-i18n="clearTool">Bersihkan</button>
-            </div>
-            <label for="password-output" data-i18n="passwordOutputLabel">Password hasil</label>
-            <textarea id="password-output" rows="3" readonly spellcheck="false" autocomplete="off" data-i18n-placeholder="passwordOutputPlaceholder" placeholder="Password akan muncul di sini..." class="tool-field tool-field--output tool-field--76"></textarea>
-            <p id="password-status" role="status" aria-live="polite" data-i18n="passwordIdle">Pilih opsi lalu buat password.</p>
-            <p data-i18n="passwordWarning">Password dibuat di browser dan tidak disimpan atau dikirim. Salin dan simpan di pengelola password tepercaya. Jika sumber acak kriptografis tidak tersedia, tool tidak akan memakai pengganti yang lebih lemah.</p>
-          </section>
-          <section class="empty-panel tool-panel" id="hash-tool" aria-labelledby="hash-title">
-            <div>
-              <span class="quick-meta">BRD-004 / HASH GENERATOR</span>
-              <h2 id="hash-title" data-i18n="hashTitle">Hash Generator</h2>
-              <p data-i18n="hashIntro">Hitung digest SHA untuk teks atau file langsung di browser.</p>
-            </div>
-            <label for="hash-algorithm" data-i18n="hashAlgorithmLabel">Algoritma hash</label>
-            <select id="hash-algorithm" class="tool-field tool-field--select">
-              <option value="SHA-256" selected>SHA-256</option>
-              <option value="SHA-384">SHA-384</option>
-              <option value="SHA-512">SHA-512</option>
-              <option value="SHA-1">SHA-1</option>
-            </select>
-            <label for="hash-source" data-i18n="hashSourceLabel">Jenis masukan</label>
-            <select id="hash-source" class="tool-field tool-field--select">
-              <option value="text" data-i18n="hashTextOption">Teks</option>
-              <option value="file" data-i18n="hashFileOption">File</option>
-            </select>
-            <div id="hash-text-wrap">
-              <label for="hash-text" data-i18n="hashTextLabel">Teks masukan</label>
-              <textarea id="hash-text" rows="5" spellcheck="false" data-i18n-placeholder="hashTextPlaceholder" placeholder="Masukkan teks..." class="tool-field tool-field--input tool-field--110"></textarea>
-            </div>
-            <div id="hash-file-wrap" hidden>
-              <label for="hash-file" data-i18n="hashFileLabel">Pilih file</label>
-              <input id="hash-file" type="file" class="tool-field tool-field--file">
-            </div>
-            <div class="tool-actions">
-              <button class="button button-primary" type="button" id="hash-run" data-i18n="calculateHash">Hitung hash</button>
-              <button class="lang-toggle" type="button" id="hash-clear" data-i18n="clearTool">Bersihkan</button>
-            </div>
-            <label for="hash-output" data-i18n="hashOutputLabel">Hasil hash (hex)</label>
-            <textarea id="hash-output" rows="4" readonly spellcheck="false" data-i18n-placeholder="hashOutputPlaceholder" placeholder="Hasil hash akan muncul di sini..." class="tool-field tool-field--output tool-field--88"></textarea>
-            <p id="hash-status" role="status" aria-live="polite" data-i18n="hashIdle">Pilih algoritma dan masukan, lalu hitung hash.</p>
-            <p data-i18n="hashWarning">Pemrosesan lokal di browser. SHA-1 sudah lemah dan tidak disarankan untuk keamanan modern. Hash file memuat seluruh file ke memori; file besar dapat membebani perangkat. Hash bukan enkripsi dan tidak membuktikan file aman.</p>
+
+            <section class="empty-panel tool-panel" id="url-analyzer-tool">
+              <div><span class="quick-meta">BRD-009 / URL ANALYSIS</span><h2 data-i18n="urlAnalyzerTitle">Anatomi URL & Ghost-meter</h2><p data-i18n="urlAnalyzerIntro">Urai URL tanpa mengunjungi alamat tersebut.</p></div>
+              <label for="url-analyzer-input" data-i18n="urlAnalyzerInputLabel">URL lengkap</label>
+              <textarea id="url-analyzer-input" rows="3" maxlength="8192" spellcheck="false" data-i18n-placeholder="urlAnalyzerInputPlaceholder" placeholder="https://example.com/path?x=1" class="tool-field tool-field--input"></textarea>
+              <div class="tool-actions"><button class="button button-primary" type="button" id="url-analyzer-run" data-i18n="urlAnalyzerRun">Analisis URL</button><button class="lang-toggle" type="button" id="url-analyzer-clear" data-i18n="clearTool">Bersihkan</button></div>
+              <textarea id="url-analyzer-output" rows="12" readonly spellcheck="false" data-i18n-placeholder="urlAnalyzerOutputPlaceholder" placeholder="Hasil analisis akan muncul di sini..." class="tool-field tool-field--output"></textarea>
+              <p id="url-analyzer-status" role="status" aria-live="polite" data-i18n="urlAnalyzerIdle">Masukkan URL lengkap untuk memulai.</p>
+              <p data-i18n="urlAnalyzerWarning">Ghost-meter adalah skor perhatian heuristik, bukan probabilitas atau jaminan keamanan. URL tidak dibuka dan reputasi domain tidak diperiksa.</p>
+            </section>
+            <section class="empty-panel tool-panel" id="scam-analyzer-tool">
+              <div><span class="quick-meta">BRD-010 / TEXT ANALYSIS</span><h2 data-i18n="scamAnalyzerTitle">Scam Text Analyzer</h2><p data-i18n="scamAnalyzerIntro">Periksa pola bahasa yang sering muncul pada pesan mencurigakan.</p></div>
+              <label for="scam-analyzer-input" data-i18n="scamAnalyzerInputLabel">Teks pesan</label>
+              <textarea id="scam-analyzer-input" rows="6" maxlength="20000" spellcheck="false" data-i18n-placeholder="scamAnalyzerInputPlaceholder" placeholder="Tempel teks pesan di sini..." class="tool-field tool-field--input"></textarea>
+              <div class="tool-actions"><button class="button button-primary" type="button" id="scam-analyzer-run" data-i18n="scamAnalyzerRun">Analisis teks</button><button class="lang-toggle" type="button" id="scam-analyzer-clear" data-i18n="clearTool">Bersihkan</button></div>
+              <textarea id="scam-analyzer-output" rows="10" readonly spellcheck="false" data-i18n-placeholder="scamAnalyzerOutputPlaceholder" placeholder="Temuan akan muncul di sini..." class="tool-field tool-field--output"></textarea>
+              <p id="scam-analyzer-status" role="status" aria-live="polite" data-i18n="scamAnalyzerIdle">Masukkan teks untuk memulai.</p>
+              <p data-i18n="scamAnalyzerWarning">Analisis berbasis pola lokal. Hasil bisa salah positif atau melewatkan modus baru; bukan vonis penipuan.</p>
+            </section>
+            <section class="empty-panel tool-panel" id="email-analyzer-tool">
+              <div><span class="quick-meta">BRD-011 / EMAIL HEADER</span><h2 data-i18n="emailAnalyzerTitle">Email Header Analyzer</h2><p data-i18n="emailAnalyzerIntro">Baca header email mentah tanpa mengirimkannya ke mana pun.</p></div>
+              <label for="email-analyzer-input" data-i18n="emailAnalyzerInputLabel">Header email mentah</label>
+              <textarea id="email-analyzer-input" rows="8" maxlength="50000" spellcheck="false" data-i18n-placeholder="emailAnalyzerInputPlaceholder" placeholder="From: sender@example.com" class="tool-field tool-field--input"></textarea>
+              <div class="tool-actions"><button class="button button-primary" type="button" id="email-analyzer-run" data-i18n="emailAnalyzerRun">Analisis header</button><button class="lang-toggle" type="button" id="email-analyzer-clear" data-i18n="clearTool">Bersihkan</button></div>
+              <textarea id="email-analyzer-output" rows="12" readonly spellcheck="false" data-i18n-placeholder="emailAnalyzerOutputPlaceholder" placeholder="Hasil header akan muncul di sini..." class="tool-field tool-field--output"></textarea>
+              <p id="email-analyzer-status" role="status" aria-live="polite" data-i18n="emailAnalyzerIdle">Tempel header email untuk memulai.</p>
+              <p data-i18n="emailAnalyzerWarning">Authentication-Results adalah klaim dari header. BRD tidak menjalankan SPF, DKIM, atau DMARC dan tidak dapat memastikan keaslian header.</p>
+            </section>
+            <section class="empty-panel tool-panel" id="ioc-extractor-tool">
+              <div><span class="quick-meta">BRD-012 / IOC EXTRACTOR</span><h2 data-i18n="iocExtractorTitle">IOC Extractor & Defang</h2><p data-i18n="iocExtractorIntro">Ekstrak kandidat URL, domain, IP, dan hash dari teks.</p></div>
+              <label for="ioc-extractor-input" data-i18n="iocExtractorInputLabel">Teks sumber</label>
+              <textarea id="ioc-extractor-input" rows="8" maxlength="50000" spellcheck="false" data-i18n-placeholder="iocExtractorInputPlaceholder" placeholder="Tempel teks atau indikator di sini..." class="tool-field tool-field--input"></textarea>
+              <div class="tool-actions"><button class="button button-primary" type="button" id="ioc-extractor-run" data-i18n="iocExtractorRun">Ekstrak IOC</button><button class="lang-toggle" type="button" id="ioc-extractor-clear" data-i18n="clearTool">Bersihkan</button></div>
+              <textarea id="ioc-extractor-output" rows="12" readonly spellcheck="false" data-i18n-placeholder="iocExtractorOutputPlaceholder" placeholder="Indikator akan muncul di sini..." class="tool-field tool-field--output"></textarea>
+              <p id="ioc-extractor-status" role="status" aria-live="polite" data-i18n="iocExtractorIdle">Tempel teks untuk memulai.</p>
+              <p data-i18n="iocExtractorWarning">Hasil adalah kandidat berdasarkan pola teks. Tidak ada DNS, WHOIS, reputasi, koneksi, atau pemindaian target.</p>
+            </section>
           </section>
 
-          <section class="empty-panel tool-panel" id="qr-generator-tool" aria-labelledby="qr-generator-title">
-            <div><span class="quick-meta">BRD-005 / QR GENERATOR</span><h2 id="qr-generator-title" data-i18n="qrGenTitle">QR Generator</h2><p data-i18n="qrGenIntro">Buat QR Code dari teks atau URL langsung di browser.</p></div>
-            <label for="qr-generator-input" data-i18n="qrGenInputLabel">Teks atau URL</label>
-            <textarea id="qr-generator-input" rows="4" maxlength="1500" data-i18n-placeholder="qrGenInputPlaceholder" placeholder="Masukkan teks atau URL..." class="tool-field tool-field--input tool-field--100"></textarea>
-            <div class="tool-actions"><button class="button button-primary" type="button" id="qr-generator-run" data-i18n="qrGenRun">Buat QR</button><button class="lang-toggle" type="button" id="qr-generator-clear" data-i18n="clearTool">Bersihkan</button></div>
-            <img id="qr-generator-preview" alt="QR Code preview" hidden class="tool-preview">
-            <a id="qr-generator-download" class="button button-primary" hidden download="brd-qr.png" data-i18n="qrGenDownload">Unduh PNG</a>
-            <p id="qr-generator-status" role="status" aria-live="polite" data-i18n="qrGenIdle">Masukkan teks atau URL untuk membuat QR.</p>
-            <p data-i18n="qrGenWarning">QR menyimpan isi input apa adanya. Periksa tujuan URL sebelum membagikan. Teks panjang atau Unicode dapat menghasilkan QR yang lebih padat; jangan masukkan rahasia.</p>
-          </section>
-          <section class="empty-panel tool-panel" id="exif-tool" aria-labelledby="exif-title">
-            <div><span class="quick-meta">BRD-006 / EXIF ANALYZER</span><h2 id="exif-title" data-i18n="exifTitle">EXIF Analyzer</h2><p data-i18n="exifIntro">Baca metadata EXIF dasar dari foto JPEG secara lokal.</p></div>
-            <label for="exif-file" data-i18n="exifFileLabel">Pilih foto JPEG</label>
-            <input id="exif-file" type="file" accept=".jpg,.jpeg,image/jpeg" class="tool-field tool-field--file">
-            <div class="tool-actions"><button class="button button-primary" type="button" id="exif-run" data-i18n="exifRun">Analisis metadata</button><button class="lang-toggle" type="button" id="exif-clear" data-i18n="clearTool">Bersihkan</button></div>
-            <textarea id="exif-output" rows="9" readonly spellcheck="false" data-i18n-placeholder="exifOutputPlaceholder" placeholder="Hasil metadata akan muncul di sini..." class="tool-field tool-field--output tool-field--180"></textarea>
-            <p id="exif-status" role="status" aria-live="polite" data-i18n="exifIdle">Pilih foto JPEG untuk memulai.</p>
-            <p data-i18n="exifWarning">Hanya membaca sebagian tag EXIF pada JPEG. GPS dapat mengungkap lokasi sensitif. Metadata yang tidak ditemukan bukan bukti foto tidak memiliki metadata lain.</p>
-          </section>
-          <section class="empty-panel tool-panel" id="metadata-cleaner-tool" aria-labelledby="cleaner-title">
-            <div><span class="quick-meta">BRD-007 / METADATA CLEANER</span><h2 id="cleaner-title" data-i18n="cleanerTitle">Metadata Cleaner</h2><p data-i18n="cleanerIntro">Buat ulang gambar di browser untuk membuang metadata yang tidak ikut proses ekspor.</p></div>
-            <label for="cleaner-file" data-i18n="cleanerFileLabel">Pilih gambar (JPEG, PNG, WebP)</label>
-            <input id="cleaner-file" type="file" accept="image/jpeg,image/png,image/webp" class="tool-field tool-field--file">
-            <div class="tool-actions"><button class="button button-primary" type="button" id="cleaner-run" data-i18n="cleanerRun">Bersihkan metadata</button><button class="lang-toggle" type="button" id="cleaner-clear" data-i18n="clearTool">Bersihkan</button></div>
-            <img id="cleaner-preview" alt="Cleaned image preview" hidden class="tool-image-preview">
-            <a id="cleaner-download" class="button button-primary" hidden download="brd-cleaned-image.png" data-i18n="cleanerDownload">Unduh gambar bersih</a>
-            <p id="cleaner-status" role="status" aria-live="polite" data-i18n="cleanerIdle">Pilih gambar untuk memulai.</p>
-            <p data-i18n="cleanerWarning">Gambar dibuat ulang melalui Canvas. Format dan kualitas dapat berubah; animasi, profil warna, dan metadata khusus mungkin hilang. JPEG, PNG, dan WebP saja; batas file 15 MB. Periksa hasil sebelum membagikan.</p>
-          </section>
-          <section class="empty-panel tool-panel" id="qr-reader-tool" aria-labelledby="qr-reader-title">
-            <div><span class="quick-meta">BRD-008 / QR READER</span><h2 id="qr-reader-title" data-i18n="qrReaderTitle">QR Reader</h2><p data-i18n="qrReaderIntro">Baca QR Code dari gambar di perangkat tanpa membuka tautan otomatis.</p></div>
-            <label for="qr-reader-file" data-i18n="qrReaderFileLabel">Pilih gambar QR</label>
-            <input id="qr-reader-file" type="file" accept="image/jpeg,image/png,image/webp" class="tool-field tool-field--file">
-            <div class="tool-actions"><button class="button button-primary" type="button" id="qr-reader-run" data-i18n="qrReaderRun">Baca QR</button><button class="lang-toggle" type="button" id="qr-reader-clear" data-i18n="clearTool">Bersihkan</button><button class="button button-primary" type="button" id="qr-reader-analyze-url" disabled data-i18n="qrReaderAnalyzeUrl">Analisis di Anatomi URL</button></div>
-            <textarea id="qr-reader-output" rows="5" readonly spellcheck="false" data-i18n-placeholder="qrReaderOutputPlaceholder" placeholder="Isi QR akan muncul di sini..." class="tool-field tool-field--output tool-field--120"></textarea>
-            <p id="qr-reader-status" role="status" aria-live="polite" data-i18n="qrReaderIdle">Pilih gambar yang berisi QR Code.</p>
-            <p data-i18n="qrReaderWarning">Hasil QR ditampilkan sebagai teks. Jangan buka tautan atau jalankan perintah sebelum memeriksa isinya. Tidak menggunakan kamera.</p>
-          </section>
-          <section class="empty-panel tool-panel" id="url-analyzer-tool">
-            <div><span class="quick-meta">BRD-009 / URL ANALYSIS</span><h2 data-i18n="urlAnalyzerTitle">Anatomi URL & Ghost-meter</h2><p data-i18n="urlAnalyzerIntro">Urai URL tanpa mengunjungi alamat tersebut.</p></div>
-            <label for="url-analyzer-input" data-i18n="urlAnalyzerInputLabel">URL lengkap</label>
-            <textarea id="url-analyzer-input" rows="3" maxlength="8192" spellcheck="false" data-i18n-placeholder="urlAnalyzerInputPlaceholder" placeholder="https://example.com/path?x=1" class="tool-field tool-field--input"></textarea>
-            <div class="tool-actions"><button class="button button-primary" type="button" id="url-analyzer-run" data-i18n="urlAnalyzerRun">Analisis URL</button><button class="lang-toggle" type="button" id="url-analyzer-clear" data-i18n="clearTool">Bersihkan</button></div>
-            <textarea id="url-analyzer-output" rows="12" readonly spellcheck="false" data-i18n-placeholder="urlAnalyzerOutputPlaceholder" placeholder="Hasil analisis akan muncul di sini..." class="tool-field tool-field--output"></textarea>
-            <p id="url-analyzer-status" role="status" aria-live="polite" data-i18n="urlAnalyzerIdle">Masukkan URL lengkap untuk memulai.</p>
-            <p data-i18n="urlAnalyzerWarning">Ghost-meter adalah skor perhatian heuristik, bukan probabilitas atau jaminan keamanan. URL tidak dibuka dan reputasi domain tidak diperiksa.</p>
-          </section>
-          <section class="empty-panel tool-panel" id="scam-analyzer-tool">
-            <div><span class="quick-meta">BRD-010 / TEXT ANALYSIS</span><h2 data-i18n="scamAnalyzerTitle">Scam Text Analyzer</h2><p data-i18n="scamAnalyzerIntro">Periksa pola bahasa yang sering muncul pada pesan mencurigakan.</p></div>
-            <label for="scam-analyzer-input" data-i18n="scamAnalyzerInputLabel">Teks pesan</label>
-            <textarea id="scam-analyzer-input" rows="6" maxlength="20000" spellcheck="false" data-i18n-placeholder="scamAnalyzerInputPlaceholder" placeholder="Tempel teks pesan di sini..." class="tool-field tool-field--input"></textarea>
-            <div class="tool-actions"><button class="button button-primary" type="button" id="scam-analyzer-run" data-i18n="scamAnalyzerRun">Analisis teks</button><button class="lang-toggle" type="button" id="scam-analyzer-clear" data-i18n="clearTool">Bersihkan</button></div>
-            <textarea id="scam-analyzer-output" rows="10" readonly spellcheck="false" data-i18n-placeholder="scamAnalyzerOutputPlaceholder" placeholder="Temuan akan muncul di sini..." class="tool-field tool-field--output"></textarea>
-            <p id="scam-analyzer-status" role="status" aria-live="polite" data-i18n="scamAnalyzerIdle">Masukkan teks untuk memulai.</p>
-            <p data-i18n="scamAnalyzerWarning">Analisis berbasis pola lokal. Hasil bisa salah positif atau melewatkan modus baru; bukan vonis penipuan.</p>
-          </section>
-          <section class="empty-panel tool-panel" id="email-analyzer-tool">
-            <div><span class="quick-meta">BRD-011 / EMAIL HEADER</span><h2 data-i18n="emailAnalyzerTitle">Email Header Analyzer</h2><p data-i18n="emailAnalyzerIntro">Baca header email mentah tanpa mengirimkannya ke mana pun.</p></div>
-            <label for="email-analyzer-input" data-i18n="emailAnalyzerInputLabel">Header email mentah</label>
-            <textarea id="email-analyzer-input" rows="8" maxlength="50000" spellcheck="false" data-i18n-placeholder="emailAnalyzerInputPlaceholder" placeholder="From: sender@example.com" class="tool-field tool-field--input"></textarea>
-            <div class="tool-actions"><button class="button button-primary" type="button" id="email-analyzer-run" data-i18n="emailAnalyzerRun">Analisis header</button><button class="lang-toggle" type="button" id="email-analyzer-clear" data-i18n="clearTool">Bersihkan</button></div>
-            <textarea id="email-analyzer-output" rows="12" readonly spellcheck="false" data-i18n-placeholder="emailAnalyzerOutputPlaceholder" placeholder="Hasil header akan muncul di sini..." class="tool-field tool-field--output"></textarea>
-            <p id="email-analyzer-status" role="status" aria-live="polite" data-i18n="emailAnalyzerIdle">Tempel header email untuk memulai.</p>
-            <p data-i18n="emailAnalyzerWarning">Authentication-Results adalah klaim dari header. BRD tidak menjalankan SPF, DKIM, atau DMARC dan tidak dapat memastikan keaslian header.</p>
-          </section>
-          <section class="empty-panel tool-panel" id="ioc-extractor-tool">
-            <div><span class="quick-meta">BRD-012 / IOC EXTRACTOR</span><h2 data-i18n="iocExtractorTitle">IOC Extractor & Defang</h2><p data-i18n="iocExtractorIntro">Ekstrak kandidat URL, domain, IP, dan hash dari teks.</p></div>
-            <label for="ioc-extractor-input" data-i18n="iocExtractorInputLabel">Teks sumber</label>
-            <textarea id="ioc-extractor-input" rows="8" maxlength="50000" spellcheck="false" data-i18n-placeholder="iocExtractorInputPlaceholder" placeholder="Tempel teks atau indikator di sini..." class="tool-field tool-field--input"></textarea>
-            <div class="tool-actions"><button class="button button-primary" type="button" id="ioc-extractor-run" data-i18n="iocExtractorRun">Ekstrak IOC</button><button class="lang-toggle" type="button" id="ioc-extractor-clear" data-i18n="clearTool">Bersihkan</button></div>
-            <textarea id="ioc-extractor-output" rows="12" readonly spellcheck="false" data-i18n-placeholder="iocExtractorOutputPlaceholder" placeholder="Indikator akan muncul di sini..." class="tool-field tool-field--output"></textarea>
-            <p id="ioc-extractor-status" role="status" aria-live="polite" data-i18n="iocExtractorIdle">Tempel teks untuk memulai.</p>
-            <p data-i18n="iocExtractorWarning">Hasil adalah kandidat berdasarkan pola teks. Tidak ada DNS, WHOIS, reputasi, koneksi, atau pemindaian target.</p>
-          </section>
           <div class="notice-strip"><span class="notice-icon">i</span><p data-i18n="toolDisclaimer">Katalog ini adalah daftar rencana, bukan fitur aktif. Jangan masukkan token, password, atau data rahasia ke tool yang belum tersedia.</p></div>
         </section>
 
@@ -388,7 +393,6 @@
         </section>
         </section>
 
-        
 <section class="page-view" data-page="account-defense">
   <div class="page-intro"><div class="eyebrow"><span class="eyebrow-line"></span><span>BRD / RESTRICTED TRAINING</span></div><h1>Account <em>Takeover Simulation.</em></h1><p>Lab simulasi berdasarkan topik dokumen: cookie/session, OAuth, trusted device, remote access, phishing/2FA, dan SIM swap. Semua skenario memakai data fiktif, berjalan lokal, dan tidak terhubung ke akun atau layanan nyata.</p></div>
   <div class="account-audit-warning">MODE SIMULASI — jangan masukkan password, OTP, cookie, token, nomor telepon, atau data akun asli. Tidak ada cookie browser yang dibaca, tidak ada data yang dikirim, dan tidak ada eksploit yang dijalankan.</div>
@@ -550,3 +554,5 @@
   </nav>
 </body>
 </html>
+
+[executed on device: kali (a06561c0-20eb-4646-bc8a-033a738dc601)]
