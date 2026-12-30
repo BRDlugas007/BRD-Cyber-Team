@@ -51,7 +51,7 @@ Implementasi C1–C4 tersedia di preview. QA manual pengguna yang dikonfirmasi t
 **Gerbang Fase C:** Implementasi C1–C4 tersedia di preview dan pengguna telah menyatakan C4 berfungsi; C3 juga telah diterima. Fase C ditutup berdasarkan QA dan penerimaan yang dikonfirmasi. GPS C2 belum terkonfirmasi, serta QA desktop/PC dan variasi browser/file yang tidak disebutkan tetap belum diuji.
 
 ## Fase D — Analisis
-Implementasi seluruh D1–D5 tersedia di branch `cloudflare-preview`. QA manual/runtime masih menunggu pengujian browser.
+Implementasi seluruh D1–D5 tersedia di branch `cloudflare-preview`. Fungsi utama D1–D5 telah diuji melalui Chromium lokal pada 30 Desember 2026; edge case, desktop/perangkat nyata, dan browser lain tetap terbuka.
 - [x] D1 Anatomi URL dan Ghost-meter — parsing URL lokal dan skor perhatian heuristik.
 - [x] D2 Scam Text Analyzer — pencocokan pola lokal, menampilkan alasan dan kutipan.
 - [x] D3 Email Header Analyzer — parsing header, Received, field berulang, dan klaim Authentication-Results; tidak memverifikasi SPF/DKIM/DMARC.
@@ -62,7 +62,7 @@ Implementasi seluruh D1–D5 tersedia di branch `cloudflare-preview`. QA manual/
 
 **QA Engine sementara:** halaman `/qa/` hanya untuk pengujian internal preview, tidak ditautkan di navigasi, memakai data dummy dan tab same-origin. Halaman tidak memiliki autentikasi; `noindex` bukan kontrol akses. Jangan masukkan data pribadi/rahasia. Hapus QA Engine setelah hasil QA diterima dan laporan akhir disimpan di luar engine.
 
-**QA runtime:** belum dapat dinyatakan lulus dari audit kode saja. Jalankan tujuh tes di browser (struktur, D1 valid, D1 invalid, D2, D3, D4, D5). Jangan mengklaim fungsi runtime lulus sebelum hasil browser benar-benar diperoleh. Spesifikasi dan test vector: `docs/PHASE-D-SPEC.md`.
+**QA runtime fungsi utama:** Chromium lokal telah menguji D1 valid, D2, D3, D4, dan D5 bridge. D5 bridge mengisi URL Analyzer dari hasil QR HTTP(S) tanpa membuka tautan. Skenario invalid/edge case dan QA Android/desktop tetap terbuka. Spesifikasi dan test vector: `docs/PHASE-D-SPEC.md`.
 
 ## Fase E — Edukasi
 - [x] E1 Kerangka halaman Belajar — halaman Belajar aktif di navigasi yang sudah ada, dengan pengantar, bagian tutorial, bagian panduan keamanan, dan tautan ke katalog/analisis.

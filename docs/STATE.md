@@ -36,9 +36,19 @@ Audit dan perapihan proyek pada branch `cloudflare-preview`: sinkronisasi dokume
 - [x] C4 — QR Reader membaca QR dari file JPEG/PNG/WebP melalui jsQR 1.4.0 (Apache-2.0); hanya unggah gambar, tanpa kamera dan tanpa membuka tautan otomatis. Pengguna mengonfirmasi QA manual: “QR udh ok”.
 - [x] Fase C — implementasi C1–C4 tersedia di preview dan QA pengguna yang dikonfirmasi selesai. Pengujian yang tidak disebutkan (termasuk desktop dan GPS C2) tidak dianggap telah dilakukan.
 
+## Browser QA fungsi utama — 30 Desember 2026
+- [x] Chromium lokal menguji fungsi utama 12 tool katalog: Encoder/Decoder, JWT Decoder, Password Generator, Hash Generator, QR Generator, EXIF Analyzer, Metadata Cleaner, QR Reader, Anatomi URL, Scam Text Analyzer, Email Header Analyzer, dan IOC Extractor.
+- [x] Encoder Unicode menghasilkan Base64 `QlJEIPCfjI8=`; JWT valid tiga segmen membaca header/payload dan menyatakan signature belum diverifikasi tanpa key; Password menghasilkan password 20 karakter; Hash SHA-256 `abc` menghasilkan digest standar.
+- [x] Perbaikan JWT edge-case: Base64URL JSON yang dapat didekode tetapi bukan UTF-8 JSON sekarang menampilkan pesan `Invalid Base64URL JSON segment.` alih-alih error teknis `TextDecoder`; valid JWT tetap berjalan normal.
+- [x] QR Generator membuat preview PNG; QR Reader membaca kembali teks Unicode `BRD Cyber Team QR Test 🌏`; Metadata Cleaner membuat ulang JPEG dan menampilkan link unduhan; EXIF test vector minimal membaca `Make: TEST`.
+- [x] URL Analyzer menghasilkan komponen/skor; Scam Analyzer menemukan urgensi/OTP/transfer; Email Analyzer membaca field/Authentication-Results; IOC Extractor menghasilkan URL/domain/IPv4/hash kandidat dalam bentuk defanged.
+- [x] D5 bridge QR Reader → Anatomi URL mengaktifkan tombol untuk URL HTTP(S), mengisi URL Analyzer, dan tidak membuka tautan otomatis.
+- [ ] Desktop/PC, Android Chrome fisik, browser lain, variasi file besar/format, dan edge case yang tidak disebutkan tetap belum diuji.
+- [ ] Uji ini bukan bukti seluruh skenario atau seluruh browser lulus; tandai selesai hanya pada cakupan yang benar-benar tercatat.
+
 ## Tugas aktif
 - Audit menyeluruh web, repository, dan dokumentasi pada branch `cloudflare-preview`.
-- QA Engine D1–D5: kode dan skenario statis tersedia; status runtime hanya mengikuti hasil uji yang benar-benar tercatat.
+- QA runtime D1–D5 fungsi utama telah dilakukan melalui Chromium lokal; edge case, desktop/perangkat nyata, dan browser lain tetap terbuka.
 - Footprint Workspace v1: static QA tercatat; checklist runtime dan validasi sumber lanjutan tetap terbuka.
 - QA desktop/PC dan browser lain tidak diasumsikan selesai.
 

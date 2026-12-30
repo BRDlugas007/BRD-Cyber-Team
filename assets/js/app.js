@@ -51,6 +51,9 @@
     document.title = labels[language][page] + " — BRD Cyber Team";
     const categoryLinks = document.querySelectorAll(".category-nav .category-link");
     const selectedCategory = isToolCategory ? requested : "tools";
+    document.querySelectorAll(".tool-panel[data-tool-category]").forEach((panel) => {
+      panel.hidden = selectedCategory !== "tools" && panel.dataset.toolCategory !== selectedCategory;
+    });
     const groups = document.querySelectorAll(".page-view[data-page='tools'] .tool-group");
     let visibleTools = 0;
     groups.forEach((group) => {
@@ -1001,6 +1004,21 @@
   document.getElementById("account-audit-export").addEventListener("click",()=>{if(!lastAudit){auditResult.textContent="Jalankan audit sebelum mengekspor laporan.";return;}const blob=new Blob([JSON.stringify(lastAudit,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="brd-account-security-audit.json";document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);});
 
   fpRenderEntities();
+  const runButtonSelector = 'button[id$="-run"], button[id$="-generate"], button[id$="-analyze"], #fp-build-entities, #fp-link-entities, #fp-evidence-add, #brd-sim-device-approve, #brd-sim-device-deny';
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest(runButtonSelector);
+    if (!button || button.disabled) return;
+    const panel = button.closest(".tool-panel, .account-audit-workspace, .fp-shell, .run-panel");
+    button.classList.remove("is-running");
+    if (panel) panel.classList.remove("is-running");
+    void button.offsetWidth;
+    button.classList.add("is-running");
+    if (panel) panel.classList.add("is-running");
+    window.setTimeout(() => {
+      button.classList.remove("is-running");
+      if (panel) panel.classList.remove("is-running");
+    }, 650);
+  });
   document.getElementById("language-toggle").addEventListener("click", () => {
     language = language === "id" ? "en" : "id";
     translate();

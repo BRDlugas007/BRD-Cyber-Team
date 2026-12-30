@@ -241,3 +241,17 @@ h2{margin:7px 0 0;font-size:22px;line-height:1.25;letter-spacing:-.035em}
 .jwt-result-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 @media(max-width:480px){.jwt-token-map{grid-template-columns:1fr}.jwt-terminal{height:150px}}
 @media(prefers-reduced-motion:reduce){.jwt-log-line,.jwt-terminal-cursor{animation:none}.jwt-progress::-webkit-progress-value{transition:none}}
+.tool-panel[hidden]{display:none!important}
+
+@keyframes brdHeroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes brdOrbitPulse{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.9;transform:scale(1.025)}}
+@keyframes brdStatusPulse{0%,100%{opacity:.55;box-shadow:0 0 5px #4ADE8040}50%{opacity:1;box-shadow:0 0 9px #4ADE8070}}
+@keyframes brdRunButtonPulse{0%{transform:scale(1)}35%{transform:scale(.97)}70%{transform:scale(1.015)}100%{transform:scale(1)}}
+@keyframes brdPanelRun{0%{box-shadow:0 0 0 rgba(74,222,128,0)}35%{box-shadow:0 0 0 1px rgba(74,222,128,.22),0 0 18px rgba(74,222,128,.08)}100%{box-shadow:0 0 0 rgba(74,222,128,0)}}
+.hero-art>img{animation:brdHeroFloat 5.5s ease-in-out infinite}
+.orbit{animation:brdOrbitPulse 8s ease-in-out infinite}
+.orbit-two{animation-duration:10s;animation-direction:reverse}
+.status-dot,.system-status i,.caption-dot{animation:brdStatusPulse 2.8s ease-in-out infinite}
+button.is-running{animation:brdRunButtonPulse .55s ease-out 1}
+.tool-panel.is-running,.account-audit-workspace.is-running,.fp-shell.is-running,.run-panel.is-running{animation:brdPanelRun .65s ease-out 1}
+@media(prefers-reduced-motion:reduce){.hero-art>img,.orbit,.status-dot,.system-status i,.caption-dot,button.is-running,.tool-panel.is-running,.account-audit-workspace.is-running,.fp-shell.is-running,.run-panel.is-running{animation:none!important}}

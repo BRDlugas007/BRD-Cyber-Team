@@ -9,7 +9,16 @@ PS256:{kind:"rsa",name:"RSA-PSS",hash:"SHA-256",saltLength:32},PS384:{kind:"rsa"
 ES256:{kind:"ec",hash:"SHA-256",curve:"P-256"},ES384:{kind:"ec",hash:"SHA-384",curve:"P-384"},ES512:{kind:"ec",hash:"SHA-512",curve:"P-521"}};
 let lastReport=null,lastFix="",running=false;
 function bytes(part,empty=false){if(empty&&part==="")return new Uint8Array();if(!part||!/^[A-Za-z0-9_-]+$/.test(part)||part.length%4===1)throw Error("Invalid Base64URL segment.");const b=atob(part.replace(/-/g,"+").replace(/_/g,"/")+"=".repeat((4-part.length%4)%4));return Uint8Array.from(b,c=>c.charCodeAt(0));}
-function json(part){const v=JSON.parse(dec.decode(bytes(part)));if(!v||typeof v!=="object"||Array.isArray(v))throw Error("JWT header/payload must be JSON objects.");return v;}
+function json(part){
+let decoded;
+try{decoded=dec.decode(bytes(part));}
+catch(e){if(e.message==="Invalid Base64URL segment.")throw e;throw Error("Invalid Base64URL JSON segment.");}
+let v;
+try{v=JSON.parse(decoded);}
+catch(e){throw Error("Invalid JWT JSON segment.");}
+if(!v||typeof v!=="object"||Array.isArray(v))throw Error("JWT header/payload must be JSON objects.");
+return v;
+}
 function finding(a,severity,title,detail){a.push({severity,title,detail});}
 function progress(n,label){const bar=$("jwt-progress");if(bar)bar.value=n;if($("jwt-progress-label"))$("jwt-progress-label").textContent=label;}
 async function log(message,type="info",delay=250){const box=$("jwt-terminal");if(!box)return;const cursor=box.querySelector(".jwt-terminal-cursor"),line=document.createElement("div");line.className="jwt-log-line "+type;line.textContent="["+new Date().toLocaleTimeString()+"] "+message;if(cursor)box.insertBefore(line,cursor);else box.append(line);box.scrollTop=box.scrollHeight;if(delay)await sleep(delay);}
