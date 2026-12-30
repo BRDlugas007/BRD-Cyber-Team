@@ -3,8 +3,8 @@
 **Versi kerja:** 1.1  
 **Tanggal dokumen sumber:** 11 Desember 2026  
 **Status:** Dokumen induk v1.1 tetap menjadi dasar keputusan. Implementasi aktual telah berkembang hingga Fase E dan Fase I Footprint Workspace v1 pada branch `cloudflare-preview`. Rincian status implementasi dan QA terbaru mengikuti `docs/STATE.md` serta `docs/ROADMAP.md`.  
-**Nama:** BRD Cyber Team (BRD = Beurit Bodas)  
-**Identitas visual:** logo BRD Cyber Team dari aset PNG yang diunggah pengguna; maskot Bodas tidak digunakan.
+**Nama:** BRD Cyber Team
+**Identitas visual:** logo BRD Cyber Team dari aset PNG yang diunggah pengguna
 
 ## 0. Tata kelola dokumen
 
@@ -15,13 +15,13 @@ Versi 1.1 adalah dokumen kerja terbaru. Versi 1.0 harus tetap diarsipkan dan tid
 ## 1. Ringkasan dan tujuan
 
 BRD adalah portal web keamanan digital dengan arah jangka panjang yang menggabungkan:
-- Tools keamanan digital.
+- Tools ppentest hacking dab keamanan digital.
 - Edukasi dan panduan.
 - Analisis indikasi ancaman, penipuan, tautan, email, metadata, dan indikator ancaman.
 - Komunitas.
 - Layanan bantuan digital.
 
-Visi tersebut bukan target peluncuran serentak. Pengembangan dilakukan bertahap berdasarkan manfaat, kelayakan teknis, biaya, privasi, dan kemampuan pemeliharaan.
+Visi tersebut bukan target peluncuran serentak. Pengembangan dilakukan bertahap berdasarkan manfaat, kelayakan teknis, biaya, dan kemampuan pemeliharaan.
 
 Tujuan:
 - Menawarkan tools yang benar-benar berfungsi dan diuji.

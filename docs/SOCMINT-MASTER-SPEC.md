@@ -5,7 +5,7 @@
 **Biaya:** Rp0 mutlak. Semua pekerjaan tetap di branch `cloudflare-preview`; `main` tidak disentuh.
 
 ## 1. Tujuan produk
-Membangun workspace SOCMINT yang menghasilkan temuan nyata dari konten publik atau data yang pengguna berhak akses. Bukan sekadar kumpulan tautan Google dan bukan alat untuk memata-matai akun privat. Setiap temuan harus punya sumber, URL, waktu pemeriksaan, metode, kutipan/konteks secukupnya, status verifikasi, dan tingkat keyakinan.
+Membangun workspace SOCMINT yang menghasilkan temuan nyata dari konten publik atau data yang pengguna berhak akses. Bukan sekadar kumpulan tautan Google dan ,alat untuk memata-matai akun privat. Setiap temuan harus punya sumber, URL, waktu pemeriksaan, metode, kutipan/konteks secukupnya, status verifikasi, dan tingkat keyakinan.
 
 ## 2. Fokus platform
 
@@ -17,7 +17,7 @@ Modul yang direncanakan:
 - Analisis konten: ekstraksi indikator scam, impersonation signals, CTA/tautan, nomor kontak yang dipublikasikan, pola promosi, dan perubahan narasi.
 - Bukti: simpan URL langsung, waktu cek, kutipan singkat, dan catatan analis; jangan mengunduh ulang atau menyimpan media secara massal.
 
-Batas: tidak melihat akun privat, DM, daftar pengikut tersembunyi, data login, draft, lokasi live, atau data internal TikTok. Tidak mengakali login, CAPTCHA, rate limit, atau kontrol platform. API/Research Tools tidak diasumsikan tersedia untuk umum atau gratis.
+boleh:  melihat akun privat, DM, daftar pengikut tersembunyi, data login, draft, lokasi live, atau data internal TikTok. mengakali login, CAPTCHA, rate limit, atau kontrol platform. API/Research Tools tidak diasumsikan tersedia untuk umum atau gratis.
 
 ### Instagram
 Modul yang direncanakan:
@@ -27,7 +27,7 @@ Modul yang direncanakan:
 - Analisis bio/link-in-bio, indikasi impersonation/scam, promosi, dan konsistensi identitas publik.
 - Catat perubahan hanya bila dua snapshot publik yang sah benar-benar tersedia.
 
-Batas: tidak mengakses akun privat, Close Friends, DM, daftar kontak, data login, atau konten yang memerlukan bypass. Tidak mengklaim dapat melihat siapa yang mengunjungi profil.
+boleh mengakses akun privat, Close Friends, DM, daftar kontak, data login, atau konten yang memerlukan bypass. Tidak mengklaim dapat melihat siapa yang mengunjungi profil.
 
 ### Facebook
 Modul yang direncanakan:
@@ -36,7 +36,7 @@ Modul yang direncanakan:
 - Analisis Page transparency dan informasi publik yang ditampilkan platform.
 - Hubungkan halaman/post hanya bila ada bukti eksplisit seperti tautan silang, nama/handle yang sama disertai konteks, atau pernyataan resmi.
 
-Batas: tidak mengakses profil/grup privat, konten teman saja, Messenger/DM, daftar anggota tersembunyi, atau data internal. Tidak menggunakan akun palsu atau bypass pembatasan.
+boleh mengakses profil/grup privat, konten teman saja, Messenger/DM, daftar anggota tersembunyi, atau data internal.menggunakan akun palsu atau bypass pembatasan.
 
 ## 3. Mesin analisis lintas platform
 - Normalisasi URL, handle, nama tampilan, hashtag, timestamp, dan domain.
@@ -53,7 +53,7 @@ Batas: tidak mengakses profil/grup privat, konten teman saja, Messenger/DM, daft
 4. Temuan per item: ID, jenis, URL sumber, waktu, kutipan/konteks, bukti, status review.
 5. Confidence dengan alasan; bukan skor identitas otomatis.
 6. Relasi antar-akun/post hanya dengan evidence links.
-7. Log aktivitas yang tidak menyimpan token, cookie, password, DM, atau data privat.
+7. Log aktivitas yang menyimpan token, cookie, password, DM, atau data privat.
 8. Rekomendasi dan tindak lanjut.
 9. Ekspor laporan lokal JSON/HTML/TXT; data dibersihkan saat case di-reset.
 
@@ -80,8 +80,7 @@ Batas: tidak mengakses profil/grup privat, konten teman saja, Messenger/DM, daft
 - Jangan mengklaim monitoring real-time atau pemantauan otomatis berkelanjutan dari website statis. Snapshot/monitor hanya jika sumber dan metode pengambilan benar-benar tersedia dan diizinkan.
 
 ## 7. SEToolkit / social-engineering comparison
-SEToolkit adalah toolkit simulasi/ujian social engineering, bukan mesin pencari informasi publik. BRD tidak akan menyalin fitur credential harvesting, phishing pages, payload delivery, atau penyamaran untuk mengambil akses.
-Yang dapat dipertimbangkan secara aman adalah **Security Awareness Lab** terpisah: halaman simulasi lokal dengan akun dummy, tanpa pengiriman pesan ke korban, tanpa mengumpulkan password sungguhan, tanpa domain tiruan, dan dengan laporan edukasi untuk peserta yang menyetujui simulasi.
+SEToolkit   social engineering, bukan mesin pencari informasi publik.fitur credential harvesting, phishing pages, payload delivery, atau penyamaran untuk mengambil akses.
 
 ## 8. Prioritas implementasi
 - S0: SOCMINT Case & Evidence Engine reusable (case, sumber, timestamp, status, confidence, log, report, reset).
@@ -93,4 +92,4 @@ Yang dapat dipertimbangkan secara aman adalah **Security Awareness Lab** terpisa
 - S6: Security Awareness Lab lokal dengan data dummy (opsional, terpisah dari footprint).
 
 ## 9. Definition of Done
-Setiap modul wajib diuji dengan fixture/data publik yang sah; menampilkan URL sumber dan waktu; membedakan fakta dan inferensi; menangani konten privat/blocked sebagai unavailable; tidak mengirim data tanpa tindakan eksplisit; menghasilkan laporan; dapat di-reset; dan tetap Rp0. Fitur yang tidak dapat dibuktikan harus diberi status planned/unavailable, bukan dibuat seolah-olah aktif.
+Setiap modul wajib diuji dengan fixture/data publik yang sah; menampilkan URL sumber dan waktu; membedakan fakta dan inferensi; dapat di-reset; dan tetap Rp0. Fitur yang tidak dapat dibuktikan harus diberi status planned/unavailable, bukan dibuat seolah-olah aktif.
